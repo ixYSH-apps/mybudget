@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>ميزانيتي</title>
 <meta name="copyright" content="© 2026 ixYSH-apps. All rights reserved.">
 <meta name="claude:search" content="تطبيق ميزانية شخصية للراتب الشهري باللغة العربية: تقسيم الراتب على أقسام بنسب، تسجيل المصروفات بسرعة من الجوال، ومتابعة الالتزام بالخطة والأهداف. A mobile Arabic budget tracker and expense logger with salary allocation, envelope-style categories, savings goals, weekly review and calendar reminders.">
@@ -26,7 +26,10 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root[data-ui=light]{color-scheme:light}:root[data-ui=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+input,select,textarea{font-size:max(16px,1em)!important}
+button,nav,header,.chip,.seg,.sg,.srow,.item,.hb,.kpis,label{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+svg,img{-webkit-user-drag:none;-webkit-touch-callout:none}
 [hidden]{display:none!important}
 body{min-height:calc(100vh + 1px);min-height:calc(100lvh + 1px);margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 :root{--go:right}:root[dir=ltr]{--go:left}
@@ -179,7 +182,7 @@ nav.tabs button svg{transition:transform .15s}
 .srow .rl{flex:1;display:grid}.srow .rl small{color:var(--mute);font-size:13px}
 .srow .chev{color:var(--mute);font-size:20px;line-height:1}
 :root[dir=rtl] .srow .chev{transform:scaleX(-1)}
-.srow select,.srow input[type=time]{width:auto;min-height:38px;padding:4px 10px;border:0;background:var(--bg);border-radius:10px;font-size:15px}
+.srow select,.srow input[type=time]{width:auto;min-height:38px;padding:4px 10px;border:0;background:var(--bg);border-radius:10px;font-size:16px}
 .grp details>summary{list-style:none;cursor:pointer}.grp details>summary::-webkit-details-marker{display:none}
 .grp details[open]>summary{border-bottom:1px solid var(--line)}
 .grp details .in{padding:10px 14px 14px}
@@ -554,7 +557,7 @@ copied:['تم النسخ','Copied'],copyFail:['تعذر النسخ','Could not c
 bkSaved:['اختر "حفظ في الملفات" أو iCloud','Choose "Save to Files" or iCloud'],bkFail:['تعذر الحفظ','Could not save'],bkConfirm:['استرجاع النسخة ({0} عملية) سيستبدل البيانات الحالية. متأكد؟','Restoring this backup ({0} transactions) will replace your current data. Continue?'],restored:['تم الاسترجاع ✓','Restored ✓'],badFile:['الملف غير صالح','Invalid file'],
 remWeekly:['ميزانيتي: سجّل عمليات الأسبوع','My Budget: add this week\'s transactions'],remWeeklyD:['افتح ميزانيتي وسجّل كل مصروفاتك وتحويلاتك للأسبوع وشوف التزامك بالخطة.','Open My Budget, add this week\'s expenses and transfers and check your plan.'],
 remPay:['ميزانيتي: نزل الراتب - وزّعه حسب الخطة','My Budget: payday - split your salary'],remPayD:['حوّل مبالغ الادخار والاستثمار أول شي وسجّلها في ميزانيتي.','Move your savings and investments first and log them in My Budget.'],
-csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 9 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 9 · © 2026 ixYSH-apps · All rights reserved']
+csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 10 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 10 · © 2026 ixYSH-apps · All rights reserved']
 };
 const NM={'الالتزامات الثابتة':'Fixed commitments','المصروف الشهري':'Monthly spending','الادخار':'Savings','الاستثمار':'Investing','العائلة والعطاء':'Family & giving','الاحتياجات':'Needs','الرغبات':'Wants','الادخار والاستثمار':'Saving & investing','قسم جديد':'New category',
 'إيجار':'Rent','أقساط':'Installments','فواتير':'Bills','اشتراكات':'Subscriptions','جوال وإنترنت':'Phone & internet','مطاعم':'Restaurants','بنزين':'Fuel','ترفيه':'Entertainment','بقالة':'Groceries','تسوق':'Shopping','قهوة':'Coffee','سفر':'Travel',
@@ -1247,6 +1250,8 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
 try{navigator.storage?.persist?.()}catch{}
 
 /* ================= boot ================= */
+['gesturestart','gesturechange','gestureend'].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 applyGA();applyLang();applyTheme(ls.get('mz.theme','auto'));fillSettings();load();fillPlan();
 }
 </script>
