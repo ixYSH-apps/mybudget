@@ -542,7 +542,7 @@ gNoteL:['ملاحظة (اختياري)','Note (optional)'],gNotePh:['مثلًا:
 gStgOn:['قسّم الهدف لمراحل','Split into stages'],gStgN:['لكل مرحلة مبلغ تراكمي وموعد. آخر مرحلة هي هدفك النهائي.','Each stage has a cumulative amount and date. The last one is your final target.'],gStgAdd:['+ مرحلة','+ Stage'],stgAmt:['المبلغ','Amount'],
 gAfterL:['يبدأ بعد هدف','Starts after goal'],gAfterNone:['يبدأ الحين','Starts now'],gMvL:['القيمة الحالية (لو مستثمر)','Current value (if invested)'],gMvPh:['اتركه فاضي لو مو مستثمر','Leave empty if not invested'],
 stWait:['ينتظر','Waiting'],gaWait:['يبدأ بعد ما يكتمل هدف «{0}»، فما ينحسب له شي من خطتك الحين.','Starts after “{0}” is complete, so nothing is counted for it yet.'],
-offPlan:['خارج الخطة','Not in plan'],plImp:['استيراد خطة','Import a plan'],plImpS:['يدمج الخطة والأهداف بدون ما يمس عملياتك','Merges plan & goals, keeps your transactions'],plConfirm:['بيتم استبدال أقسام خطتك بـ {0} أقسام، وإضافة أو تحديث {1} أهداف. عملياتك المسجلة ما تتأثر. نكمل؟','Your plan categories will be replaced with {0}, and {1} goals added or updated. Your transactions stay. Continue?'],plDone:['تم استيراد الخطة ✓','Plan imported ✓'],
+offPlan:['خارج الخطة','Not in plan'],plReplace:['بيتم بناء الخطة من الصفر: {0} أقسام و{1} أهداف.\n\nتنبيه: كل العمليات والأقسام والأهداف الموجودة حاليًا في التطبيق بتنحذف نهائيًا. نكمل؟','The plan will be built from scratch: {0} categories and {1} goals.\n\nWarning: all current transactions, categories and goals will be permanently deleted. Continue?'],plImp:['استيراد خطة','Import a plan'],plImpS:['يدمج الخطة والأهداف بدون ما يمس عملياتك','Merges plan & goals, keeps your transactions'],plConfirm:['بيتم استبدال أقسام خطتك بـ {0} أقسام، وإضافة أو تحديث {1} أهداف. عملياتك المسجلة ما تتأثر. نكمل؟','Your plan categories will be replaced with {0}, and {1} goals added or updated. Your transactions stay. Continue?'],plDone:['تم استيراد الخطة ✓','Plan imported ✓'],
 maxDateL:['الموعد الأقصى (اختياري)','Latest date (optional)'],maxDue:['الموعد الأقصى {0}','Latest date {0}'],stepN:['تغيّر الحصة في شهر معيّن؟ (مثلًا بعد زيادة الراتب)','Share changes in a given month? (e.g. after a raise)'],stepAdd:['+ تغيير مجدول للحصة','+ Scheduled share change'],stepFrom:['من شهر','From month'],
 stMaxOk:['يلحق قبل الموعد الأقصى','Makes the latest date'],gaMaxOk:['ما يلحق الموعد المستهدف، بس يوصل تقريبًا في {0} قبل الموعد الأقصى {1}.','Misses the target date, but gets there around {0}, before the latest date {1}.'],
 gaSteps:['حصته الحين {0} وتتغير حسب خطتك: {1}','Its share is {0} now and changes per your plan: {1}'],stepAt:['{0} من {1}','{0} from {1}'],
@@ -618,7 +618,7 @@ copied:['تم النسخ','Copied'],copyFail:['تعذر النسخ','Could not c
 bkSaved:['اختر "حفظ في الملفات" أو iCloud','Choose "Save to Files" or iCloud'],bkFail:['تعذر الحفظ','Could not save'],bkConfirm:['استرجاع النسخة ({0} عملية) سيستبدل البيانات الحالية. متأكد؟','Restoring this backup ({0} transactions) will replace your current data. Continue?'],restored:['تم الاسترجاع ✓','Restored ✓'],badFile:['الملف غير صالح','Invalid file'],
 remWeekly:['ميزانيتي: سجّل عمليات الأسبوع','My Budget: add this week\'s transactions'],remWeeklyD:['افتح ميزانيتي وسجّل كل مصروفاتك وتحويلاتك للأسبوع وشوف التزامك بالخطة.','Open My Budget, add this week\'s expenses and transfers and check your plan.'],
 remPay:['ميزانيتي: نزل الراتب - وزّعه حسب الخطة','My Budget: payday - split your salary'],remPayD:['حوّل مبالغ الادخار والاستثمار أول شي وسجّلها في ميزانيتي.','Move your savings and investments first and log them in My Budget.'],
-csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 12 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 12 · © 2026 ixYSH-apps · All rights reserved']
+csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 13 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 13 · © 2026 ixYSH-apps · All rights reserved']
 };
 const NM={'الالتزامات الثابتة':'Fixed commitments','المصروف الشهري':'Monthly spending','الادخار':'Savings','الاستثمار':'Investing','العائلة والعطاء':'Family & giving','الاحتياجات':'Needs','الرغبات':'Wants','الادخار والاستثمار':'Saving & investing','قسم جديد':'New category',
 'إيجار':'Rent','أقساط':'Installments','فواتير':'Bills','اشتراكات':'Subscriptions','جوال وإنترنت':'Phone & internet','مطاعم':'Restaurants','بنزين':'Fuel','ترفيه':'Entertainment','بقالة':'Groceries','تسوق':'Shopping','قهوة':'Coffee','سفر':'Travel',
@@ -1397,7 +1397,9 @@ $('plImp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)
       for(const u of ug)if(!(S.set.goals||[]).some(g=>g.name===u.name))miss.push(u.name);
       S.set={...S.set,cats:rebaseFunds(oldCats,sal,cats,sal),goals:gs};await saveSettings();load();fillPlan();fillSettings();
       toast(t('plUpd')+(miss.length?' · '+t('plMissing',miss.join('، ')):''));return}
-    const P=d.settings,goals=P.goals||[];if(!confirm(t('plConfirm',P.cats.length,goals.length)))return;
+    const P=d.settings,goals=P.goals||[];
+    if(d.mode==='replace'){if(!confirm(t('plReplace',P.cats.length,goals.length)))return;local.save([]);S.set={...S.set,cats:[],goals:[]};ls.set('mz.ga',true);applyGA()}
+    else if(!confirm(t('plConfirm',P.cats.length,goals.length)))return;
     const cm={},used=new Set(local.all().map(x=>x.cat));
     const cats=P.cats.map((c,i)=>{const ex=S.set.cats.find(x=>x.name===c.name);const id=ex?ex.id:'c'+uid()+i;cm[c.id]=id;
       const o={...c,id,subs:c.subs||[],color:ex?.color||COLORS[i%COLORS.length]};if(o.type==='fund'&&!o.fundStart)o.fundStart=period(0).s;return o});
