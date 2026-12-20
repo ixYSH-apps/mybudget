@@ -215,6 +215,32 @@ nav.tabs button svg{transition:transform .15s}
 html.noga #gSum,html.noga .ga,html.noga .gpill,html.noga #pGoals,html.noga .galloc,html.noga .gaonly,html.noga #gMonthlyW,html.noga #gMH{display:none!important}
 html:not(.noga) .gaHint{display:none}
 .ga,.galloc,#gSum .gsum,#pGoals{animation:vin .3s ease both}
+.sbud{margin-top:8px;display:grid;gap:6px}
+.sbud .sbr{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px;align-items:center;font-size:14px}
+.sbud input{min-height:40px;padding:6px 10px;text-align:center;direction:ltr;font-weight:700}
+.sbud .sbf{font-size:13px}
+details.cat>summary{list-style:none;cursor:pointer}details.cat>summary::-webkit-details-marker{display:none}
+details.cat .chev2{color:var(--mute);font-size:13px;transition:transform .2s;display:inline-block}
+details.cat[open] .chev2{transform:rotate(90deg)}
+.subs2{display:grid;gap:8px;padding:10px 0 2px;padding-inline-start:18px}
+.subs2 .sr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;font-size:14px}
+.subs2 .sr .bar{grid-column:1/-1;height:6px;margin-top:2px}
+.subs2 .sr .num{font-size:13px}
+.track{font-size:14px;font-weight:700;margin-top:8px}
+.track.ok{color:var(--em)}.track.bad{color:var(--bad)}.track.mid{color:var(--mute)}
+.stg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.stg span{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--card);color:var(--mute)}
+.stg span.done{color:var(--em);font-weight:700}.stg span.cur{color:var(--ink);font-weight:700;outline:1.5px solid var(--line)}
+.bar .tk{position:absolute;top:0;bottom:0;width:2px;background:var(--bg);opacity:.9}
+.mv{margin-top:8px;font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.mv .g{font-weight:700}.mv .g.up{color:var(--em)}.mv .g.dn{color:var(--bad)}
+.gnoteL{font-size:13px;color:var(--mute);margin-top:2px}
+.ga.wait{border-inline-start:4px solid var(--line)}.ga.wait b,.gpill.wait{color:var(--mute)}
+#gMore summary{font-weight:700;color:var(--em);cursor:pointer;margin:4px 0 12px;list-style:none}
+#gMore summary::-webkit-details-marker{display:none}
+.stgRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 40px;gap:8px;align-items:center;margin-bottom:8px}
+.stgRow input{min-height:42px}
+.stgRow button{border:0;background:var(--card);border-radius:10px;height:42px;color:var(--bad);font-size:18px}
 .gnote{font-size:13px;color:var(--mute);margin:6px 4px 0}
 .rbar{display:grid;gap:10px;margin-bottom:12px}
 .rnav{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -388,6 +414,7 @@ svg .pt{transform-box:fill-box;transform-origin:center;animation:pop .3s .8s bot
       <div class="grp">
         <button class="srow" id="bkSave"><span class="ri" style="background:var(--em)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg></span><span class="rl"><span data-t="bkSave">حفظ نسخة احتياطية</span><small id="bkLast"></small></span><span class="chev">›</span></button>
         <label class="srow"><span class="ri" style="background:var(--s3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9m-5 5 5-5 5 5M5 3h14"/></svg></span><span class="rl" data-t="bkLoad">استرجاع نسخة</span><span class="chev">›</span><input id="bkLoad" type="file" accept=".json,application/json" hidden></label>
+        <label class="srow"><span class="ri" style="background:var(--s7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><span class="rl"><span data-t="plImp">استيراد خطة</span><small data-t="plImpS">يدمج الخطة والأهداف بدون ما يمس عملياتك</small></span><span class="chev">›</span><input id="plImp" type="file" accept=".json,application/json" hidden></label>
         <button class="srow" id="csvCopy"><span class="ri" style="background:var(--s1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span><span class="rl" data-t="csvCopy">نسخ عمليات الفترة (CSV)</span><span class="chev">›</span></button>
         <button class="srow" id="csvDl"><span class="ri" style="background:var(--s6)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><span class="rl" data-t="csvDl">تنزيل كملف</span><span class="chev">›</span></button>
       </div>
@@ -442,14 +469,22 @@ svg .pt{transform-box:fill-box;transform-origin:center;animation:pop .3s .8s bot
 <dialog id="gdlg"><form class="sheet" id="gForm" method="dialog"><div class="grab" aria-hidden="true"></div>
   <h3><span id="gTitle"></span><button type="button" class="x" id="gX" data-ta="close">×</button></h3>
   <label class="f"><span data-t="goalName">اسم الهدف</span><input id="gName" type="text" data-tp="goalPh"></label>
-  <div class="grid2">
+  <label class="f"><span data-t="gNoteL">ملاحظة (اختياري)</span><input id="gNote" type="text" data-tp="gNotePh"></label>
+  <div class="grid2" id="gTW">
     <label class="f"><span data-t="target">المبلغ المستهدف</span><input id="gTarget" type="number" inputmode="decimal" min="0"></label>
     <label class="f"><span data-t="have">المبلغ المتوفر حاليًا</span><input id="gStart" type="number" inputmode="decimal" min="0" value="0"></label>
   </div>
-  <label class="f"><span data-t="deadline">الموعد المستهدف</span><input id="gDate" type="date"></label>
+  <label class="f" id="gDW"><span data-t="deadline">الموعد المستهدف</span><input id="gDate" type="date"></label>
   <label class="f"><span data-t="autoLink">ربط تلقائي بقسم الادخار أو الاستثمار</span><select id="gLink"></select></label>
   <label class="f" id="gMonthlyW"><span data-t="gMonthlyL">الحصة الشهرية من الخطة</span><input id="gMonthly" type="number" inputmode="decimal" min="0" data-tp="gMonthlyPh"></label>
   <div class="gmh" id="gMH"></div>
+  <details id="gMore"><summary data-t="gMoreT">خيارات إضافية: مراحل، يبدأ بعد هدف، القيمة السوقية</summary>
+    <label class="chk"><input type="checkbox" id="gStgOn"> <span data-t="gStgOn">قسّم الهدف لمراحل</span></label>
+    <div id="gStgBox" hidden><div class="note" data-t="gStgN" style="margin:-4px 0 8px"></div><div id="gStgL"></div><button type="button" class="btn sm ghost" id="gStgAdd" data-t="gStgAdd">+ مرحلة</button><div style="height:12px"></div></div>
+    <label class="f"><span data-t="gAfterL">يبدأ بعد هدف</span><select id="gAfter"></select></label>
+    <label class="f"><span data-t="gMvL">القيمة الحالية (لو مستثمر)</span><input id="gMv" type="number" inputmode="decimal" min="0" data-tp="gMvPh"></label>
+    <p class="note" id="gMvN" style="margin:-6px 0 12px"></p>
+  </details>
   <label class="chk"><input type="checkbox" id="gPast" checked> <span data-t="addPast">أضف التحويلات السابقة المطابقة للهدف</span></label>
   <p class="note" data-t="linkNote"></p>
   <p class="note over" id="gErr"></p>
@@ -488,6 +523,18 @@ gaGets:['خطتك تخصص له {0} شهريًا، ويحتاج {1}.','Your plan
 gaEta:['بهالمعدل توصل له تقريبًا في {0}.','At this pace you\'ll reach it around {0}.'],gaFix:['الحلول:','Options:'],gaAdd:['زد {0} ر.س شهريًا (ارفع نسبة {1} بـ {2}%)','Add {0} SAR/month (raise {1} by {2} points)'],gaAddG:['تحتاج تزيد ادخارك {0} ر.س شهريًا، أو تحصل دخل إضافي','You\'d need {0} SAR/month more in savings, or extra income'],
 gaExtend:['مدّد الموعد إلى {0}','Move the date to {0}'],gaLate:['فات الموعد وباقي {0} ر.س.','The date has passed with {0} SAR to go.'],gaNoFund:['ما فيه مبلغ مخصص له. اربطه بقسم ادخار أو زد نسبة الادخار في الخطة.','No money is set aside for it. Link it to a savings category or raise savings in your plan.'],
 gaActual:['معدلك الفعلي آخر 3 أشهر: {0} شهريًا','Your actual pace (last 3 months): {0}/month'],gaDoneT:['وصلت للمبلغ المستهدف. مبروك!','You\'ve reached the target. Congrats!'],
+typeFund:['صندوق سنوي (يتجمع شهريًا ويُصرف منه)','Annual fund (builds monthly, spend from it)'],tFund:['صندوق','fund'],
+fBalL:['رصيد الصندوق بداية هذه الفترة','Fund balance at start of this period'],fdBal:['الرصيد {0}','Balance {0}'],fdYear:['صُرف هذه السنة {0} من {1}','Spent this year {0} of {1}'],fdMon:['يتجمع {0} شهريًا','Builds {0}/month'],fdHint:['يُصرف من {0}، رصيده الحالي {1} ر.س','Paid from {0}; current balance {1} SAR'],
+sbT:['ميزانية التصنيفات (شهريًا)','Subcategory budgets (monthly)'],sbTY:['ميزانية التصنيفات (سنويًا)','Subcategory budgets (yearly)'],sbSum:['موزّع {0} من {1}','{0} of {1} assigned'],sbSumY:['المجموع {0} سنويًا · الصندوق يجمع {1} سنويًا','Total {0}/yr · fund collects {1}/yr'],
+warn80:['انتبه، قربت تخلص الميزانية: {0}','Heads up, budgets nearly used: {0}'],sub80:['{0} تصنيف فوق 80%','{0} over 80%'],
+trAhead:['متقدم عن المسار بـ {0} ✓','Ahead of pace by {0} ✓'],trBehind:['متأخر عن المسار بـ {0}','Behind pace by {0}'],trOn:['على المسار ✓','On pace ✓'],trWait:['يبدأ بعد هدف «{0}»','Starts after “{0}”'],
+stgNow:['المرحلة {0} من {1}: {2} بحلول {3} · {4} شهريًا','Stage {0} of {1}: {2} by {3} · {4}/month'],stgDone:['خلصت كل المراحل 🎉','All stages done 🎉'],
+mvLine:['المودَع {0} · القيمة الحالية {1}','Deposited {0} · Current value {1}'],mvUpd:['تحديث القيمة','Update value'],mvNote:['آخر تحديث {0}. أي إيداع بعده ينضاف للقيمة.','Last updated {0}. Deposits after that are added.'],
+gNoteL:['ملاحظة (اختياري)','Note (optional)'],gNotePh:['مثلًا: التكلفة 120 ألف منها 30 ألف مساعدة','e.g. total 120k, 30k family help'],gMoreT:['خيارات إضافية: مراحل، يبدأ بعد هدف، القيمة السوقية','More: stages, starts after, market value'],
+gStgOn:['قسّم الهدف لمراحل','Split into stages'],gStgN:['لكل مرحلة مبلغ تراكمي وموعد. آخر مرحلة هي هدفك النهائي.','Each stage has a cumulative amount and date. The last one is your final target.'],gStgAdd:['+ مرحلة','+ Stage'],stgAmt:['المبلغ','Amount'],
+gAfterL:['يبدأ بعد هدف','Starts after goal'],gAfterNone:['يبدأ الحين','Starts now'],gMvL:['القيمة الحالية (لو مستثمر)','Current value (if invested)'],gMvPh:['اتركه فاضي لو مو مستثمر','Leave empty if not invested'],
+stWait:['ينتظر','Waiting'],gaWait:['يبدأ بعد ما يكتمل هدف «{0}»، فما ينحسب له شي من خطتك الحين.','Starts after “{0}” is complete, so nothing is counted for it yet.'],
+offPlan:['خارج الخطة','Not in plan'],plImp:['استيراد خطة','Import a plan'],plImpS:['يدمج الخطة والأهداف بدون ما يمس عملياتك','Merges plan & goals, keeps your transactions'],plConfirm:['بيتم استبدال أقسام خطتك بـ {0} أقسام، وإضافة أو تحديث {1} أهداف. عملياتك المسجلة ما تتأثر. نكمل؟','Your plan categories will be replaced with {0}, and {1} goals added or updated. Your transactions stay. Continue?'],plDone:['تم استيراد الخطة ✓','Plan imported ✓'],
 gaToggle:['تحليل الأهداف','Goal check'],gaHint:['شغّل التحليل عشان تعرف إذا خطتك تكفي أهدافك بمواعيدها.','Turn on the check to see if your plan covers your goals on time.'],goalsInPlan:['ربط الخطة بأهدافك','Plan vs. your goals'],gaOn:['تم تشغيل تحليل الأهداف','Goal check on'],gaOff:['تم إيقاف تحليل الأهداف','Goal check off'],gMonthlyL:['الحصة الشهرية من الخطة','Monthly share from your plan'],gMonthlyPh:['تلقائي','Automatic'],
 gmNeed:['يحتاج {0} شهريًا عشان يتحقق بموعده','Needs {0}/month to be on time'],gmUse:['استخدم {0}','Use {0}'],gmRoom:['المتاح غير المخصص في {0}: {1}','Unassigned in {0}: {1}'],gmAuto:['اتركه فاضي ونوزع له تلقائيًا من المتبقي','Leave empty to auto-assign from what\'s left'],
 gaYou:['حصته الشهرية {0} من {1}، ويحتاج {2}.','Its monthly share is {0} from {1}; it needs {2}.'],gaYouND:['حصته الشهرية {0} من {1}.','Its monthly share is {0} from {1}.'],
@@ -557,11 +604,11 @@ copied:['تم النسخ','Copied'],copyFail:['تعذر النسخ','Could not c
 bkSaved:['اختر "حفظ في الملفات" أو iCloud','Choose "Save to Files" or iCloud'],bkFail:['تعذر الحفظ','Could not save'],bkConfirm:['استرجاع النسخة ({0} عملية) سيستبدل البيانات الحالية. متأكد؟','Restoring this backup ({0} transactions) will replace your current data. Continue?'],restored:['تم الاسترجاع ✓','Restored ✓'],badFile:['الملف غير صالح','Invalid file'],
 remWeekly:['ميزانيتي: سجّل عمليات الأسبوع','My Budget: add this week\'s transactions'],remWeeklyD:['افتح ميزانيتي وسجّل كل مصروفاتك وتحويلاتك للأسبوع وشوف التزامك بالخطة.','Open My Budget, add this week\'s expenses and transfers and check your plan.'],
 remPay:['ميزانيتي: نزل الراتب - وزّعه حسب الخطة','My Budget: payday - split your salary'],remPayD:['حوّل مبالغ الادخار والاستثمار أول شي وسجّلها في ميزانيتي.','Move your savings and investments first and log them in My Budget.'],
-csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 10 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 10 · © 2026 ixYSH-apps · All rights reserved']
+csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 11 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 11 · © 2026 ixYSH-apps · All rights reserved']
 };
 const NM={'الالتزامات الثابتة':'Fixed commitments','المصروف الشهري':'Monthly spending','الادخار':'Savings','الاستثمار':'Investing','العائلة والعطاء':'Family & giving','الاحتياجات':'Needs','الرغبات':'Wants','الادخار والاستثمار':'Saving & investing','قسم جديد':'New category',
 'إيجار':'Rent','أقساط':'Installments','فواتير':'Bills','اشتراكات':'Subscriptions','جوال وإنترنت':'Phone & internet','مطاعم':'Restaurants','بنزين':'Fuel','ترفيه':'Entertainment','بقالة':'Groceries','تسوق':'Shopping','قهوة':'Coffee','سفر':'Travel',
-'صندوق الطوارئ':'Emergency fund','ادخار أهداف':'Goal savings','أسهم':'Stocks','صناديق':'Funds','ذهب':'Gold','الأهل':'Family','صدقة':'Charity','هدايا':'Gifts','ادخار':'Saving','استثمار':'Investing','أخرى':'Other','مكافأة سنوية':'Annual bonus','هدية':'Gift','إعانة من العائلة':'Family support','عمل جانبي':'Side work','بيع':'Sale','استرداد':'Refund'};
+'صندوق الطوارئ':'Emergency fund','ادخار أهداف':'Goal savings','أسهم':'Stocks','صناديق':'Funds','ذهب':'Gold','الأهل':'Family','صدقة':'Charity','هدايا':'Gifts','ادخار':'Saving','استثمار':'Investing','أخرى':'Other','جوال':'Mobile','أكل ومطاعم':'Food & dining','مصاريف غير متوقعة':'Unexpected','تأمين السيارة':'Car insurance','العيد':'Eid','المعيشة':'Living','صندوق المصاريف السنوية':'Annual expenses fund','الزواج':'Wedding','البيت':'House','مكافأة سنوية':'Annual bonus','هدية':'Gift','إعانة من العائلة':'Family support','عمل جانبي':'Side work','بيع':'Sale','استرداد':'Refund'};
 const SRCS=['مكافأة سنوية','هدية','إعانة من العائلة','عمل جانبي','بيع','استرداد','أخرى'];
 const DAYS={ar:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']};
 const ls={get(k,f){try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch{return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
@@ -606,6 +653,9 @@ const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const S={hv:'sum',view:'home',rmode:'month',roff:0,inc:[],set:fixCols({...defaults(),...(ls.get('mz.settings',null)||{})}),first:false,exp:[],off:0,lastTs:0,goalSums:{},logCat:'',editId:null};
 const local={all(){return ls.get('mz.exp',[])},save(a){ls.set('mz.exp',a)}};
 const catOf=id=>S.set.cats.find(c=>c.id===id);
+const ctype=e=>catOf(e.cat)?.type||'spend';
+function periodsSince(d){let n=0;for(let o=0;o>-600;o--){if(period(o).s<d)break;n++}return n}
+function fundBal(c,sal=+S.set.salary||0){const st=c.fundStart||period(0).s;return (+c.fundBal||0)+sal*(+c.pct||0)/100*periodsSince(st)-sumBy(local.all().filter(e=>e.kind!=='inc'&&e.cat===c.id&&e.date>=st),e=>e.amt)}
 const cName=c=>c?tn(c.name):t('deletedCat');
 
 function period(off){
@@ -622,7 +672,7 @@ function load(){
   const p=period(S.off),all=local.all(),per=all.filter(e=>e.date>=p.s&&e.date<=p.e);
   S.exp=per.filter(e=>e.kind!=='inc');S.inc=per.filter(e=>e.kind==='inc');
   S.lastTs=all.reduce((m,e)=>Math.max(m,e.ts||0),0);
-  S.goalSums={};for(const e of all)if(e.goal)S.goalSums[e.goal]=(S.goalSums[e.goal]||0)+e.amt;
+  S.goalSums={};S.allE=all;for(const e of all)if(e.goal)S.goalSums[e.goal]=(S.goalSums[e.goal]||0)+e.amt;
   S.first=!(+S.set.salary);
   render();
 }
@@ -633,10 +683,11 @@ function calc(){
   const cats=S.set.cats.map(c=>{const spent=S.exp.filter(e=>e.cat===c.id).reduce((a,e)=>a+e.amt,0);return {...c,plan:sal*c.pct/100,spent}});
   const other=S.exp.filter(e=>!catOf(e.cat)).reduce((a,e)=>a+e.amt,0);
   const sp=cats.filter(c=>c.type==='spend'),sv=cats.filter(c=>c.type==='save');
+  for(const c of cats){c.subSp={};for(const e of S.exp)if(e.cat===c.id&&e.sub)c.subSp[e.sub]=(c.subSp[e.sub]||0)+e.amt}
   const spPlan=sp.reduce((a,c)=>a+c.plan,0),spSpent=sp.reduce((a,c)=>a+c.spent,0)+other;
   const elapsed=today<p.s?0:today>p.e?p.days:Math.round((parse(today)-p.sd)/864e5)+1;
   let score=0,w=0;
-  for(const c of cats){if(!c.plan)continue;const s=c.type==='spend'?(c.spent<=c.plan?1:Math.max(0,1-(c.spent-c.plan)/c.plan)):Math.min(1,c.spent/c.plan);score+=s*c.plan;w+=c.plan}
+  for(const c of cats){if(!c.plan||c.type==='fund')continue;const s=c.type==='spend'?(c.spent<=c.plan?1:Math.max(0,1-(c.spent-c.plan)/c.plan)):Math.min(1,c.spent/c.plan);score+=s*c.plan;w+=c.plan}
   return {p,sal,cats,sp,sv,spPlan,spSpent,elapsed,daysLeft:p.days-elapsed,tp:elapsed/p.days,score:w?score/w:0,other};
 }
 
@@ -674,12 +725,16 @@ function render(){
   if(S.off===0&&unAs>0&&(S.set.goals||[]).length)b.push(['',t('incBanner',fmt(unAs)),'inc-as',t('incAssign')]);
   const lb=ls.get('mz.lastBk',0),bd=lb?Math.floor((now-lb)/864e5):null;
   if(S.off===0&&!S.first&&local.all().length>=10&&(bd===null||bd>=30))b.push(['',t('bkOld',bd===null?30:bd),'set',t('bkGo')]);
+  const w80=[];if(S.off===0){const yS=new Date().getFullYear()+'-01-01';
+    for(const c of C.cats){if(c.type==='spend'&&c.plan){const q=c.spent/c.plan;if(q>=.8&&q<=1)w80.push(tn(c.name)+' '+Math.round(q*100)+'%')}
+      if(c.type!=='save'&&c.budgets)for(const sb in c.budgets){const B=+c.budgets[sb];if(!B)continue;const v=c.type==='fund'?sumBy(S.allE.filter(e=>e.cat===c.id&&e.sub===sb&&e.date>=yS),e=>e.amt):(c.subSp[sb]||0);if(v>=.8*B)w80.push(tn(sb)+' '+Math.round(v/B*100)+'%')}}}
+  if(w80.length)b.push(['',t('warn80',w80.join(LANG==='en'?', ':'، ')),'','']);
   const ov=C.sp.filter(c=>c.plan&&c.spent>c.plan);
   if(ov.length)b.push(['alert',t('overIn',ov.map(cName).join(LANG==='en'?', ':'، ')),'','']);
   $('banners').innerHTML=b.map(([k,x,a,l])=>`<div class="banner ${k}"><span>${esc(x)}</span>${a?`<button class="btn sm ${k?'':'em'}" data-go="${a}">${esc(l)}</button>`:''}</div>`).join('');
 
   const ws=new Date(now.getFullYear(),now.getMonth(),now.getDate()-now.getDay()),wsS=ymd(ws);
-  const wk=S.exp.filter(e=>e.date>=wsS&&catOf(e.cat)?.type!=='save');
+  const wk=S.exp.filter(e=>e.date>=wsS&&isSpend(e));
   const wSum=wk.reduce((a,e)=>a+e.amt,0),wAllow=C.spPlan/p.days*7;
   const bySub={};for(const e of wk){const k=e.sub||'أخرى';bySub[k]=(bySub[k]||0)+e.amt}
   const top=Object.entries(bySub).sort((a,c)=>c[1]-a[1]).slice(0,3);
@@ -693,23 +748,58 @@ function render(){
   if(S.inc.length)$('incBox').innerHTML=`<div class="row2"><b>${t('incTotal')}</b><span><span class="num plus">+${fmt(incT)}</span> ${t('sarU')}</span></div>
     <div class="note">${S.inc.map(e=>esc(tn(e.src||'أخرى'))+' '+fmt(e.amt)+(e.goal?' ← '+esc((S.set.goals||[]).find(g=>g.id===e.goal)?.name||''):'')).join(' · ')}</div>
     <div class="row2"><span class="${unAs?'wn':'ok'}">${unAs?t('incUn',fmt(unAs)):t('incAllIn')}</span>${unAs&&(S.set.goals||[]).length?`<button class="btn sm em" data-go="inc-as">${t('incAssign')}</button>`:''}</div>`;
+  const yS=parse(p.s).getFullYear()+'-01-01';
   $('catList').innerHTML=C.cats.map(c=>{
-    const r=c.plan?c.spent/c.plan:0,isS=c.type==='save';let st,cls;
-    if(isS){st=r>=1?t('done'):t('left',fmt(c.plan-c.spent));cls=r>=1?'ok':''}
-    else{st=r>1?t('over',fmt(c.spent-c.plan)):t('left',fmt(c.plan-c.spent));cls=r>1?'over':r>C.tp+.1?'wn':'ok'}
-    return `<div class="cat"><div class="top"><span class="nm"><i class="dot" style="background:${c.color}"></i>${esc(tn(c.name))} <span class="tag">${t(isS?'tSave':'tSpend')} · ${pf(c.pct)}%</span></span><span class="num">${fmt(c.spent)} / ${fmt(c.plan)}</span></div>
-     <div class="bar"><i style="width:${Math.min(100,r*100)}%;background:${r>1&&!isS?'var(--bad)':c.color}"></i>${isS?'':`<b style="inset-inline-start:${C.tp*100}%"></b>`}</div>
-     <div class="meta"><span>${Math.round(r*100)}%</span><span class="${cls}">${st}</span></div></div>`}).join('')+(C.other?`<div class="meta">${t('deletedCats',fmt(C.other))}</div>`:'');
+    const isS=c.type==='save',isF=c.type==='fund',bud=c.budgets||{},bk=Object.keys(bud).filter(k=>+bud[k]>0);
+    let top,barW,barC,metaL,metaR,cls='';
+    const r=c.plan?c.spent/c.plan:0;
+    if(isF){const bal=fundBal(c,C.sal),yr=sumBy(S.allE.filter(e=>e.kind!=='inc'&&e.cat===c.id&&e.date>=yS),e=>e.amt),yb=sumBy(bk,k=>+bud[k]);
+      top=`<span class="num ${bal<0?'over':''}">${t('fdBal',fmt(bal))}</span>`;barW=yb?Math.min(100,yr/yb*100):0;barC=yb&&yr>yb?'var(--bad)':c.color;
+      metaL=yb?t('fdYear',fmt(yr),fmt(yb)):'';metaR=t('fdMon',fmt(c.plan))}
+    else{let st;
+      if(isS){st=r>=1?t('done'):t('left',fmt(c.plan-c.spent));cls=r>=1?'ok':''}
+      else{st=r>1?t('over',fmt(c.spent-c.plan)):t('left',fmt(c.plan-c.spent));cls=r>1?'over':r>=.8||r>C.tp+.1?'wn':'ok'}
+      if(!c.plan){st=t('offPlan');cls=''}
+      top=`<span class="num">${fmt(c.spent)} / ${fmt(c.plan)}</span>`;barW=Math.min(100,r*100);barC=r>1&&!isS?'var(--bad)':c.color;metaL=Math.round(r*100)+'%';metaR=st}
+    const subRows=bk.map(k=>{const B=+bud[k],v=isF?sumBy(S.allE.filter(e=>e.kind!=='inc'&&e.cat===c.id&&e.sub===k&&e.date>=yS),e=>e.amt):(c.subSp[k]||0),q=B?v/B:0;
+      return `<div class="sr"><span>${esc(tn(k))}</span><span class="num ${q>1?'over':q>=.8?'wn':''}">${fmt(v)} / ${fmt(B)}</span><div class="bar"><i style="width:${Math.min(100,q*100)}%;background:${q>1?'var(--bad)':q>=.8?'var(--warn)':c.color}"></i></div></div>`}).join('');
+    const n80=bk.filter(k=>{const B=+bud[k],v=isF?0:(c.subSp[k]||0);return !isF&&v>=.8*B}).length;
+    const head=`<div class="top"><span class="nm"><i class="dot" style="background:${c.color}"></i>${esc(tn(c.name))} <span class="tag">${t(isF?'tFund':isS?'tSave':'tSpend')} · ${pf(c.pct)}%</span>${bk.length?' <span class="chev2">›</span>':''}</span>${top}</div>
+     <div class="bar"><i style="width:${barW}%;background:${barC}"></i>${isS||isF?'':`<b style="inset-inline-start:${C.tp*100}%"></b>`}</div>
+     <div class="meta"><span>${metaL}${n80?` · <span class="wn">⚠ ${t('sub80',n80)}</span>`:''}</span><span class="${cls}">${metaR}</span></div>`;
+    return bk.length?`<details class="cat"><summary>${head}</summary><div class="subs2">${subRows}</div></details>`:`<div class="cat">${head}</div>`}).join('')+(C.other?`<div class="meta">${t('deletedCats',fmt(C.other))}</div>`:'');
 
   renderGoals();renderLog();
   if(S.hv==='dash')renderDash();else S.dashDirty=true;
   fitPager();
 }
 
-function goalInfo(g){
-  const saved=(+g.start||0)+(S.goalSums[g.id]||0),r=g.target?saved/g.target:0;
-  let monthly=null;if(g.date){const m=Math.max(1,Math.ceil((parse(g.date)-new Date())/(864e5*30.4)));monthly=Math.max(0,(g.target-saved)/m)}
-  return {saved,r,monthly};
+function goalSaved(g){const dep=(+g.start||0)+(S.goalSums[g.id]||0);if(!g.mv)return {dep,cur:dep,gain:0};const after=sumBy((S.allE||[]).filter(e=>e.goal===g.id&&e.date>g.mv.date),e=>e.amt),cur=(+g.mv.amt||0)+after;return {dep,cur,gain:cur-dep}}
+function goalStages(g){return (g.stages||[]).filter(x=>+x.amt>0&&x.date).map(x=>({amt:+x.amt,date:x.date})).sort((a,b)=>a.amt-b.amt)}
+function goalStage(g,saved){const st=goalStages(g);if(!st.length)return {target:+g.target||0,date:g.date,idx:-1,n:0,st};let i=st.findIndex(x=>saved<x.amt);if(i<0)i=st.length-1;return {target:st[i].amt,date:st[i].date,idx:i,n:st.length,st}}
+function goalWaiting(g,gs){if(!g.after)return null;const q=gs.find(x=>x.id===g.after);if(!q||q.id===g.id)return null;return goalSaved(q).cur>=(+q.target||0)?null:q}
+function goalPath(g,gs,saved){
+  const wait=goalWaiting(g,gs);if(wait)return null;
+  const pre=g.after&&gs.find(x=>x.id===g.after);
+  const sd=pre&&pre.date&&(!g.created||pre.date>g.created)?pre.date:g.created;if(!sd)return null;
+  const pts=[[parse(sd),g.base!==undefined?+g.base:+g.start||0]];const st=goalStages(g);
+  if(st.length)st.forEach(x=>pts.push([parse(x.date),x.amt]));else if(g.date)pts.push([parse(g.date),+g.target||0]);else return null;
+  const now=new Date();let exp=pts[0][1];
+  if(now>=pts[pts.length-1][0])exp=pts[pts.length-1][1];
+  else for(let i=1;i<pts.length;i++){const [d0,a0]=pts[i-1],[d1,a1]=pts[i];if(now<d1){exp=now<=d0?a0:a0+(a1-a0)*(now-d0)/((d1-d0)||1);break}}
+  return {exp,diff:saved-exp};
+}
+function goalInfo(g,gs=S.set.goals||[]){
+  const sv=goalSaved(g),saved=sv.cur,T=+g.target||0,r=T?saved/T:0,stg=goalStage(g,saved),wait=goalWaiting(g,gs);
+  let monthly=null;
+  if(!wait&&stg.date){const m=Math.max(1,Math.ceil((parse(stg.date)-new Date())/(864e5*30.44)));monthly=Math.max(0,(stg.target-saved)/m)}
+  return {...sv,saved,r,monthly,stg,wait,path:goalPath(g,gs,saved)};
+}
+function trackHTML(g,i){
+  if(i.saved>=(+g.target||0))return '';
+  if(i.wait)return `<div class="track mid">${esc(t('trWait',i.wait.name))}</div>`;
+  if(!i.path)return '';const tol=Math.max(1,(+g.target||0)*.01);
+  return `<div class="track ${i.path.diff>tol?'ok':i.path.diff<-tol?'bad':'ok'}">${i.path.diff>tol?t('trAhead',fmt(i.path.diff)):i.path.diff<-tol?t('trBehind',fmt(-i.path.diff)):t('trOn')}</div>`;
 }
 const linkName=l=>{const c=catOf(l.cat);return cName(c)+(l.sub?' ← '+tn(l.sub):'')};
 function addMonths(n){const d=new Date();d.setMonth(d.getMonth()+n);return ymd(d)}
@@ -722,18 +812,18 @@ function analyzeGoals(cats=S.set.cats,sal=+S.set.salary||0,gs=S.set.goals||[]){
   const since=ymd(new Date(now.getFullYear(),now.getMonth(),now.getDate()-91));
   const all=local.all();
   for(const g of gs){
-    const saved=(+g.start||0)+(S.goalSums[g.id]||0),rem=Math.max(0,(+g.target||0)-saved);
+    const gi=goalInfo(g,gs),saved=gi.saved,fin=saved>=(+g.target||0),rem=fin?0:Math.max(0,gi.stg.target-saved),wait=gi.wait,dd=gi.stg.date;
     let m=null,need=null,late=false;
-    if(g.date){m=Math.ceil((parse(g.date)-now)/(864e5*30.44));if(m<1){late=rem>0;m=1}need=rem/m}
+    if(dd&&!wait){m=Math.ceil((parse(dd)-now)/(864e5*30.44));if(m<1){late=rem>0;m=1}need=rem/m}
     const pace=sumBy(all.filter(e=>e.goal===g.id&&e.kind!=='inc'&&e.date>=since),e=>e.amt)/3;
     const lc=g.link&&svc.find(c=>c.id===g.link.cat);
-    res[g.id]={g,saved,rem,m,need,late,pc:0,pace,mine:hasM(g),src:lc||null,cat:lc||svc[0]||null};
+    res[g.id]={g,saved,rem,m,need,late,pc:0,pace,mine:hasM(g)&&!wait,src:lc||null,cat:lc||svc[0]||null,wait};
   }
   const P={};for(const c of svc)P[c.id]={c,plan:amt(c),mine:0,auto:0};
   let unlMine=0;
   for(const id in res){const r=res[id];if(!r.mine)continue;r.pc=Math.max(0,+r.g.monthly||0);if(r.rem<=0)r.pc=0;if(r.src)P[r.src.id].mine+=r.pc;else unlMine+=r.pc}
   const share=(list,pool)=>{
-    const act=list.filter(r=>r.rem>0&&!r.late);if(!act.length||pool<=0)return Math.max(0,pool);
+    const act=list.filter(r=>r.rem>0&&!r.late&&!r.wait);if(!act.length||pool<=0)return Math.max(0,pool);
     const w=act.map(r=>r.need??r.rem/12),W=w.reduce((a,b)=>a+b,0)||1;let left=pool;
     act.forEach((r,i)=>{const give=Math.min(pool*w[i]/W,r.need??Infinity);r.pc=give;left-=give});
     for(const r of act){if(left<=0)break;const add=Math.min(left,(r.need??Infinity)-r.pc);if(add>0){r.pc+=add;left-=add}}
@@ -745,7 +835,7 @@ function analyzeGoals(cats=S.set.cats,sal=+S.set.salary||0,gs=S.set.goals||[]){
   if(unlMine>free+.5){const f=free/unlMine;for(const r of unl)if(r.mine&&r.pc>0){r.typed=r.pc;r.pc*=f}}const fl=share(unl.filter(r=>!r.mine),freeA);
   let needT=0;
   for(const r of R){
-    if(r.rem<=0)r.st='done';else if(r.late)r.st='late';
+    if(r.rem<=0&&!r.wait)r.st='done';else if(r.wait){r.st='wait';r.pc=0}else if(r.late)r.st='late';
     else if(r.need===null)r.st=r.pc>0?'nodate':'nofund';
     else{needT+=r.need;r.st=r.pc>=r.need*.98?'ok':r.pc>=r.need*.75?'close':(r.pc<=0?'nofund':'no')}
     r.eta=r.pc>0&&r.rem>0?addMonths(Math.ceil(r.rem/r.pc)):null;r.gap=r.need!==null?Math.max(0,r.need-r.pc):0;
@@ -754,12 +844,13 @@ function analyzeGoals(cats=S.set.cats,sal=+S.set.salary||0,gs=S.set.goals||[]){
   const sharesT=sumBy(R.filter(r=>r.rem>0),r=>r.pc);
   return {svPlan,needT,res,P,sharesT,free:Math.max(0,fl),unlMine,dated:gs.some(g=>g.date)};
 }
-const stCls={ok:'ok',close:'close',no:'no',late:'late',done:'done',nodate:'ok',nofund:'no'};
-const stKey={ok:'stOk',close:'stClose',no:'stNo',late:'stLate',done:'stDone',nodate:'stNoDate',nofund:'stNoFund'};
+const stCls={ok:'ok',close:'close',no:'no',late:'late',done:'done',nodate:'ok',nofund:'no',wait:'wait'};
+const stKey={ok:'stOk',close:'stClose',no:'stNo',late:'stLate',done:'stDone',nodate:'stNoDate',nofund:'stNoFund',wait:'stWait'};
 const mLbl=d=>dLbl(d,{month:'long',year:'numeric'});
 function gaBlock(r,sal){
   const L=[],src=r.src?tn(r.src.name):t('gaPool');
-  if(r.st==='done')L.push(t('gaDoneT'));
+  if(r.st==='wait')L.push(t('gaWait',r.wait.name));
+  else if(r.st==='done')L.push(t('gaDoneT'));
   else if(r.st==='late')L.push(t('gaLate',fmt(r.rem)));
   else if(r.pc<=0)L.push(r.mine?t('gaZeroMine'):t('gaZero',src));
   else{
@@ -779,12 +870,12 @@ function gaBlock(r,sal){
     fix=`<div>${t('gaFix')}</div><ul>${it.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
   }
   if(r.pace>0&&r.st!=='done')L.push(t('gaActual',fmt(r.pace)));
-  const btn=r.st!=='done'&&!r.mine?`<div><button class="btn sm ghost" data-eg="${esc(r.g.id)}" data-gfocus="1">${t('gaSetShare')}</button></div>`:'';
+  const btn=r.st!=='done'&&r.st!=='wait'&&!r.mine?`<div><button class="btn sm ghost" data-eg="${esc(r.g.id)}" data-gfocus="1">${t('gaSetShare')}</button></div>`:'';
   return `<div class="ga ${stCls[r.st]}"><b>${t(stKey[r.st])}</b>${L.map(x=>`<span>${esc(x)}</span>`).join('')}${fix}${btn}</div>`;
 }
 function renderGoals(){
   const gs=S.set.goals||[],A=analyzeGoals(),sal=+S.set.salary||0;S.lastA=A;
-  $('goalMini').innerHTML=gs.length?gs.map(g=>{const i=goalInfo(g),r=A.res[g.id];return `<div class="cat"><div class="top"><span class="nm">${esc(g.name)} <span class="gpill ${stCls[r.st]}">${t(stKey[r.st])}</span></span><span class="num">${Math.round(i.r*100)}%</span></div><div class="bar"><i style="width:${Math.min(100,i.r*100)}%;background:var(--em)"></i></div><div class="meta"><span>${t('ofT',fmt(i.saved),fmt(g.target))}</span>${i.monthly!==null?`<span>${t('needMonthly',fmt(i.monthly))}</span>`:''}</div></div>`}).join(''):`<p class="empty">${t('noGoals')} <button class="btn sm em" data-go="goals">${t('addGoalS')}</button></p>`;
+  $('goalMini').innerHTML=gs.length?gs.map(g=>{const i=goalInfo(g),r=A.res[g.id];return `<div class="cat"><div class="top"><span class="nm">${esc(g.name)} <span class="gpill ${stCls[r.st]}">${t(stKey[r.st])}</span></span><span class="num">${Math.round(i.r*100)}%</span></div><div class="bar"><i style="width:${Math.min(100,i.r*100)}%;background:var(--em)"></i>${i.stg.st.slice(0,-1).map(x=>`<span class="tk" style="inset-inline-start:${x.amt/(+g.target||1)*100}%"></span>`).join('')}</div><div class="meta"><span>${t('ofT',fmt(i.saved),fmt(g.target))}</span>${i.monthly!==null&&!i.wait&&i.saved<g.target?`<span>${t('needMonthly',fmt(i.monthly))}</span>`:''}</div>${trackHTML(g,i).replace('class="track','style="font-size:13px;margin-top:4px" class="track')}</div>`}).join(''):`<p class="empty">${t('noGoals')} <button class="btn sm em" data-go="goals">${t('addGoalS')}</button></p>`;
   if(gs.length){
     const mx=Math.max(A.svPlan,A.needT,A.sharesT)||1,ok=A.needT<=A.svPlan*1.001;
     $('gSum').innerHTML=`<div class="gsum"><h3>${t('gaTitle')}</h3>${A.dated?`<div class="cmp">
@@ -795,10 +886,16 @@ function renderGoals(){
       ${Object.values(A.P).filter(q=>q.mine>q.plan+.5).map(q=>`<div class="over" style="font-size:14px">${esc(t('gaOverCat',tn(q.c.name),fmt(q.mine),fmt(q.plan)))}</div>`).join('')}
       ${A.free>=1?`<div class="note" style="margin:4px 0 0">${t('gaFree',fmt(A.free))}</div>`:''}<p class="note" style="margin:6px 0 0">${t('gaFoot')}</p></div>`;
   }else $('gSum').innerHTML='';
-  $('goalList').innerHTML=gs.length?gs.map(g=>{const i=goalInfo(g);return `<div class="goal"><h4><span>${esc(g.name)}</span><button class="btn sm ghost" data-eg="${esc(g.id)}">${t('edit')}</button></h4>${g.link?`<div class="auto">${esc(t('linkedTo',linkName(g.link)))}</div>`:''}
-    <div class="num l">${fmt(i.saved)} <small style="font-size:15px">/ ${fmt(g.target)} ${t('sarU')}</small></div>
-    <div class="bar" style="height:14px"><i style="width:${Math.min(100,i.r*100)}%;background:var(--em)"></i></div>
-    <div class="meta"><span>${t('goalLeft',Math.round(i.r*100),fmt(Math.max(0,g.target-i.saved)))}</span>${g.date?`<span>${t('goalDue',dLbl(g.date,{month:'short',year:'numeric'}),fmt(i.monthly))}</span>`:''}</div>${gaBlock(A.res[g.id],sal)}</div>`}).join(''):`<p class="empty">${t('goalsEmpty')}</p>`;
+  $('goalList').innerHTML=gs.length?gs.map(g=>{const i=goalInfo(g),T=+g.target||0,st=i.stg.st;
+    const stLine=st.length?(i.saved>=T?`<div class="meta"><span class="ok">${t('stgDone')}</span></div>`:i.wait?'':`<div class="meta"><span>${t('stgNow',i.stg.idx+1,i.stg.n,fmt(i.stg.target),dLbl(i.stg.date,{month:'short',year:'numeric'}),fmt(i.monthly||0))}</span></div>`):
+      `<div class="meta"><span>${t('goalLeft',Math.round(i.r*100),fmt(Math.max(0,T-i.saved)))}</span>${g.date&&!i.wait&&i.saved<T?`<span>${t('goalDue',dLbl(g.date,{month:'short',year:'numeric'}),fmt(i.monthly))}</span>`:''}</div>`;
+    const chips=st.length?`<div class="stg">${st.map((x,k)=>`<span class="${i.saved>=x.amt?'done':k===i.stg.idx?'cur':''}">${k+1}${i.saved>=x.amt?' ✓':''} · ${fmt(x.amt)} · ${dLbl(x.date,{month:'short',year:'numeric'})}</span>`).join('')}</div>`:'';
+    const mv=g.mv?`<div class="mv"><span>${t('mvLine',fmt(i.dep),fmt(i.cur))}</span><span class="g ${i.gain>=0?'up':'dn'}">${i.gain>=0?'+':'−'}${fmt(Math.abs(i.gain))}${i.dep?` (${i.gain>=0?'+':'−'}${pf(Math.round(Math.abs(i.gain)/i.dep*1000)/10)}%)`:''}</span></div>`:'';
+    return `<div class="goal"><h4><span>${esc(g.name)}</span><button class="btn sm ghost" data-eg="${esc(g.id)}">${t('edit')}</button></h4>${g.note?`<div class="gnoteL">${esc(g.note)}</div>`:''}${g.link?`<div class="auto">${esc(t('linkedTo',linkName(g.link)))}</div>`:''}
+    <div class="num l">${fmt(i.saved)} <small style="font-size:15px">/ ${fmt(T)} ${t('sarU')}</small></div>
+    <div class="bar" style="height:14px"><i style="width:${Math.min(100,i.r*100)}%;background:var(--em)"></i>${st.slice(0,-1).map(x=>`<span class="tk" style="inset-inline-start:${x.amt/(T||1)*100}%"></span>`).join('')}</div>
+    ${stLine}${chips}${trackHTML(g,i)}${mv}
+    ${g.mv?`<div style="margin-top:8px"><button class="btn sm ghost" data-eg="${esc(g.id)}" data-gmv="1">${t('mvUpd')}</button></div>`:''}${gaBlock(A.res[g.id],sal)}</div>`}).join(''):`<p class="empty">${t('goalsEmpty')}</p>`;
 }
 
 function renderLog(){
@@ -824,6 +921,7 @@ function renderLog(){
 const NS='http://www.w3.org/2000/svg';
 const sumBy=(a,f)=>a.reduce((s,e)=>s+f(e),0);
 const isSave=e=>catOf(e.cat)?.type==='save';
+const isSpend=e=>(catOf(e.cat)?.type||'spend')==='spend';
 const kfmt=n=>Math.abs(n)>=1000?(Math.round(n/100)/10).toLocaleString('en-US')+'k':fmt(n);
 function rRange(){
   const n=new Date(),o=S.roff;
@@ -845,7 +943,7 @@ function renderDash(){
   const R=rRange(),all=local.all().filter(e=>e.date>=R.s&&e.date<=R.e),sal=+S.set.salary||0;
   $('rLbl').textContent=R.lbl;$('rNext').disabled=S.roff>=0;$('rNext').style.opacity=S.roff>=0?.35:1;
   document.querySelectorAll('[data-rmode]').forEach(b=>b.classList.toggle('on',b.dataset.rmode===S.rmode));
-  const ex=all.filter(e=>e.kind!=='inc'),inc=all.filter(e=>e.kind==='inc'),sp=ex.filter(e=>!isSave(e)),sv=ex.filter(isSave);
+  const ex=all.filter(e=>e.kind!=='inc'),inc=all.filter(e=>e.kind==='inc'),sp=ex.filter(isSpend),sv=ex.filter(isSave);
   const spT=sumBy(sp,e=>e.amt),svT=sumBy(sv,e=>e.amt),incT=sumBy(inc,e=>e.amt);
   const cats=S.set.cats.map(c=>({...c,plan:sal*c.pct/100,spent:sumBy(ex.filter(e=>e.cat===c.id),e=>e.amt)}));
   const other=sumBy(ex.filter(e=>!catOf(e.cat)),e=>e.amt);
@@ -869,22 +967,22 @@ function renderDash(){
     drawBurn(R,sp,spLim,el);
   }else if(W){
     $('dAT').textContent=t('aWeek');$('dAL').innerHTML=L2;
-    const rows=[];for(let i=0;i<7;i++){const d=new Date(R.sd);d.setDate(d.getDate()+i);const s=ymd(d),a=ex.filter(e=>e.date===s);rows.push({lbl:LANG==='en'?DAYS.en[d.getDay()].slice(0,3):DAYS.ar[d.getDay()].replace(/^ال/,''),tip:dLbl(s,{weekday:'long',day:'numeric',month:'short'}),sp:sumBy(a.filter(e=>!isSave(e)),e=>e.amt),sv:sumBy(a.filter(isSave),e=>e.amt)})}
+    const rows=[];for(let i=0;i<7;i++){const d=new Date(R.sd);d.setDate(d.getDate()+i);const s=ymd(d),a=ex.filter(e=>e.date===s);rows.push({lbl:LANG==='en'?DAYS.en[d.getDay()].slice(0,3):DAYS.ar[d.getDay()].replace(/^ال/,''),tip:dLbl(s,{weekday:'long',day:'numeric',month:'short'}),sp:sumBy(a.filter(isSpend),e=>e.amt),sv:sumBy(a.filter(isSave),e=>e.amt)})}
     drawCols($('dA'),rows,t('aWeek'));$('dAN').textContent=spLim?t('avgDaily',fmt(spT/Math.max(1,Math.min(7,el||7))),fmt(spLim/7)):'';
   }else{
     $('dAT').textContent=t('aYear');$('dAL').innerHTML=L2;
     const rows=[],A=local.all();
-    for(let m=0;m<12;m++){const sd=new Date(R.y,m,1),ed=new Date(R.y,m+1,0),s=ymd(sd),e2=ymd(ed),a=A.filter(e=>e.kind!=='inc'&&e.date>=s&&e.date<=e2);rows.push({lbl:String(m+1),tip:dLbl(s,{month:'long',year:'numeric'}),sp:sumBy(a.filter(e=>!isSave(e)),e=>e.amt),sv:sumBy(a.filter(isSave),e=>e.amt),cur:today>=s&&today<=e2})}
+    for(let m=0;m<12;m++){const sd=new Date(R.y,m,1),ed=new Date(R.y,m+1,0),s=ymd(sd),e2=ymd(ed),a=A.filter(e=>e.kind!=='inc'&&e.date>=s&&e.date<=e2);rows.push({lbl:String(m+1),tip:dLbl(s,{month:'long',year:'numeric'}),sp:sumBy(a.filter(isSpend),e=>e.amt),sv:sumBy(a.filter(isSave),e=>e.amt),cur:today>=s&&today<=e2})}
     drawCols($('dA'),rows,t('aYear'));$('dAN').textContent=spLim?t('yearNote',fmt(spT),fmt(spLim)):'';
   }
   // chart B (month only)
   $('dBW').hidden=S.rmode!=='month';
-  if(S.rmode==='month'){const A=local.all(),rows=[];for(let o=S.roff-5;o<=S.roff;o++){const p=period(o),a=A.filter(e=>e.kind!=='inc'&&e.date>=p.s&&e.date<=p.e);rows.push({lbl:dLbl(p.s,{month:'short'}),tip:dLbl(p.s,{month:'short',year:'2-digit'}),sp:sumBy(a.filter(e=>!isSave(e)),e=>e.amt),sv:sumBy(a.filter(isSave),e=>e.amt),cur:o===S.roff})}drawCols($('dTrend'),rows,t('trendT'))}
+  if(S.rmode==='month'){const A=local.all(),rows=[];for(let o=S.roff-5;o<=S.roff;o++){const p=period(o),a=A.filter(e=>e.kind!=='inc'&&e.date>=p.s&&e.date<=p.e);rows.push({lbl:dLbl(p.s,{month:'short'}),tip:dLbl(p.s,{month:'short',year:'2-digit'}),sp:sumBy(a.filter(isSpend),e=>e.amt),sv:sumBy(a.filter(isSave),e=>e.amt),cur:o===S.roff})}drawCols($('dTrend'),rows,t('trendT'))}
   // extra income
   $('dIncW').hidden=!inc.length;
   $('dInc').innerHTML=inc.sort((a,b)=>b.date.localeCompare(a.date)).map(e=>{const gl=e.goal&&(S.set.goals||[]).find(g=>g.id===e.goal);return `<div class="hb" style="grid-template-columns:minmax(0,1fr) auto"><span>${esc(tn(e.src||'أخرى'))} <small class="note">${dLbl(e.date)}${gl?' ← '+esc(gl.name):''}</small></span><span class="num plus">+${fmt(e.amt)}</span></div>`}).join('');
   // top + weekday
-  const by={};for(const e of sp){const kk=e.sub||catOf(e.cat)?.name||'أخرى';(by[kk]=by[kk]||{v:0,col:catOf(e.cat)?.color||'var(--mute)'}).v+=e.amt}
+  const by={};for(const e of ex.filter(e=>!isSave(e))){const kk=e.sub||catOf(e.cat)?.name||'أخرى';(by[kk]=by[kk]||{v:0,col:catOf(e.cat)?.color||'var(--mute)'}).v+=e.amt}
   const top=Object.entries(by).sort((a,b)=>b[1].v-a[1].v).slice(0,6),mx=top[0]?.[1].v||1;
   $('dTop').innerHTML=top.length?top.map(([n,o])=>`<div class="hb" data-tip="${esc(tn(n))}: ${fmt(o.v)} ${t('sarU')} (${t('ofSpend',Math.round(o.v/(spT||1)*100))})"><span>${esc(tn(n))}</span><span class="t"><i style="width:${o.v/mx*100}%;background:${o.col}"></i></span><span class="num">${fmt(o.v)}</span></div>`).join(''):`<p class="empty">${t('noExpYet')}</p>`;
   $('dWdW').hidden=W;
@@ -989,12 +1087,23 @@ function renderPlan(){
   $('pList').innerHTML=draftCats.map((c,i)=>`<div class="pedit" data-i="${i}" style="border-inline-start:5px solid ${c.color}">
     <input class="nm" data-k="name" value="${esc(tn(c.name))}" aria-label="${t('catName')}">
     <div class="r"><label>${t('amtSar')}<input data-k="amt" type="number" inputmode="decimal" min="0" value="${sal?Math.round(sal*(+c.pct||0)/100):''}" placeholder="${sal?'0':t('salFirst')}" ${sal?'':'disabled'}></label><label>${t('pct')}<input data-k="pct" type="number" inputmode="decimal" min="0" max="100" step="any" value="${pf(c.pct)}"></label></div>
-    <select data-k="type" aria-label="type"><option value="spend" ${c.type==='spend'?'selected':''}>${t('typeSpend')}</option><option value="save" ${c.type==='save'?'selected':''}>${t('typeSave')}</option></select>
+    <select data-k="type" aria-label="type"><option value="spend" ${c.type==='spend'?'selected':''}>${t('typeSpend')}</option><option value="save" ${c.type==='save'?'selected':''}>${t('typeSave')}</option><option value="fund" ${c.type==='fund'?'selected':''}>${t('typeFund')}</option></select>
+    ${c.type==='fund'?`<label class="f" style="margin:8px 0 0">${t('fBalL')}<input data-k="fbal" type="number" inputmode="decimal" min="0" value="${+c.fundBal||0}"></label>`:''}
     <label class="f" style="margin:8px 0 0">${t('subsL')}<input data-k="subs" value="${esc(c.subs.map(tn).join(LANG==='en'?', ':'، '))}"></label>
+    ${c.type!=='save'?`<div class="sbud" data-sbw>${sbHTML(c)}</div>`:''}
     ${c.type==='save'?gaBox(c.id,draftGoals.filter(g=>g.link&&g.link.cat===c.id)):''}
     <div style="text-align:end;margin-top:6px"><button class="btn sm bad" data-rm="${i}" type="button">${t('delCat')}</button></div></div>`).join('')
     +(()=>{const sv=draftCats.filter(c=>c.type==='save').map(c=>c.id),u=draftGoals.filter(g=>!g.link||!sv.includes(g.link.cat));return u.length&&sv.length?`<div class="pedit gaonly">${gaBox('',u)}<p class="note" style="margin:6px 0 0">${t('paUnlN')}</p></div>`:''})();
-  updAlloc();
+  updAlloc();document.querySelectorAll('#pList .pedit[data-i]').forEach(updSB);
+}
+function sbHTML(c){
+  if(!c.subs.length)return '';const b=c.budgets||{};
+  return `<div class="note" style="margin:0">${t(c.type==='fund'?'sbTY':'sbT')}</div>${c.subs.map(sb=>`<div class="sbr"><span>${esc(tn(sb))}</span><input data-k="sb" data-sub="${esc(sb)}" type="number" inputmode="decimal" min="0" value="${+b[sb]||''}" placeholder="—"></div>`).join('')}<div class="sbf"></div>`;
+}
+function updSB(box){
+  const c=draftCats[+box.dataset.i],f=box.querySelector('.sbf');if(!f)return;const sal=+$('sSalary').value||0,plan=sal*(+c.pct||0)/100,b=c.budgets||{},sum=sumBy(c.subs,k=>+b[k]||0);
+  if(c.type==='fund'){const y=plan*12;f.innerHTML=`<span class="${sum>y+.5?'over':'ok'}">${t('sbSumY',fmt(sum),fmt(y))}</span>`}
+  else f.innerHTML=`<span class="${sum>plan+.5?'over':Math.abs(sum-plan)<1?'ok':'wn'}">${t('sbSum',fmt(sum),fmt(plan))}</span>`;
 }
 function gaBox(cid,gs){
   if(!gs.length)return '';
@@ -1038,7 +1147,8 @@ function drawF(){
   const inc=F.kind==='inc',tr=!inc&&catOf(F.cat)?.type==='save';
   document.querySelectorAll('[data-fk]').forEach(b=>b.classList.toggle('on',b.dataset.fk===F.kind));
   $('fTitle').textContent=t(inc?(S.editId?'editInc':'newInc'):S.editId?(tr?'editTr':'editExp'):(tr?'newTr':'newExp'));
-  $('fKind').textContent=t(inc?'incHint':tr?'trHint':'spHint');
+  const cf=!inc&&catOf(F.cat)?.type==='fund'?catOf(F.cat):null;
+  $('fKind').textContent=cf?t('fdHint',tn(cf.name),fmt(fundBal(cf))):t(inc?'incHint':tr?'trHint':'spHint');
   $('fTxW').hidden=inc;$('fIncW').hidden=!inc;
   $('fCats').innerHTML=S.set.cats.map(c=>`<button type="button" class="chip ${F.cat===c.id?'on':''}" data-fc="${esc(c.id)}">${esc(tn(c.name))}</button>`).join('');
   const c=catOf(F.cat);
@@ -1072,13 +1182,26 @@ function openGoal(g){
   $('gName').value=g?.name||'';$('gTarget').value=g?.target||'';$('gStart').value=g?.start||0;$('gDate').value=g?.date||'';$('gErr').textContent='';
   $('gLink').innerHTML=`<option value="">${t('noLink')}</option>`+S.set.cats.filter(c=>c.type==='save').map(c=>`<option value="${esc(c.id)}|">${esc(t('allOf',tn(c.name)))}</option>`+c.subs.map(s=>`<option value="${esc(c.id)}|${esc(s)}">${esc(tn(c.name))} ← ${esc(tn(s))}</option>`).join('')).join('');
   $('gLink').value=g?.link?g.link.cat+'|'+(g.link.sub||''):'';$('gPast').checked=!g?.link;
-  $('gMonthly').value=g&&hasM(g)?+g.monthly:'';gmHint();
+  $('gMonthly').value=g&&hasM(g)?+g.monthly:'';
+  $('gNote').value=g?.note||'';
+  const st=g?goalStages(g):[];$('gStgOn').checked=st.length>0;drawStg(st.length?st:[{amt:'',date:''}]);
+  $('gAfter').innerHTML=`<option value="">${t('gAfterNone')}</option>`+(S.set.goals||[]).filter(x=>x.id!==g?.id).map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');$('gAfter').value=g?.after||'';
+  $('gMv').value=g?.mv?+g.mv.amt:'';$('gMvN').textContent=g?.mv?t('mvNote',dLbl(g.mv.date,{day:'numeric',month:'short',year:'numeric'})):'';
+  $('gMore').open=!!(st.length||g?.after||g?.mv);stgVis();gmHint();
   $('gdlg').showModal();
 }
 
+function drawStg(st){$('gStgL').innerHTML=st.map(x=>`<div class="stgRow"><input type="number" inputmode="decimal" min="0" data-sa value="${x.amt}" placeholder="${t('stgAmt')}"><input type="date" data-sd value="${x.date||''}"><button type="button" data-srm aria-label="×">×</button></div>`).join('')}
+function readStg(){return [...$('gStgL').querySelectorAll('.stgRow')].map(r=>({amt:+r.querySelector('[data-sa]').value||0,date:r.querySelector('[data-sd]').value})).filter(x=>x.amt>0&&x.date).sort((a,b)=>a.amt-b.amt)}
+function stgVis(){const on=$('gStgOn').checked;$('gStgBox').hidden=!on;$('gTW').querySelector('label').hidden=on;$('gDW').hidden=on}
+$('gStgOn').onchange=()=>{stgVis();gmHint()};
+$('gStgAdd').onclick=()=>{const st=[...$('gStgL').querySelectorAll('.stgRow')].map(r=>({amt:r.querySelector('[data-sa]').value,date:r.querySelector('[data-sd]').value}));st.push({amt:'',date:''});drawStg(st)};
+$('gStgL').addEventListener('click',e=>{const b=e.target.closest('[data-srm]');if(!b)return;const rows=$('gStgL').querySelectorAll('.stgRow');if(rows.length>1)b.closest('.stgRow').remove();else{rows[0].querySelectorAll('input').forEach(i=>i.value='')}gmHint()});
+$('gStgL').addEventListener('input',gmHint);
 function gmHint(){
   const lv=$('gLink').value,cid=lv?lv.split('|')[0]:'',sal=+S.set.salary||0;
-  const g={id:editGoal||'__new',name:'',target:+$('gTarget').value||0,start:+$('gStart').value||0,date:$('gDate').value,link:cid?{cat:cid,sub:''}:null,monthly:null};
+  const stg=$('gStgOn').checked?readStg():[],old=(S.set.goals||[]).find(x=>x.id===editGoal);
+  const g={id:editGoal||'__new',name:'',target:stg.length?stg[stg.length-1].amt:+$('gTarget').value||0,start:+$('gStart').value||0,date:stg.length?stg[stg.length-1].date:$('gDate').value,link:cid?{cat:cid,sub:''}:null,monthly:null,stages:stg,after:$('gAfter').value||'',created:old?.created||ymd(new Date()),mv:old?.mv};
   const others=(S.set.goals||[]).filter(x=>x.id!==g.id),A=analyzeGoals(S.set.cats,sal,[...others,g]),r=A.res[g.id];
   const out=[];
   if(r&&r.need!==null&&r.rem>0)out.push(`<span>${t('gmNeed',fmt(r.need))}</span><button type="button" data-gmuse="${Math.ceil(r.need)}">${t('gmUse',fmt(Math.ceil(r.need)))}</button>`);
@@ -1155,7 +1278,7 @@ document.addEventListener('click',ev=>{
   else if(d.fc){F.cat=d.fc;F.sub='';F.goal=autoGoal();drawF()}
   else if(d.fs){F.sub=F.sub===d.fs?'':d.fs;F.goal=autoGoal();drawF()}
   else if(d.fg!==undefined){F.goal=d.fg;drawF()}
-  else if(d.eg){openGoal((S.set.goals||[]).find(g=>g.id===d.eg));if(d.gfocus)setTimeout(()=>{$('gMonthly').scrollIntoView({block:'center'});$('gMonthly').focus()},350)}
+  else if(d.eg){openGoal((S.set.goals||[]).find(g=>g.id===d.eg));if(d.gmv)setTimeout(()=>{$('gMore').open=true;$('gMv').scrollIntoView({block:'center'});$('gMv').focus()},350);if(d.gfocus)setTimeout(()=>{$('gMonthly').scrollIntoView({block:'center'});$('gMonthly').focus()},350)}
   else if(d.rm){draftCats.splice(+d.rm,1);renderPlan()}
   else if(d.preset){draftCats=mkCats(d.preset);renderPlan()}
   else if(d.th)setTheme(d.th);
@@ -1181,11 +1304,13 @@ $('pList').addEventListener('input',e=>{
   if(e.target.dataset.gm){const g=draftGoals.find(x=>x.id===e.target.dataset.gm);if(g){const v=e.target.value.trim();g.monthly=v===''?null:Math.max(0,+v||0)}updAlloc();return}
   const box=e.target.closest('.pedit'),k=e.target.dataset.k;if(!box||!k)return;
   const c=draftCats[+box.dataset.i],sal=+$('sSalary').value||0;
-  if(k==='pct'){c.pct=Math.max(0,+e.target.value||0);if(sal)box.querySelector('[data-k=amt]').value=Math.round(sal*c.pct/100);updAlloc()}
-  else if(k==='amt'){const v=Math.max(0,+e.target.value||0);c.pct=sal?Math.round(v/sal*1e6)/1e4:0;box.querySelector('[data-k=pct]').value=pf(c.pct);updAlloc()}
-  else if(k==='subs'){const shown=e.target.value.split(/[,،]/).map(s=>s.trim()).filter(Boolean);c.subs=shown.map(s=>c.subs.find(o=>tn(o)===s)||s)}
+  if(k==='pct'){c.pct=Math.max(0,+e.target.value||0);if(sal)box.querySelector('[data-k=amt]').value=Math.round(sal*c.pct/100);updAlloc();updSB(box)}
+  else if(k==='amt'){const v=Math.max(0,+e.target.value||0);c.pct=sal?Math.round(v/sal*1e6)/1e4:0;box.querySelector('[data-k=pct]').value=pf(c.pct);updAlloc();updSB(box)}
+  else if(k==='subs'){const shown=e.target.value.split(/[,،]/).map(s=>s.trim()).filter(Boolean);c.subs=shown.map(s=>c.subs.find(o=>tn(o)===s)||s);const w=box.querySelector('[data-sbw]');if(w){w.innerHTML=sbHTML(c);updSB(box)}}
+  else if(k==='sb'){c.budgets={...(c.budgets||{}),[e.target.dataset.sub]:Math.max(0,+e.target.value||0)};updSB(box)}
+  else if(k==='fbal'){c.fundBal=Math.max(0,+e.target.value||0);c.fundStart=period(0).s}
   else if(k==='name'){c.name=tn(c.name)===e.target.value?c.name:e.target.value}
-  else if(k==='type'){c.type=e.target.value;renderPlan()}
+  else if(k==='type'){c.type=e.target.value;if(c.type==='fund'&&!c.fundStart)c.fundStart=period(0).s;renderPlan()}
   else c[k]=e.target.value;
 });
 $('sSalary').oninput=()=>{const sal=+$('sSalary').value||0;document.querySelectorAll('#pList .pedit').forEach(b=>{const c=draftCats[+b.dataset.i],a=b.querySelector('[data-k=amt]');a.disabled=!sal;a.placeholder=sal?'0':t('salFirst');a.value=sal?Math.round(sal*(+c.pct||0)/100):''});updAlloc()};
@@ -1194,18 +1319,21 @@ $('addCat').onclick=()=>{draftCats.push({id:'c'+uid(),name:'قسم جديد',pct
 $('savePlan').onclick=async()=>{
   const tot=Math.round(draftCats.reduce((a,c)=>a+(+c.pct||0),0)*100)/100;
   if(draftCats.some(c=>!String(c.name).trim())){$('planMsg').textContent=t('needName');return}
-  S.set={...S.set,salary:+$('sSalary').value||0,payday:Math.min(28,Math.max(1,+$('sPay').value||27)),cats:draftCats.map(c=>({...c,name:String(c.name).trim(),pct:+c.pct||0})),goals:(S.set.goals||[]).map(g=>{const d=draftGoals.find(x=>x.id===g.id);return d?{...g,monthly:d.monthly??null}:g})};
+  S.set={...S.set,salary:+$('sSalary').value||0,payday:Math.min(28,Math.max(1,+$('sPay').value||27)),cats:draftCats.map(c=>{const o={...c,name:String(c.name).trim(),pct:+c.pct||0};if(o.budgets){const b={};for(const k of o.subs)if(+o.budgets[k]>0)b[k]=+o.budgets[k];o.budgets=b}if(o.type==='fund'&&!o.fundStart)o.fundStart=period(0).s;return o}),goals:(S.set.goals||[]).map(g=>{const d=draftGoals.find(x=>x.id===g.id);return d?{...g,monthly:d.monthly??null}:g})};
   await saveSettings();$('planMsg').textContent=Math.abs(tot-100)<0.05?t('saved'):t('savedWarn',pf(tot));load();draftCats=structuredClone(S.set.cats);draftGoals=structuredClone(S.set.goals||[]);renderPlan();
 };
 $('rDay').onchange=$('rTime').onchange=()=>{S.set={...S.set,remDay:+$('rDay').value,remTime:$('rTime').value};saveSettings();render()};
 $('addGoal').onclick=()=>openGoal();
 $('gSave').onclick=async()=>{
-  const name=$('gName').value.trim(),target=+$('gTarget').value||0;
+  const name=$('gName').value.trim(),stg=$('gStgOn').checked?readStg():[],target=stg.length?stg[stg.length-1].amt:+$('gTarget').value||0;
   if(!name||!(target>0)){$('gErr').textContent=t('goalNeed');return}
   const lv=$('gLink').value,link=lv?{cat:lv.split('|')[0],sub:lv.split('|').slice(1).join('|')}:null;
-  const mv=$('gMonthly').value.trim(),g={id:editGoal||'g'+uid(),name,target,start:+$('gStart').value||0,date:$('gDate').value,link,monthly:mv===''?null:Math.max(0,+mv||0)};
+  const old=(S.set.goals||[]).find(x=>x.id===editGoal),mv=$('gMonthly').value.trim(),mvv=$('gMv').value.trim();
+  let mvo=old?.mv||null;if(mvv==='')mvo=null;else if(!mvo||+mvv!==+mvo.amt)mvo={amt:Math.max(0,+mvv||0),date:ymd(new Date())};
+  const g={id:editGoal||'g'+uid(),name,target,start:+$('gStart').value||0,date:stg.length?stg[stg.length-1].date:$('gDate').value,link,monthly:mv===''?null:Math.max(0,+mv||0),note:$('gNote').value.trim(),stages:stg,after:$('gAfter').value||'',created:old?.created||ymd(new Date()),mv:mvo};
   if(link&&$('gPast').checked){const a=local.all();let n=0;for(const e of a)if(!e.goal&&e.cat===link.cat&&(!link.sub||e.sub===link.sub)){e.goal=g.id;n++}if(n){local.save(a);setTimeout(()=>toast(t('pastAdded',n)),2700)}}
-  const gs=(S.set.goals||[]).filter(x=>x.id!==g.id);gs.push(g);S.set={...S.set,goals:gs};
+  g.base=old?(old.base!==undefined?+old.base:+old.start||0)+(g.start-(+old.start||0)):g.start+sumBy(local.all().filter(e=>e.goal===g.id),e=>e.amt);
+  const gs=[...(S.set.goals||[])],gi=gs.findIndex(x=>x.id===g.id);if(gi>=0)gs[gi]=g;else gs.push(g);S.set={...S.set,goals:gs};
   await saveSettings();closeSheet($('gdlg'));toast(t('goalSaved'));load();
 };
 $('gDel').onclick=async()=>{S.set={...S.set,goals:(S.set.goals||[]).filter(g=>g.id!==editGoal)};await saveSettings();closeSheet($('gdlg'));load();toast(t('goalDel'))};
@@ -1215,6 +1343,22 @@ $('csvCopy').onclick=async()=>{try{await navigator.clipboard.writeText(csv());to
 $('csvDl').onclick=async()=>{if(!(await dl('expenses-'+period(S.off).s+'.csv',csv(),'text/csv')))toast(t('dlFail'))};
 $('bkSave').onclick=async()=>{const data=JSON.stringify({app:'mizaniyati',v:1,at:Date.now(),settings:S.set,exp:local.all(),theme:ls.get('mz.theme','auto'),lang:LANG});
   if(await dl('mizaniyati-backup-'+ymd(new Date())+'.json',data,'application/json')){ls.set('mz.lastBk',Date.now());fillSettings();toast(t('bkSaved'))}else toast(t('bkFail'))};
+$('plImp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const d=JSON.parse(await f.text());if(d.app!=='mizaniyati'||d.kind!=='plan'||!d.settings||!Array.isArray(d.settings.cats))throw 0;
+    const P=d.settings,goals=P.goals||[];if(!confirm(t('plConfirm',P.cats.length,goals.length)))return;
+    const cm={},used=new Set(local.all().map(x=>x.cat));
+    const cats=P.cats.map((c,i)=>{const ex=S.set.cats.find(x=>x.name===c.name);const id=ex?ex.id:'c'+uid()+i;cm[c.id]=id;
+      const o={...c,id,subs:c.subs||[],color:ex?.color||COLORS[i%COLORS.length]};if(o.type==='fund'&&!o.fundStart)o.fundStart=period(0).s;return o});
+    for(const c of S.set.cats)if(!cats.some(x=>x.id===c.id)&&used.has(c.id))cats.push({...c,pct:0});
+    const gs=[...(S.set.goals||[])],gm={},today=ymd(new Date());
+    for(const g of goals){const ex=gs.find(x=>x.name===g.name),id=ex?ex.id:'g'+uid()+Math.random().toString(36).slice(2,6);gm[g.id]=id}
+    for(const g of goals){const id=gm[g.id],ex=gs.find(x=>x.id===id),linked=S.goalSums[id]||0,bal=+g.start||0;
+      const o={...(ex||{}),...g,id,link:g.link?{cat:cm[g.link.cat]||g.link.cat,sub:g.link.sub||''}:null,after:g.after?gm[g.after]||'':'',created:today,base:bal,start:Math.max(0,bal-linked)};
+      if(linked>bal)o.mv={amt:bal,date:today};
+      const st=goalStages(o);if(st.length){o.target=st[st.length-1].amt;o.date=st[st.length-1].date}
+      if(ex)gs[gs.indexOf(ex)]=o;else gs.push(o)}
+    S.set={...S.set,...(P.salary?{salary:+P.salary}:{}),cats:fixCols({cats}).cats,goals:gs};await saveSettings();
+    load();fillPlan();fillSettings();toast(t('plDone'))}catch(err){console.error(err);toast(t('badFile'))}};
 $('bkLoad').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   try{const d=JSON.parse(await f.text());if(d.app!=='mizaniyati'||!d.settings||!Array.isArray(d.exp))throw 0;
     if(!confirm(t('bkConfirm',d.exp.length)))return;
@@ -1252,6 +1396,7 @@ try{navigator.storage?.persist?.()}catch{}
 /* ================= boot ================= */
 ['gesturestart','gesturechange','gestureend'].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));
 document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+if((S.set.goals||[]).some(g=>!g.created)){S.allE=local.all();S.goalSums={};for(const e of S.allE)if(e.goal)S.goalSums[e.goal]=(S.goalSums[e.goal]||0)+e.amt;S.set={...S.set,goals:S.set.goals.map(g=>g.created?g:{...g,created:ymd(new Date()),base:goalSaved(g).cur})};ls.set('mz.settings',S.set)}
 applyGA();applyLang();applyTheme(ls.get('mz.theme','auto'));fillSettings();load();fillPlan();
 }
 </script>
