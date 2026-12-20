@@ -47,10 +47,10 @@ body::before{content:'';position:fixed;top:0;inset-inline:0;height:env(safe-area
 .mons button{flex:none;border:0;border-radius:999px;padding:8px 15px;font-size:14px;background:var(--card);color:var(--mute);min-height:38px;transition:background .2s,color .2s}
 .mons button.on{background:var(--em);color:#fff;font-weight:700}.mons button:disabled{opacity:.4}
 .hbtns{display:flex;gap:8px}
-.demobar{display:flex;align-items:center;gap:8px;margin:0 16px 10px;padding:8px 8px 8px 12px;border-radius:14px;background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--ink);font-size:13px;font-weight:500}
-.demobar span{flex:1}.demobar button{border:0;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;background:var(--bg);color:var(--ink)}.demobar button.x{background:var(--warn);color:#fff}
 html.priv input[inputmode=decimal]:not(:focus){filter:blur(6px)}html.priv #addGoal,html.priv #v-goals .gat,html.priv #v-goals .gaHint{display:none}
 .lockc{display:grid;justify-items:center;gap:4px;text-align:center;padding:22px 14px}.lockc svg{width:30px;height:30px;color:var(--mute)}.lockc small{color:var(--mute)}.lockc .btn{margin-top:8px}
+.demobar{display:flex;align-items:center;gap:8px;margin:0 16px 10px;padding:8px 8px 8px 12px;border-radius:14px;background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--ink);font-size:13px;font-weight:500}
+.demobar span{flex:1}.demobar button{border:0;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;background:var(--bg);color:var(--ink)}.demobar button.x{background:var(--warn);color:#fff}
 #tour{position:fixed;inset:0;z-index:1000}#tour[hidden]{display:none}#tour .tblk{position:absolute;inset:0}
 .thl{position:fixed;border-radius:16px;box-shadow:0 0 0 9999px rgba(0,0,0,.62);outline:2px solid rgba(255,255,255,.9);transition:top .3s cubic-bezier(.2,.8,.2,1),left .3s cubic-bezier(.2,.8,.2,1),width .3s cubic-bezier(.2,.8,.2,1),height .3s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 .thl.none{outline:0}
@@ -487,7 +487,6 @@ svg .pt{transform-box:fill-box;transform-origin:center;animation:pop .3s .8s bot
 
       <div class="gh" data-t="prvG"></div>
       <div class="grp" id="prvGrp">
-        <div class="srow"><span class="ri" style="background:var(--s4)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="rl"><span data-t="privSt"></span><small data-t="privStS"></small></span><button type="button" class="gat" id="privSt" role="switch" aria-checked="false"><span class="sw"></span></button></div>
         <button class="srow" id="demoBtn"><span class="ri" style="background:var(--warn)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><span class="rl"><span id="demoL"></span><small id="demoS"></small></span></button>
         <button class="srow" id="tourBtn"><span class="ri" style="background:var(--s2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></svg></span><span class="rl"><span data-t="tourT"></span><small data-t="tourS"></small></span></button>
       </div>
@@ -666,14 +665,11 @@ gaOverCat:['حصص الأهداف في {0} ({1}) أكثر من مبلغ القس
 paTitle:['توزيعه على الأهداف','Split across goals'],paUn:['غير مخصص {0}','{0} unassigned'],paOver:['تجاوزت القسم بـ {0}','{0} over the category'],paFull:['موزّع بالكامل ✓','Fully assigned ✓'],
 paNeed:['يحتاج {0}','needs {0}'],paUse:['استخدمه','use it'],paAutoV:['تلقائي ≈ {0}','auto ≈ {0}'],paUnl:['أهداف غير مرتبطة بقسم','Goals not linked to a category'],paUnlN:['تُموَّل من المتبقي في أقسام الادخار. تقدر تربطها من صفحة الأهداف.','Funded from what\'s left in savings categories. Link them from the Goals page.'],
 pgNeed:['أهدافك تحتاج {0}/شهر وخطة الادخار {1}/شهر','Goals need {0}/mo; savings plan is {1}/mo'],pgOk:['تكفي ✓','Enough ✓'],pgShort:['ينقص {0}','{0} short'],pgSee:['التفاصيل','Details'],
-privT:['إخفاء الأرقام','Hide numbers'],prvG:['الخصوصية والتجربة','Privacy & demo'],privSt:['ابدأ والأرقام مخفية','Start with numbers hidden'],privStS:['تخفيها وتظهرها من زر العين فوق','Toggle anytime with the eye button'],
-demoT:['وضع التجربة','Demo mode'],demoS:['بيانات وهمية وجولة تعليمية لشرح التطبيق لغيرك','Sample data and a guided tour to show the app to others'],demoX:['إنهاء وضع التجربة','Exit demo mode'],demoXS:['يرجّع بياناتك الحقيقية (يطلب Face ID)','Brings back your real data (asks for Face ID)'],
+privT:['إخفاء الأرقام','Hide numbers'],prvG:['وضع التجربة','Demo mode'],
+demoT:['ادخل وضع التجربة','Enter demo mode'],gHidden:['الأهداف مخفية','Goals are hidden'],gHiddenS:['اضغط «إظهار» أو زر العين فوق','Tap Show or the eye button at the top'],showNums:['إظهار','Show'],privOn:['الأرقام مخفية','Numbers hidden'],privOff:['الأرقام ظاهرة','Numbers visible'],demoS:['جرّب التطبيق ببيانات وهمية مع جولة تعليمية','Try the app with sample data and a guided tour'],demoX:['إنهاء وضع التجربة','Exit demo mode'],demoXS:['يرجّع بياناتك الحقيقية','Brings back your real data'],demoExitQ:['تنهي وضع التجربة وترجع لبياناتك الحقيقية؟ البيانات الوهمية بتنمسح.','Exit demo mode and return to your real data? The sample data will be deleted.'],
 tourT:['الجولة التعليمية','Guided tour'],tourS:['شرح كل خانة في التطبيق خطوة بخطوة','A step-by-step walkthrough of every screen'],tourShort:['الشرح','Tour'],demoEnd:['إنهاء','Exit'],
 demoBar:['🎓 وضع التجربة · بيانات وهمية','🎓 Demo mode · sample data'],
-demoEnterQ:['بيتحول التطبيق لبيانات وهمية للشرح والتعلم، مع جولة تعليمية.\n\nبياناتك الحقيقية تبقى محفوظة وما تتغير، وترجع لها من «إنهاء وضع التجربة».\n\nتبدأ؟','The app will switch to sample data with a guided tour.\n\nYour real data stays safe and unchanged; return to it with "Exit demo mode".\n\nStart?'],
-gHidden:['الأهداف مخفية','Goals are hidden'],gHiddenS:['اضغط «إظهار» وتأكد بـ Face ID','Tap Show and confirm with Face ID'],showNums:['إظهار','Show'],
-privOn:['الأرقام مخفية','Numbers hidden'],privOff:['الأرقام ظاهرة','Numbers visible'],authFail:['ما تم التحقق','Not verified'],
-authReset:['ما قدرنا نتحقق. تبي تعيد إعداد Face ID لهذا التطبيق؟','Couldn’t verify. Set up Face ID for this app again?'],noAuth:['جهازك ما يدعم Face ID هنا. تكمل بدونه؟','Face ID isn’t available here. Continue without it?'],
+demoEnterQ:['بيتحول التطبيق لبيانات وهمية تجرّب فيها كل شي، مع جولة تعليمية.\n\nبياناتك الحقيقية تبقى محفوظة وما تتغير، وترجع لها من «إنهاء وضع التجربة».\n\nتبدأ؟','The app will switch to sample data with a guided tour.\n\nYour real data stays safe and unchanged; return to it with "Exit demo mode".\n\nStart?'],
 tNext:['التالي','Next'],tPrev:['السابق','Back'],tSkip:['تخطي','Skip'],tDone:['ابدأ','Start'],tOf:['الخطوة {0} من {1}','Step {0} of {1}'],
 leftLbl:['المتبقي','Left'],spentS:['المصروف','Spent'],ofPlan:['من {0} ر.س','of {0} SAR'],perL:['الفترة: {0}','Period: {0}'],overLbl:['متجاوز بـ','Over by'],
 startHint:['ابدأ بإدخال راتبك وتوزيعه من تبويب الخطة','Start by entering your salary in the Plan tab'],
@@ -734,7 +730,7 @@ copied:['تم النسخ','Copied'],copyFail:['تعذر النسخ','Could not c
 bkSaved:['اختر "حفظ في الملفات" أو iCloud','Choose "Save to Files" or iCloud'],bkFail:['تعذر الحفظ','Could not save'],bkConfirm:['استرجاع النسخة ({0} عملية) سيستبدل البيانات الحالية. متأكد؟','Restoring this backup ({0} transactions) will replace your current data. Continue?'],restored:['تم الاسترجاع ✓','Restored ✓'],badFile:['الملف غير صالح','Invalid file'],
 remWeekly:['ميزانيتي: سجّل عمليات الأسبوع','My Budget: add this week\'s transactions'],remWeeklyD:['افتح ميزانيتي وسجّل كل مصروفاتك وتحويلاتك للأسبوع وشوف التزامك بالخطة.','Open My Budget, add this week\'s expenses and transfers and check your plan.'],
 remPay:['ميزانيتي: نزل الراتب - وزّعه حسب الخطة','My Budget: payday - split your salary'],remPayD:['حوّل مبالغ الادخار والاستثمار أول شي وسجّلها في ميزانيتي.','Move your savings and investments first and log them in My Budget.'],
-csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 21 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 21 · © 2026 ixYSH-apps · All rights reserved']
+csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 22 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 22 · © 2026 ixYSH-apps · All rights reserved']
 };
 const NM={'الالتزامات الثابتة':'Fixed commitments','المصروف الشهري':'Monthly spending','الادخار':'Savings','الاستثمار':'Investing','العائلة والعطاء':'Family & giving','الاحتياجات':'Needs','الرغبات':'Wants','الادخار والاستثمار':'Saving & investing','قسم جديد':'New category',
 'إيجار':'Rent','أقساط':'Installments','فواتير':'Bills','اشتراكات':'Subscriptions','جوال وإنترنت':'Phone & internet','مطاعم':'Restaurants','بنزين':'Fuel','ترفيه':'Entertainment','بقالة':'Groceries','تسوق':'Shopping','قهوة':'Coffee','سفر':'Travel',
@@ -743,7 +739,7 @@ const SRCS=['مكافأة سنوية','هدية','إعانة من العائلة
 const DAYS={ar:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']};
 const DEMO=(()=>{try{return JSON.parse(localStorage.getItem('mz.demo'))===true}catch{return false}})(),DK=['mz.settings','mz.exp','mz.lastBk','mz.ga'],lk=k=>DEMO&&DK.includes(k)?'mzd.'+k.slice(3):k;
 const ls={get(k,f){try{const v=localStorage.getItem(lk(k));return v?JSON.parse(v):f}catch{return f}},set(k,v){try{localStorage.setItem(lk(k),JSON.stringify(v))}catch{}}};
-let PRIV=ls.get('mz.privStart',false)===true;
+let PRIV=ls.get('mz.priv',false)===true;
 let LANG=ls.get('mz.lang','ar')==='en'?'en':'ar';
 const t=(k,...a)=>{let s=(STR[k]||[k,k])[LANG==='en'?1:0];a.forEach((v,i)=>s=s.split('{'+i+'}').join(v));return s};
 const tn=s=>LANG==='en'?(NM[s]||s):s;
@@ -1046,7 +1042,7 @@ function renderGoals(){
       ${Object.values(A.P).filter(q=>q.mine>q.plan+.5).map(q=>`<div class="over" style="font-size:14px">${esc(t('gaOverCat',tn(q.c.name),fmt(q.mine),fmt(q.plan)))}</div>`).join('')}
       ${A.free>=1?`<div class="note" style="margin:4px 0 0">${t('gaFree',fmt(A.free))}</div>`:''}<p class="note" style="margin:6px 0 0">${t('gaFoot')}</p></div>`;
   }else $('gSum').innerHTML='';
-  if(PRIV){const L=lockCard();$('goalMini').innerHTML=gs.length?L:$('goalMini').innerHTML;$('gSum').innerHTML='';$('goalList').innerHTML=L;return}
+  if(PRIV){const L=lockCard();if(gs.length)$('goalMini').innerHTML=L;$('gSum').innerHTML='';$('goalList').innerHTML=L;return}
   $('goalList').innerHTML=gs.length?gs.map(g=>{const i=goalInfo(g),T=+g.target||0,st=i.stg.st;
     const stLine=st.length?(i.saved>=T?`<div class="meta"><span class="ok">${t('stgDone')}</span></div>`:i.wait?'':`<div class="meta"><span>${t('stgNow',i.stg.idx+1,i.stg.n,fmt(i.stg.target),dLbl(i.stg.date,{month:'short',year:'numeric'}),fmt(i.monthly||0))}</span></div>`):
       `<div class="meta"><span>${t('goalLeft',Math.round(i.r*100),fmt(Math.max(0,T-i.saved)))}</span>${g.date&&!i.wait&&i.saved<T?`<span>${t('goalDue',dLbl(g.date,{month:'short',year:'numeric'}),fmt(i.monthly))}</span>`:''}</div>`;
@@ -1628,25 +1624,14 @@ try{navigator.storage?.persist?.()}catch{}
 document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 if((S.set.goals||[]).some(g=>!g.created)){S.allE=local.all();S.goalSums={};for(const e of S.allE)if(e.goal)S.goalSums[e.goal]=(S.goalSums[e.goal]||0)+e.amt;S.set={...S.set,goals:S.set.goals.map(g=>g.created?g:{...g,created:ymd(new Date()),base:goalSaved(g).cur})};ls.set('mz.settings',S.set)}
 
-/* ================= privacy, demo, tour ================= */
-const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))),unb64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0)),rnd=n=>crypto.getRandomValues(new Uint8Array(n));
-async function auth(){
-  if(!window.PublicKeyCredential||!navigator.credentials)return confirm(t('noAuth'));
-  const id=ls.get('mz.authId',null);
-  try{
-    if(!id){const c=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:t('app')},user:{id:rnd(16),name:'mybudget',displayName:t('app')},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'preferred'},timeout:60000}});
-      if(!c)return false;ls.set('mz.authId',b64(c.rawId));return true}
-    const a=await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:'public-key',id:unb64(id)}],userVerification:'required',timeout:60000}});return !!a;
-  }catch(e){console.warn(e);if(id&&confirm(t('authReset'))){ls.set('mz.authId',null);return auth()}toast(t('authFail'));return false}
-}
+/* ================= hide numbers, demo, tour ================= */
 const EYE_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',EYE_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
 const lockCard=()=>`<div class="lockc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><b>${t('gHidden')}</b><small>${t('gHiddenS')}</small><button type="button" class="btn sm em" data-unlock>${t('showNums')}</button></div>`;
 function applyPriv(){document.documentElement.classList.toggle('priv',PRIV);const e=$('eyeBtn');e.innerHTML=PRIV?EYE_OFF:EYE_ON;e.setAttribute('aria-pressed',PRIV)}
-async function setPriv(on){if(on===PRIV)return;if(!on&&!(await auth()))return;PRIV=on;applyPriv();load();fillPlan();if(S.hv==='dash')renderDash();toast(t(on?'privOn':'privOff'))}
+function setPriv(on){if(on===PRIV)return;PRIV=on;ls.set('mz.priv',on);applyPriv();load();fillPlan();if(S.hv==='dash')renderDash();toast(t(on?'privOn':'privOff'))}
 $('eyeBtn').onclick=()=>setPriv(!PRIV);
 document.addEventListener('click',e=>{if(e.target.closest('[data-unlock]'))setPriv(false)});
-$('privSt').onclick=()=>{const on=!ls.get('mz.privStart',false);ls.set('mz.privStart',on);$('privSt').setAttribute('aria-checked',on);if(on)setPriv(true)};
-function fillPrv(){$('privSt').setAttribute('aria-checked',ls.get('mz.privStart',false)===true);$('demoL').textContent=t(DEMO?'demoX':'demoT');$('demoS').textContent=t(DEMO?'demoXS':'demoS');$('demoBar').hidden=!DEMO}
+function fillPrv(){$('demoL').textContent=t(DEMO?'demoX':'demoT');$('demoS').textContent=t(DEMO?'demoXS':'demoS');$('demoBar').hidden=!DEMO}
 function makeDemo(){const keep=S.set;S.set={...S.set,payday:27};try{return makeDemo0()}finally{S.set=keep}}
 function makeDemo0(){
   const en=LANG==='en',N=(a,b)=>en?b:a,sal=8000,today=ymd(new Date()),p0=period(-2).s;
@@ -1669,7 +1654,7 @@ function makeDemo0(){
   return {settings:{salary:sal,payday:27,remDay:4,remTime:'21:00',cats,goals},exp:ex};
 }
 $('demoBtn').onclick=async()=>{
-  if(DEMO){if(!(await auth()))return;for(const k of DK)localStorage.removeItem('mzd.'+k.slice(3));localStorage.setItem('mz.demo','false');location.reload();return}
+  if(DEMO){if(!confirm(t('demoExitQ')))return;for(const k of DK)localStorage.removeItem('mzd.'+k.slice(3));localStorage.setItem('mz.demo','false');location.reload();return}
   if(!confirm(t('demoEnterQ')))return;const d=makeDemo();
   localStorage.setItem('mzd.settings',JSON.stringify(d.settings));localStorage.setItem('mzd.exp',JSON.stringify(d.exp));localStorage.setItem('mzd.ga','true');
   localStorage.setItem('mz.demo','true');if(!ls.get('mz.tourSeen',false))localStorage.setItem('mz.tourGo','true');location.reload()};
@@ -1685,7 +1670,7 @@ const TT={ar:[['هلا فيك 👋','هذي جولة سريعة تشرح لك ا
  ['الأقسام مقابل الخطة','راتبك مقسوم على أقسام: صرف، وادخار، وصندوق سنوي. لكل قسم شريط يبين كم استخدمت منه. اضغط على القسم وتطلع لك تصنيفاته وميزانية كل تصنيف، ويجيك تنبيه إذا قربت تخلص ميزانية.'],
  ['أهدافي','كل هدف له دائرة تبين نسبة الإنجاز، وجنبها كم جمعت وكم تحتاج شهريًا، وهل أنت على المسار أو متأخر.'],
  ['زر الإضافة','من هنا تسجل أي عملية: مصروف، أو تحويل لادخار واستثمار (وينضاف للهدف المرتبط تلقائيًا)، أو دخل إضافي. تكتب المبلغ وتختار القسم والتصنيف، وخلاص.'],
- ['زر الإخفاء','إذا بتفتح التطبيق قدام أحد، اضغط العين وتختفي كل المبالغ والأهداف. ولإظهارها يطلب منك Face ID.'],
+ ['زر الإخفاء','تبي تعرض التطبيق قدام أحد بدون ما تبان أرقامك؟ اضغط العين وتختفي كل المبالغ والأهداف، واضغطها مرة ثانية وترجع.'],
  ['التقرير','اختار أسبوعي أو شهري أو سنوي، وتنقل بين الفترات بالأسهم.'],
  ['أرقام التقرير','الدخل، والمصروف ونسبته من الحد، والمدخر، ومعدل الادخار. وتحتها رسوم: وين راحت فلوسك، والصرف اليومي، والمصروف مقابل المدخر، وأكثر التصنيفات صرفًا.'],
  ['السجل','كل عملياتك مرتبة بالأيام. اضغط على أي عملية لتعديلها، واسحبها يمين أو يسار لحذفها، وتقدر تبحث وتفلتر بالقسم من فوق.'],
@@ -1693,7 +1678,7 @@ const TT={ar:[['هلا فيك 👋','هذي جولة سريعة تشرح لك ا
  ['توزيع الراتب','هذا الشريط يبين كيف راتبك موزع على الأقسام، وكم باقي ما وزعته. الهدف إن كل ريال يكون له مكان.'],
  ['أقسام الخطة','كل قسم تحدده بمبلغ أو نسبة وتختار نوعه: «حد صرف» للمصاريف، و«ادخار» للأهداف والاستثمار، و«صندوق سنوي» للمصاريف اللي تجي مرة بالسنة مثل السفر والتأمين، ويتجمع لها شهريًا. اضغط على أي قسم لتعديله.'],
  ['الأهداف بالتفصيل','لكل هدف: المبلغ والموعد، والقسم المرتبط فيه، ونصيبه الشهري. وتقدر تقسمه مراحل أو تخليه يبدأ بعد هدف ثاني، والتطبيق يقولك إذا أنت متقدم أو متأخر.'],
- ['الخصوصية والتجربة','من هنا تخلي التطبيق يفتح والأرقام مخفية، وتدخل وتطلع من وضع التجربة، وتعيد هالجولة متى ما بغيت.'],
+ ['وضع التجربة','من هنا تدخل وضع التجربة وتجرّب التطبيق ببيانات وهمية بدون ما تأثر على بياناتك، وتعيد هالجولة متى ما بغيت.'],
  ['النسخ الاحتياطي','بياناتك محفوظة على جوالك بس. خذ نسخة احتياطية كل فترة واحفظها في «الملفات»، وتقدر ترجعها أو تستورد خطة كاملة.'],
  ['جاهز! 🎉','جرّب الحين تسجل عملية من زر +، وتنقل بين الصفحات براحتك. ولما تخلص روح للإعدادات واضغط «إنهاء وضع التجربة».']],
  en:[['Welcome 👋','A quick tour of the app, one part at a time. The numbers are sample data, so try anything. Tap Next.'],
@@ -1705,7 +1690,7 @@ const TT={ar:[['هلا فيك 👋','هذي جولة سريعة تشرح لك ا
  ['Categories vs plan','Your salary is split into categories: spending, saving and an annual fund. Each bar shows how much you used. Tap a category to see its subcategories and budgets; you’ll get a heads-up when a budget is nearly used.'],
  ['My goals','Each goal has a ring with its progress, how much you saved, the monthly amount needed and whether you’re on track.'],
  ['Add button','Log anything here: an expense, a transfer to saving or investing (added to its goal automatically) or extra income. Enter the amount, pick the category, done.'],
- ['Hide button','Showing the app to someone? Tap the eye and all amounts and goals are hidden. Showing them again asks for Face ID.'],
+ ['Hide button','Want to show the app without revealing your numbers? Tap the eye to hide all amounts and goals, and tap again to show them.'],
  ['Report','Pick weekly, monthly or yearly and move between periods with the arrows.'],
  ['Report numbers','Income, spending vs limit, saved and saving rate, followed by charts: where your money went, daily spending, spending vs saving and top categories.'],
  ['History','All transactions by day. Tap one to edit, swipe it to delete, and search or filter by category at the top.'],
@@ -1713,7 +1698,7 @@ const TT={ar:[['هلا فيك 👋','هذي جولة سريعة تشرح لك ا
  ['Salary split','This bar shows how your salary is split and what’s still unassigned. Give every riyal a job.'],
  ['Plan categories','Set each category by amount or percent and pick its type: Spending limit, Saving for goals and investing, or Annual fund for yearly costs like travel and insurance, which builds up monthly. Tap a category to edit it.'],
  ['Goals in detail','Each goal has a target, date, linked category and monthly share. Split it into stages or start it after another goal, and the app tells you if you’re ahead or behind.'],
- ['Privacy & demo','Make the app open with numbers hidden, enter or leave demo mode, and replay this tour anytime.'],
+ ['Demo mode','Try the app with sample data without touching your own, and replay this tour anytime.'],
  ['Backup','Your data lives only on your phone. Save a backup to Files now and then; you can restore it or import a full plan.'],
  ['All set! 🎉','Try logging a transaction with the + button and explore. When you’re done, go to Settings and tap “Exit demo mode”.']]};
 let TI=-1,TD=1;
