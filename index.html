@@ -241,6 +241,10 @@ details.cat[open] .chev2{transform:rotate(90deg)}
 .stgRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 40px;gap:8px;align-items:center;margin-bottom:8px}
 .stgRow input{min-height:42px}
 .stgRow button{border:0;background:var(--card);border-radius:10px;height:42px;color:var(--bad);font-size:18px}
+.stepRow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 40px;gap:8px;align-items:center;margin-bottom:8px}
+.stepRow input{min-height:42px}
+.stepRow button{border:0;background:var(--card);border-radius:10px;height:42px;color:var(--bad);font-size:18px}
+html.noga #gStepW{display:none!important}
 .gnote{font-size:13px;color:var(--mute);margin:6px 4px 0}
 .rbar{display:grid;gap:10px;margin-bottom:12px}
 .rnav{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -474,10 +478,14 @@ svg .pt{transform-box:fill-box;transform-origin:center;animation:pop .3s .8s bot
     <label class="f"><span data-t="target">المبلغ المستهدف</span><input id="gTarget" type="number" inputmode="decimal" min="0"></label>
     <label class="f"><span data-t="have">المبلغ المتوفر حاليًا</span><input id="gStart" type="number" inputmode="decimal" min="0" value="0"></label>
   </div>
-  <label class="f" id="gDW"><span data-t="deadline">الموعد المستهدف</span><input id="gDate" type="date"></label>
+  <div class="grid2" id="gDW">
+    <label class="f"><span data-t="deadline">الموعد المستهدف</span><input id="gDate" type="date"></label>
+    <label class="f"><span data-t="maxDateL">الموعد الأقصى (اختياري)</span><input id="gMax" type="date"></label>
+  </div>
   <label class="f"><span data-t="autoLink">ربط تلقائي بقسم الادخار أو الاستثمار</span><select id="gLink"></select></label>
   <label class="f" id="gMonthlyW"><span data-t="gMonthlyL">الحصة الشهرية من الخطة</span><input id="gMonthly" type="number" inputmode="decimal" min="0" data-tp="gMonthlyPh"></label>
   <div class="gmh" id="gMH"></div>
+  <div id="gStepW"><div class="note" style="margin:-4px 0 8px" data-t="stepN">تغيّر الحصة في شهر معيّن؟ (مثلًا بعد زيادة الراتب)</div><div id="gStepL"></div><button type="button" class="btn sm ghost" id="gStepAdd" data-t="stepAdd">+ تغيير مجدول للحصة</button><div style="height:12px"></div></div>
   <details id="gMore"><summary data-t="gMoreT">خيارات إضافية: مراحل، يبدأ بعد هدف، القيمة السوقية</summary>
     <label class="chk"><input type="checkbox" id="gStgOn"> <span data-t="gStgOn">قسّم الهدف لمراحل</span></label>
     <div id="gStgBox" hidden><div class="note" data-t="gStgN" style="margin:-4px 0 8px"></div><div id="gStgL"></div><button type="button" class="btn sm ghost" id="gStgAdd" data-t="gStgAdd">+ مرحلة</button><div style="height:12px"></div></div>
@@ -535,6 +543,12 @@ gStgOn:['قسّم الهدف لمراحل','Split into stages'],gStgN:['لكل �
 gAfterL:['يبدأ بعد هدف','Starts after goal'],gAfterNone:['يبدأ الحين','Starts now'],gMvL:['القيمة الحالية (لو مستثمر)','Current value (if invested)'],gMvPh:['اتركه فاضي لو مو مستثمر','Leave empty if not invested'],
 stWait:['ينتظر','Waiting'],gaWait:['يبدأ بعد ما يكتمل هدف «{0}»، فما ينحسب له شي من خطتك الحين.','Starts after “{0}” is complete, so nothing is counted for it yet.'],
 offPlan:['خارج الخطة','Not in plan'],plImp:['استيراد خطة','Import a plan'],plImpS:['يدمج الخطة والأهداف بدون ما يمس عملياتك','Merges plan & goals, keeps your transactions'],plConfirm:['بيتم استبدال أقسام خطتك بـ {0} أقسام، وإضافة أو تحديث {1} أهداف. عملياتك المسجلة ما تتأثر. نكمل؟','Your plan categories will be replaced with {0}, and {1} goals added or updated. Your transactions stay. Continue?'],plDone:['تم استيراد الخطة ✓','Plan imported ✓'],
+maxDateL:['الموعد الأقصى (اختياري)','Latest date (optional)'],maxDue:['الموعد الأقصى {0}','Latest date {0}'],stepN:['تغيّر الحصة في شهر معيّن؟ (مثلًا بعد زيادة الراتب)','Share changes in a given month? (e.g. after a raise)'],stepAdd:['+ تغيير مجدول للحصة','+ Scheduled share change'],stepFrom:['من شهر','From month'],
+stMaxOk:['يلحق قبل الموعد الأقصى','Makes the latest date'],gaMaxOk:['ما يلحق الموعد المستهدف، بس يوصل تقريبًا في {0} قبل الموعد الأقصى {1}.','Misses the target date, but gets there around {0}, before the latest date {1}.'],
+gaSteps:['حصته الحين {0} وتتغير حسب خطتك: {1}','Its share is {0} now and changes per your plan: {1}'],stepAt:['{0} من {1}','{0} from {1}'],
+gaPastTarget:['فات الموعد المستهدف، والحساب الحين على الموعد الأقصى {0}.','The target date has passed; now measured against the latest date {0}.'],
+stepDue:['حسب خطتك، حصة «{0}» صارت {1} شهريًا وقسمها في الخطة أقل. حدّث الخطة (والراتب لو زاد).','Per your plan, “{0}” share is now {1}/month but its plan category is lower. Update your plan (and salary if raised).'],
+plUpdConfirm:['بيتم تحديث {0} أقسام و{1} أهداف بالقيم الجديدة بس، وأرصدتك وعملياتك ما تتغير. نكمل؟','{0} categories and {1} goals will be updated with the new values only. Balances and transactions stay. Continue?'],plUpd:['تم تحديث الخطة ✓','Plan updated ✓'],plMissing:['ما لقيت: {0}','Not found: {0}'],
 gaToggle:['تحليل الأهداف','Goal check'],gaHint:['شغّل التحليل عشان تعرف إذا خطتك تكفي أهدافك بمواعيدها.','Turn on the check to see if your plan covers your goals on time.'],goalsInPlan:['ربط الخطة بأهدافك','Plan vs. your goals'],gaOn:['تم تشغيل تحليل الأهداف','Goal check on'],gaOff:['تم إيقاف تحليل الأهداف','Goal check off'],gMonthlyL:['الحصة الشهرية من الخطة','Monthly share from your plan'],gMonthlyPh:['تلقائي','Automatic'],
 gmNeed:['يحتاج {0} شهريًا عشان يتحقق بموعده','Needs {0}/month to be on time'],gmUse:['استخدم {0}','Use {0}'],gmRoom:['المتاح غير المخصص في {0}: {1}','Unassigned in {0}: {1}'],gmAuto:['اتركه فاضي ونوزع له تلقائيًا من المتبقي','Leave empty to auto-assign from what\'s left'],
 gaYou:['حصته الشهرية {0} من {1}، ويحتاج {2}.','Its monthly share is {0} from {1}; it needs {2}.'],gaYouND:['حصته الشهرية {0} من {1}.','Its monthly share is {0} from {1}.'],
@@ -604,7 +618,7 @@ copied:['تم النسخ','Copied'],copyFail:['تعذر النسخ','Could not c
 bkSaved:['اختر "حفظ في الملفات" أو iCloud','Choose "Save to Files" or iCloud'],bkFail:['تعذر الحفظ','Could not save'],bkConfirm:['استرجاع النسخة ({0} عملية) سيستبدل البيانات الحالية. متأكد؟','Restoring this backup ({0} transactions) will replace your current data. Continue?'],restored:['تم الاسترجاع ✓','Restored ✓'],badFile:['الملف غير صالح','Invalid file'],
 remWeekly:['ميزانيتي: سجّل عمليات الأسبوع','My Budget: add this week\'s transactions'],remWeeklyD:['افتح ميزانيتي وسجّل كل مصروفاتك وتحويلاتك للأسبوع وشوف التزامك بالخطة.','Open My Budget, add this week\'s expenses and transfers and check your plan.'],
 remPay:['ميزانيتي: نزل الراتب - وزّعه حسب الخطة','My Budget: payday - split your salary'],remPayD:['حوّل مبالغ الادخار والاستثمار أول شي وسجّلها في ميزانيتي.','Move your savings and investments first and log them in My Budget.'],
-csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 11 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 11 · © 2026 ixYSH-apps · All rights reserved']
+csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 12 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 12 · © 2026 ixYSH-apps · All rights reserved']
 };
 const NM={'الالتزامات الثابتة':'Fixed commitments','المصروف الشهري':'Monthly spending','الادخار':'Savings','الاستثمار':'Investing','العائلة والعطاء':'Family & giving','الاحتياجات':'Needs','الرغبات':'Wants','الادخار والاستثمار':'Saving & investing','قسم جديد':'New category',
 'إيجار':'Rent','أقساط':'Installments','فواتير':'Bills','اشتراكات':'Subscriptions','جوال وإنترنت':'Phone & internet','مطاعم':'Restaurants','بنزين':'Fuel','ترفيه':'Entertainment','بقالة':'Groceries','تسوق':'Shopping','قهوة':'Coffee','سفر':'Travel',
@@ -654,6 +668,12 @@ const S={hv:'sum',view:'home',rmode:'month',roff:0,inc:[],set:fixCols({...defaul
 const local={all(){return ls.get('mz.exp',[])},save(a){ls.set('mz.exp',a)}};
 const catOf=id=>S.set.cats.find(c=>c.id===id);
 const ctype=e=>catOf(e.cat)?.type||'spend';
+function rebaseFunds(oldCats,oldSal,cats,newSal){const cs=period(0).s;
+  for(const c of cats){if(c.type!=='fund')continue;const o=oldCats.find(x=>x.id===c.id);if(!o||o.type!=='fund')continue;
+    if(c.fundBal!==o.fundBal||c.fundStart!==o.fundStart)continue;const op=oldSal*(+o.pct||0)/100,np=newSal*(+c.pct||0)/100;if(Math.abs(op-np)<.5)continue;
+    const st=o.fundStart||cs;if(st>=cs)continue;const n=periodsSince(st);
+    c.fundBal=Math.round(((+o.fundBal||0)+op*(n-1)-sumBy(local.all().filter(e=>e.kind!=='inc'&&e.cat===c.id&&e.date>=st&&e.date<cs),e=>e.amt))*100)/100;c.fundStart=cs}
+  return cats}
 function periodsSince(d){let n=0;for(let o=0;o>-600;o--){if(period(o).s<d)break;n++}return n}
 function fundBal(c,sal=+S.set.salary||0){const st=c.fundStart||period(0).s;return (+c.fundBal||0)+sal*(+c.pct||0)/100*periodsSince(st)-sumBy(local.all().filter(e=>e.kind!=='inc'&&e.cat===c.id&&e.date>=st),e=>e.amt)}
 const cName=c=>c?tn(c.name):t('deletedCat');
@@ -728,6 +748,7 @@ function render(){
   const w80=[];if(S.off===0){const yS=new Date().getFullYear()+'-01-01';
     for(const c of C.cats){if(c.type==='spend'&&c.plan){const q=c.spent/c.plan;if(q>=.8&&q<=1)w80.push(tn(c.name)+' '+Math.round(q*100)+'%')}
       if(c.type!=='save'&&c.budgets)for(const sb in c.budgets){const B=+c.budgets[sb];if(!B)continue;const v=c.type==='fund'?sumBy(S.allE.filter(e=>e.cat===c.id&&e.sub===sb&&e.date>=yS),e=>e.amt):(c.subSp[sb]||0);if(v>=.8*B)w80.push(tn(sb)+' '+Math.round(v/B*100)+'%')}}}
+  if(S.off===0)for(const g of S.set.goals||[]){if(!goalSteps(g).some(x=>x.from<=ymd(now)))continue;const sh=shareAt(g,now),lc=g.link&&catOf(g.link.cat);if(lc&&lc.type==='save'&&C.sal*(+lc.pct||0)/100+.5<sh)b.push(['',t('stepDue',g.name,fmt(sh)),'plan',t('openPlan')])}
   if(w80.length)b.push(['',t('warn80',w80.join(LANG==='en'?', ':'، ')),'','']);
   const ov=C.sp.filter(c=>c.plan&&c.spent>c.plan);
   if(ov.length)b.push(['alert',t('overIn',ov.map(cName).join(LANG==='en'?', ':'، ')),'','']);
@@ -789,6 +810,9 @@ function goalPath(g,gs,saved){
   else for(let i=1;i<pts.length;i++){const [d0,a0]=pts[i-1],[d1,a1]=pts[i];if(now<d1){exp=now<=d0?a0:a0+(a1-a0)*(now-d0)/((d1-d0)||1);break}}
   return {exp,diff:saved-exp};
 }
+function goalSteps(g){return (g.steps||[]).filter(x=>x.from&&x.amt!==''&&x.amt!=null).map(x=>({from:x.from,amt:+x.amt||0})).sort((a,b)=>a.from.localeCompare(b.from))}
+function shareAt(g,d){let v=Math.max(0,+g.monthly||0);const ds=typeof d==='string'?d:ymd(d);for(const x of goalSteps(g))if(x.from<=ds)v=x.amt;return v}
+function monthAt(i){const n=new Date();return ymd(new Date(n.getFullYear(),n.getMonth()+i,1))}
 function goalInfo(g,gs=S.set.goals||[]){
   const sv=goalSaved(g),saved=sv.cur,T=+g.target||0,r=T?saved/T:0,stg=goalStage(g,saved),wait=goalWaiting(g,gs);
   let monthly=null;
@@ -814,14 +838,15 @@ function analyzeGoals(cats=S.set.cats,sal=+S.set.salary||0,gs=S.set.goals||[]){
   for(const g of gs){
     const gi=goalInfo(g,gs),saved=gi.saved,fin=saved>=(+g.target||0),rem=fin?0:Math.max(0,gi.stg.target-saved),wait=gi.wait,dd=gi.stg.date;
     let m=null,need=null,late=false;
-    if(dd&&!wait){m=Math.ceil((parse(dd)-now)/(864e5*30.44));if(m<1){late=rem>0;m=1}need=rem/m}
+    let pastT=false;
+    if(dd&&!wait){m=Math.ceil((parse(dd)-now)/(864e5*30.44));if(m<1&&g.maxDate&&!goalStages(g).length&&parse(g.maxDate)>now){pastT=true;m=Math.ceil((parse(g.maxDate)-now)/(864e5*30.44))}if(m<1){late=rem>0;m=1}need=rem/m}
     const pace=sumBy(all.filter(e=>e.goal===g.id&&e.kind!=='inc'&&e.date>=since),e=>e.amt)/3;
     const lc=g.link&&svc.find(c=>c.id===g.link.cat);
-    res[g.id]={g,saved,rem,m,need,late,pc:0,pace,mine:hasM(g)&&!wait,src:lc||null,cat:lc||svc[0]||null,wait};
+    res[g.id]={g,saved,rem,m,need,late,pc:0,pace,mine:hasM(g)&&!wait,src:lc||null,cat:lc||svc[0]||null,wait,pastT,steps:goalSteps(g)};
   }
   const P={};for(const c of svc)P[c.id]={c,plan:amt(c),mine:0,auto:0};
   let unlMine=0;
-  for(const id in res){const r=res[id];if(!r.mine)continue;r.pc=Math.max(0,+r.g.monthly||0);if(r.rem<=0)r.pc=0;if(r.src)P[r.src.id].mine+=r.pc;else unlMine+=r.pc}
+  for(const id in res){const r=res[id];if(!r.mine)continue;r.pc=shareAt(r.g,now);if(r.rem<=0)r.pc=0;if(r.src)P[r.src.id].mine+=r.pc;else unlMine+=r.pc}
   const share=(list,pool)=>{
     const act=list.filter(r=>r.rem>0&&!r.late&&!r.wait);if(!act.length||pool<=0)return Math.max(0,pool);
     const w=act.map(r=>r.need??r.rem/12),W=w.reduce((a,b)=>a+b,0)||1;let left=pool;
@@ -833,19 +858,24 @@ function analyzeGoals(cats=S.set.cats,sal=+S.set.salary||0,gs=S.set.goals||[]){
   for(const id in P){const q=P[id],autos=R.filter(r=>!r.mine&&r.src&&r.src.id===id),left=share(autos,q.plan-q.mine);q.auto=sumBy(autos,r=>r.pc);q.left=q.plan-q.mine-q.auto;free+=Math.max(0,left)}
   const unl=R.filter(r=>!r.src),freeA=free-unlMine;
   if(unlMine>free+.5){const f=free/unlMine;for(const r of unl)if(r.mine&&r.pc>0){r.typed=r.pc;r.pc*=f}}const fl=share(unl.filter(r=>!r.mine),freeA);
+  for(const r of R){r.pcNow=r.pc;if(!(r.mine&&r.steps.length&&r.rem>0&&!r.wait))continue;
+    const cur=shareAt(r.g,now),k=cur>0?r.pc/cur:1;
+    if(r.m){let sm=0;for(let i=0;i<r.m;i++)sm+=shareAt(r.g,monthAt(i))*k;r.pc=sm/r.m}
+    let cum=0;r.etaS=null;for(let i=0;i<600;i++){cum+=shareAt(r.g,monthAt(i))*k;if(cum>=r.rem){r.etaS=addMonths(i+1);break}}}
   let needT=0;
   for(const r of R){
     if(r.rem<=0&&!r.wait)r.st='done';else if(r.wait){r.st='wait';r.pc=0}else if(r.late)r.st='late';
     else if(r.need===null)r.st=r.pc>0?'nodate':'nofund';
     else{needT+=r.need;r.st=r.pc>=r.need*.98?'ok':r.pc>=r.need*.75?'close':(r.pc<=0?'nofund':'no')}
-    r.eta=r.pc>0&&r.rem>0?addMonths(Math.ceil(r.rem/r.pc)):null;r.gap=r.need!==null?Math.max(0,r.need-r.pc):0;
+    r.eta=r.etaS!==undefined?r.etaS:r.pc>0&&r.rem>0?addMonths(Math.ceil(r.rem/r.pc)):null;r.gap=r.need!==null?Math.max(0,r.need-r.pc):0;
+    if((r.st==='close'||r.st==='no')&&r.g.maxDate&&r.eta&&r.eta<=r.g.maxDate)r.st='maxok';
     r.room=r.src?Math.max(0,P[r.src.id].left):Math.max(0,fl);
   }
-  const sharesT=sumBy(R.filter(r=>r.rem>0),r=>r.pc);
+  const sharesT=sumBy(R.filter(r=>r.rem>0),r=>r.pcNow??r.pc);
   return {svPlan,needT,res,P,sharesT,free:Math.max(0,fl),unlMine,dated:gs.some(g=>g.date)};
 }
-const stCls={ok:'ok',close:'close',no:'no',late:'late',done:'done',nodate:'ok',nofund:'no',wait:'wait'};
-const stKey={ok:'stOk',close:'stClose',no:'stNo',late:'stLate',done:'stDone',nodate:'stNoDate',nofund:'stNoFund',wait:'stWait'};
+const stCls={ok:'ok',close:'close',no:'no',late:'late',done:'done',nodate:'ok',nofund:'no',wait:'wait',maxok:'close'};
+const stKey={ok:'stOk',close:'stClose',no:'stNo',late:'stLate',done:'stDone',nodate:'stNoDate',nofund:'stNoFund',wait:'stWait',maxok:'stMaxOk'};
 const mLbl=d=>dLbl(d,{month:'long',year:'numeric'});
 function gaBlock(r,sal){
   const L=[],src=r.src?tn(r.src.name):t('gaPool');
@@ -854,18 +884,20 @@ function gaBlock(r,sal){
   else if(r.st==='late')L.push(t('gaLate',fmt(r.rem)));
   else if(r.pc<=0)L.push(r.mine?t('gaZeroMine'):t('gaZero',src));
   else{
-    if(r.typed)L.push(t('gaScaled',fmt(r.typed),fmt(r.pc)));
+    if(r.typed)L.push(t('gaScaled',fmt(r.typed),fmt(r.pcNow??r.pc)));
+    else if(r.mine&&r.steps.length)L.push(t('gaSteps',fmt(r.pcNow),r.steps.map(x=>t('stepAt',fmt(x.amt),dLbl(x.from,{month:'short',year:'numeric'}))).join('، ')));
     else L.push(r.mine?(r.need!==null?t('gaYou',fmt(r.pc),src,fmt(r.need)):t('gaYouND',fmt(r.pc),src)):(r.need!==null?t('gaAutoT',fmt(r.pc),src,fmt(r.need)):t('gaAutoND',fmt(r.pc),src)));
-    if(r.eta)L.push(t('gaEta',mLbl(r.eta)));
+    if(r.pastT)L.push(t('gaPastTarget',mLbl(r.g.maxDate)));
+    if(r.st==='maxok')L.push(t('gaMaxOk',mLbl(r.eta),mLbl(r.g.maxDate)));else if(r.eta)L.push(t('gaEta',mLbl(r.eta)));
   }
   let fix='';
-  if((r.st==='close'||r.st==='no'||r.st==='nofund')&&r.gap>0&&sal){
+  if((r.st==='close'||r.st==='no'||r.st==='nofund'||r.st==='maxok')&&r.gap>0&&sal){
     const it=[];
     if(r.room>=r.gap*.99)it.push(t('gaRaise',fmt(r.need),fmt(r.room),src));
     else{
       const g2=r.gap-r.room,pp=Math.ceil(g2/sal*1000)/10,svp=(S.set.cats||[]).filter(c=>c.type==='save').reduce((a,c)=>a+(+c.pct||0),0);
       it.push(r.cat&&pp+svp<=60?t('gaAdd',fmt(g2),tn(r.cat.name),pf(pp)):t('gaAddG',fmt(g2)));
-      if(r.pc>0){const ext=t('gaExtend',mLbl(addMonths(Math.ceil(r.rem/r.pc))));pp>25?it.unshift(ext):it.push(ext)}
+      if(r.pc>0){const ext=t('gaExtend',mLbl(r.eta||addMonths(Math.ceil(r.rem/r.pc))));pp>25?it.unshift(ext):it.push(ext)}
     }
     fix=`<div>${t('gaFix')}</div><ul>${it.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
   }
@@ -894,7 +926,7 @@ function renderGoals(){
     return `<div class="goal"><h4><span>${esc(g.name)}</span><button class="btn sm ghost" data-eg="${esc(g.id)}">${t('edit')}</button></h4>${g.note?`<div class="gnoteL">${esc(g.note)}</div>`:''}${g.link?`<div class="auto">${esc(t('linkedTo',linkName(g.link)))}</div>`:''}
     <div class="num l">${fmt(i.saved)} <small style="font-size:15px">/ ${fmt(T)} ${t('sarU')}</small></div>
     <div class="bar" style="height:14px"><i style="width:${Math.min(100,i.r*100)}%;background:var(--em)"></i>${st.slice(0,-1).map(x=>`<span class="tk" style="inset-inline-start:${x.amt/(T||1)*100}%"></span>`).join('')}</div>
-    ${stLine}${chips}${trackHTML(g,i)}${mv}
+    ${stLine}${g.maxDate&&!st.length&&i.saved<T?`<div class="meta"><span>${t('maxDue',dLbl(g.maxDate,{month:'short',year:'numeric'}))}</span></div>`:''}${chips}${trackHTML(g,i)}${mv}
     ${g.mv?`<div style="margin-top:8px"><button class="btn sm ghost" data-eg="${esc(g.id)}" data-gmv="1">${t('mvUpd')}</button></div>`:''}${gaBlock(A.res[g.id],sal)}</div>`}).join(''):`<p class="empty">${t('goalsEmpty')}</p>`;
 }
 
@@ -1183,7 +1215,8 @@ function openGoal(g){
   $('gLink').innerHTML=`<option value="">${t('noLink')}</option>`+S.set.cats.filter(c=>c.type==='save').map(c=>`<option value="${esc(c.id)}|">${esc(t('allOf',tn(c.name)))}</option>`+c.subs.map(s=>`<option value="${esc(c.id)}|${esc(s)}">${esc(tn(c.name))} ← ${esc(tn(s))}</option>`).join('')).join('');
   $('gLink').value=g?.link?g.link.cat+'|'+(g.link.sub||''):'';$('gPast').checked=!g?.link;
   $('gMonthly').value=g&&hasM(g)?+g.monthly:'';
-  $('gNote').value=g?.note||'';
+  $('gNote').value=g?.note||'';$('gMax').value=g?.maxDate||'';
+  drawSteps(g?goalSteps(g):[]);
   const st=g?goalStages(g):[];$('gStgOn').checked=st.length>0;drawStg(st.length?st:[{amt:'',date:''}]);
   $('gAfter').innerHTML=`<option value="">${t('gAfterNone')}</option>`+(S.set.goals||[]).filter(x=>x.id!==g?.id).map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');$('gAfter').value=g?.after||'';
   $('gMv').value=g?.mv?+g.mv.amt:'';$('gMvN').textContent=g?.mv?t('mvNote',dLbl(g.mv.date,{day:'numeric',month:'short',year:'numeric'})):'';
@@ -1191,6 +1224,11 @@ function openGoal(g){
   $('gdlg').showModal();
 }
 
+function drawSteps(st){$('gStepL').innerHTML=st.map(x=>`<div class="stepRow"><input type="month" data-pf value="${(x.from||'').slice(0,7)}" aria-label="${t('stepFrom')}"><input type="number" inputmode="decimal" min="0" data-pa value="${x.amt}" placeholder="${t('stgAmt')}"><button type="button" data-prm aria-label="×">×</button></div>`).join('')}
+function readSteps(){return [...$('gStepL').querySelectorAll('.stepRow')].map(r=>({from:r.querySelector('[data-pf]').value?r.querySelector('[data-pf]').value+'-01':'',amt:r.querySelector('[data-pa]').value})).filter(x=>x.from&&x.amt!=='').map(x=>({from:x.from,amt:Math.max(0,+x.amt||0)})).sort((a,b)=>a.from.localeCompare(b.from))}
+$('gStepAdd').onclick=()=>{const cur=[...$('gStepL').querySelectorAll('.stepRow')].map(r=>({from:r.querySelector('[data-pf]').value,amt:r.querySelector('[data-pa]').value}));cur.push({from:'',amt:''});drawSteps(cur)};
+$('gStepL').addEventListener('click',e=>{const b=e.target.closest('[data-prm]');if(b){b.closest('.stepRow').remove();gmHint()}});
+$('gStepL').addEventListener('input',gmHint);
 function drawStg(st){$('gStgL').innerHTML=st.map(x=>`<div class="stgRow"><input type="number" inputmode="decimal" min="0" data-sa value="${x.amt}" placeholder="${t('stgAmt')}"><input type="date" data-sd value="${x.date||''}"><button type="button" data-srm aria-label="×">×</button></div>`).join('')}
 function readStg(){return [...$('gStgL').querySelectorAll('.stgRow')].map(r=>({amt:+r.querySelector('[data-sa]').value||0,date:r.querySelector('[data-sd]').value})).filter(x=>x.amt>0&&x.date).sort((a,b)=>a.amt-b.amt)}
 function stgVis(){const on=$('gStgOn').checked;$('gStgBox').hidden=!on;$('gTW').querySelector('label').hidden=on;$('gDW').hidden=on}
@@ -1201,7 +1239,7 @@ $('gStgL').addEventListener('input',gmHint);
 function gmHint(){
   const lv=$('gLink').value,cid=lv?lv.split('|')[0]:'',sal=+S.set.salary||0;
   const stg=$('gStgOn').checked?readStg():[],old=(S.set.goals||[]).find(x=>x.id===editGoal);
-  const g={id:editGoal||'__new',name:'',target:stg.length?stg[stg.length-1].amt:+$('gTarget').value||0,start:+$('gStart').value||0,date:stg.length?stg[stg.length-1].date:$('gDate').value,link:cid?{cat:cid,sub:''}:null,monthly:null,stages:stg,after:$('gAfter').value||'',created:old?.created||ymd(new Date()),mv:old?.mv};
+  const g={maxDate:$('gMax').value||'',steps:readSteps(),id:editGoal||'__new',name:'',target:stg.length?stg[stg.length-1].amt:+$('gTarget').value||0,start:+$('gStart').value||0,date:stg.length?stg[stg.length-1].date:$('gDate').value,link:cid?{cat:cid,sub:''}:null,monthly:null,stages:stg,after:$('gAfter').value||'',created:old?.created||ymd(new Date()),mv:old?.mv};
   const others=(S.set.goals||[]).filter(x=>x.id!==g.id),A=analyzeGoals(S.set.cats,sal,[...others,g]),r=A.res[g.id];
   const out=[];
   if(r&&r.need!==null&&r.rem>0)out.push(`<span>${t('gmNeed',fmt(r.need))}</span><button type="button" data-gmuse="${Math.ceil(r.need)}">${t('gmUse',fmt(Math.ceil(r.need)))}</button>`);
@@ -1319,7 +1357,9 @@ $('addCat').onclick=()=>{draftCats.push({id:'c'+uid(),name:'قسم جديد',pct
 $('savePlan').onclick=async()=>{
   const tot=Math.round(draftCats.reduce((a,c)=>a+(+c.pct||0),0)*100)/100;
   if(draftCats.some(c=>!String(c.name).trim())){$('planMsg').textContent=t('needName');return}
+  const oldCats=structuredClone(S.set.cats),oldSal=+S.set.salary||0;
   S.set={...S.set,salary:+$('sSalary').value||0,payday:Math.min(28,Math.max(1,+$('sPay').value||27)),cats:draftCats.map(c=>{const o={...c,name:String(c.name).trim(),pct:+c.pct||0};if(o.budgets){const b={};for(const k of o.subs)if(+o.budgets[k]>0)b[k]=+o.budgets[k];o.budgets=b}if(o.type==='fund'&&!o.fundStart)o.fundStart=period(0).s;return o}),goals:(S.set.goals||[]).map(g=>{const d=draftGoals.find(x=>x.id===g.id);return d?{...g,monthly:d.monthly??null}:g})};
+  S.set.cats=rebaseFunds(oldCats,oldSal,S.set.cats,+S.set.salary||0);
   await saveSettings();$('planMsg').textContent=Math.abs(tot-100)<0.05?t('saved'):t('savedWarn',pf(tot));load();draftCats=structuredClone(S.set.cats);draftGoals=structuredClone(S.set.goals||[]);renderPlan();
 };
 $('rDay').onchange=$('rTime').onchange=()=>{S.set={...S.set,remDay:+$('rDay').value,remTime:$('rTime').value};saveSettings();render()};
@@ -1330,7 +1370,7 @@ $('gSave').onclick=async()=>{
   const lv=$('gLink').value,link=lv?{cat:lv.split('|')[0],sub:lv.split('|').slice(1).join('|')}:null;
   const old=(S.set.goals||[]).find(x=>x.id===editGoal),mv=$('gMonthly').value.trim(),mvv=$('gMv').value.trim();
   let mvo=old?.mv||null;if(mvv==='')mvo=null;else if(!mvo||+mvv!==+mvo.amt)mvo={amt:Math.max(0,+mvv||0),date:ymd(new Date())};
-  const g={id:editGoal||'g'+uid(),name,target,start:+$('gStart').value||0,date:stg.length?stg[stg.length-1].date:$('gDate').value,link,monthly:mv===''?null:Math.max(0,+mv||0),note:$('gNote').value.trim(),stages:stg,after:$('gAfter').value||'',created:old?.created||ymd(new Date()),mv:mvo};
+  const g={id:editGoal||'g'+uid(),name,target,start:+$('gStart').value||0,date:stg.length?stg[stg.length-1].date:$('gDate').value,link,monthly:mv===''?null:Math.max(0,+mv||0),steps:readSteps(),maxDate:stg.length?'':($('gMax').value||''),note:$('gNote').value.trim(),stages:stg,after:$('gAfter').value||'',created:old?.created||ymd(new Date()),mv:mvo};
   if(link&&$('gPast').checked){const a=local.all();let n=0;for(const e of a)if(!e.goal&&e.cat===link.cat&&(!link.sub||e.sub===link.sub)){e.goal=g.id;n++}if(n){local.save(a);setTimeout(()=>toast(t('pastAdded',n)),2700)}}
   g.base=old?(old.base!==undefined?+old.base:+old.start||0)+(g.start-(+old.start||0)):g.start+sumBy(local.all().filter(e=>e.goal===g.id),e=>e.amt);
   const gs=[...(S.set.goals||[])],gi=gs.findIndex(x=>x.id===g.id);if(gi>=0)gs[gi]=g;else gs.push(g);S.set={...S.set,goals:gs};
@@ -1345,6 +1385,18 @@ $('bkSave').onclick=async()=>{const data=JSON.stringify({app:'mizaniyati',v:1,at
   if(await dl('mizaniyati-backup-'+ymd(new Date())+'.json',data,'application/json')){ls.set('mz.lastBk',Date.now());fillSettings();toast(t('bkSaved'))}else toast(t('bkFail'))};
 $('plImp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   try{const d=JSON.parse(await f.text());if(d.app!=='mizaniyati'||d.kind!=='plan'||!d.settings||!Array.isArray(d.settings.cats))throw 0;
+    if(d.mode==='update'){const P=d.settings,uc=P.cats||[],ug=P.goals||[];if(!confirm(t('plUpdConfirm',uc.length,ug.length)))return;
+      const sal=+S.set.salary||0,oldCats=structuredClone(S.set.cats),miss=[];
+      const cats=S.set.cats.map(c=>{const u=uc.find(x=>x.name===c.name);if(!u)return c;const o={...c,subs:[...c.subs]};
+        if(u.amount!=null&&sal)o.pct=Math.round(u.amount/sal*1e6)/1e4;if(u.pct!=null)o.pct=+u.pct;
+        if(u.budgets){o.budgets={...(c.budgets||{}),...u.budgets};for(const k in u.budgets)if(!o.subs.includes(k))o.subs.push(k)}
+        return o});
+      for(const u of uc)if(!S.set.cats.some(c=>c.name===u.name))miss.push(u.name);
+      const keys=['target','date','maxDate','monthly','steps','note','stages'];
+      const gs=(S.set.goals||[]).map(g=>{const u=ug.find(x=>x.name===g.name);if(!u)return g;const o={...g};for(const k of keys)if(k in u)o[k]=u[k];return o});
+      for(const u of ug)if(!(S.set.goals||[]).some(g=>g.name===u.name))miss.push(u.name);
+      S.set={...S.set,cats:rebaseFunds(oldCats,sal,cats,sal),goals:gs};await saveSettings();load();fillPlan();fillSettings();
+      toast(t('plUpd')+(miss.length?' · '+t('plMissing',miss.join('، ')):''));return}
     const P=d.settings,goals=P.goals||[];if(!confirm(t('plConfirm',P.cats.length,goals.length)))return;
     const cm={},used=new Set(local.all().map(x=>x.cat));
     const cats=P.cats.map((c,i)=>{const ex=S.set.cats.find(x=>x.name===c.name);const id=ex?ex.id:'c'+uid()+i;cm[c.id]=id;
