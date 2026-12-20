@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ميزانيتي</title>
+<meta name="copyright" content="© 2026 ixYSH-apps. All rights reserved.">
 <meta name="claude:search" content="تطبيق ميزانية شخصية للراتب الشهري باللغة العربية: تقسيم الراتب على أقسام بنسب، تسجيل المصروفات بسرعة من الجوال، ومتابعة الالتزام بالخطة والأهداف. A mobile Arabic budget tracker and expense logger with salary allocation, envelope-style categories, savings goals, weekly review and calendar reminders.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -378,6 +379,7 @@ svg .pt{transform-box:fill-box;transform-origin:center;animation:pop .3s .8s bot
 <div class="toast" id="toast" role="status"><span id="tMsg"></span><button id="tBtn" hidden data-t="undo">تراجع</button></div>
 
 <script>
+/* My Budget (ميزانيتي) - Copyright (c) 2026 ixYSH-apps. All rights reserved. See LICENSE. */
 {
 /* ================= i18n ================= */
 const STR={
@@ -442,7 +444,7 @@ copied:['تم النسخ','Copied'],copyFail:['تعذر النسخ','Could not c
 bkSaved:['اختر "حفظ في الملفات" أو iCloud','Choose "Save to Files" or iCloud'],bkFail:['تعذر الحفظ','Could not save'],bkConfirm:['استرجاع النسخة ({0} عملية) سيستبدل البيانات الحالية. متأكد؟','Restoring this backup ({0} transactions) will replace your current data. Continue?'],restored:['تم الاسترجاع ✓','Restored ✓'],badFile:['الملف غير صالح','Invalid file'],
 remWeekly:['ميزانيتي: سجّل عمليات الأسبوع','My Budget: add this week\'s transactions'],remWeeklyD:['افتح ميزانيتي وسجّل كل مصروفاتك وتحويلاتك للأسبوع وشوف التزامك بالخطة.','Open My Budget, add this week\'s expenses and transfers and check your plan.'],
 remPay:['ميزانيتي: نزل الراتب - وزّعه حسب الخطة','My Budget: payday - split your salary'],remPayD:['حوّل مبالغ الادخار والاستثمار أول شي وسجّلها في ميزانيتي.','Move your savings and investments first and log them in My Budget.'],
-csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['ميزانيتي · الإصدار 6','My Budget · version 6']
+csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['ميزانيتي · الإصدار 6 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','My Budget · version 6 · © 2026 ixYSH-apps · All rights reserved']
 };
 const NM={'الالتزامات الثابتة':'Fixed commitments','المصروف الشهري':'Monthly spending','الادخار':'Savings','الاستثمار':'Investing','العائلة والعطاء':'Family & giving','الاحتياجات':'Needs','الرغبات':'Wants','الادخار والاستثمار':'Saving & investing','قسم جديد':'New category',
 'إيجار':'Rent','أقساط':'Installments','فواتير':'Bills','اشتراكات':'Subscriptions','جوال وإنترنت':'Phone & internet','مطاعم':'Restaurants','بنزين':'Fuel','ترفيه':'Entertainment','بقالة':'Groceries','تسوق':'Shopping','قهوة':'Coffee','سفر':'Travel',
