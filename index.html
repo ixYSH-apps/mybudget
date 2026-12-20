@@ -236,8 +236,21 @@ details.cat[open] .chev2{transform:rotate(90deg)}
 .mv .g{font-weight:700}.mv .g.up{color:var(--em)}.mv .g.dn{color:var(--bad)}
 .gnoteL{font-size:13px;color:var(--mute);margin-top:2px}
 .ga.wait{border-inline-start:4px solid var(--line)}.ga.wait b,.gpill.wait{color:var(--mute)}
-#gMore summary{font-weight:700;color:var(--em);cursor:pointer;margin:4px 0 12px;list-style:none}
-#gMore summary::-webkit-details-marker{display:none}
+#gdlg .gh{margin:16px 4px 8px}#gdlg .gh:first-of-type{margin-top:4px}
+.gsec{background:var(--card);border-radius:16px;margin-bottom:10px;overflow:hidden;border:1.5px solid transparent;transition:border-color .2s}
+details.gsec[open]{border-color:var(--line)}
+details.gsec>summary{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:64px;list-style:none;cursor:pointer;-webkit-user-select:none;user-select:none}
+details.gsec>summary::-webkit-details-marker{display:none}
+details.gsec>summary:active{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.gsi{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;flex:none}.gsi svg{width:19px;height:19px}
+.gst{flex:1;display:grid;gap:1px;min-width:0}.gst b{font-size:16px}.gst small{color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gst small.set{color:var(--em);font-weight:600}
+.gcv{width:30px;height:30px;border-radius:50%;background:var(--bg);display:grid;place-items:center;color:var(--mute);flex:none;transition:transform .25s}
+.gcv svg{width:16px;height:16px}details.gsec[open] .gcv{transform:rotate(180deg)}
+.gsec .gin{padding:0 14px 14px}details.gsec[open] .gin{animation:vin .25s ease both}
+.gdesc{margin:0 0 12px}
+.gsec .f input,.gsec .f select{background:var(--bg)}
+.gsec .stepRow button,.gsec .stgRow button,.gsec .gmh button{background:var(--bg)}.gsec .stepRow input,.gsec .stgRow input{background:var(--bg)}
 .stgRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 40px;gap:8px;align-items:center;margin-bottom:8px}
 .stgRow input{min-height:42px}
 .stgRow button{border:0;background:var(--card);border-radius:10px;height:42px;color:var(--bad);font-size:18px}
@@ -483,29 +496,43 @@ svg .pt{transform-box:fill-box;transform-origin:center;animation:pop .3s .8s bot
 
 <dialog id="gdlg"><form class="sheet" id="gForm" method="dialog"><div class="grab" aria-hidden="true"></div>
   <h3><span id="gTitle"></span><button type="button" class="x" id="gX" data-ta="close">×</button></h3>
-  <label class="f"><span data-t="goalName">اسم الهدف</span><input id="gName" type="text" data-tp="goalPh"></label>
-  <label class="f"><span data-t="gNoteL">ملاحظة (اختياري)</span><input id="gNote" type="text" data-tp="gNotePh"></label>
-  <div class="grid2" id="gTW">
-    <label class="f"><span data-t="target">المبلغ المستهدف</span><input id="gTarget" type="number" inputmode="decimal" min="0"></label>
-    <label class="f"><span data-t="have">المبلغ المتوفر حاليًا</span><input id="gStart" type="number" inputmode="decimal" min="0" value="0"></label>
-  </div>
-  <div class="grid2" id="gDW">
-    <label class="f"><span data-t="deadline">الموعد المستهدف</span><input id="gDate" type="date"></label>
-    <label class="f"><span data-t="maxDateL">الموعد الأقصى (اختياري)</span><input id="gMax" type="date"></label>
-  </div>
-  <label class="f"><span data-t="autoLink">ربط تلقائي بقسم الادخار أو الاستثمار</span><select id="gLink"></select></label>
-  <label class="f" id="gMonthlyW"><span data-t="gMonthlyL">الحصة الشهرية من الخطة</span><input id="gMonthly" type="number" inputmode="decimal" min="0" data-tp="gMonthlyPh"></label>
-  <div class="gmh" id="gMH"></div>
-  <div id="gStepW"><div class="note" style="margin:-4px 0 8px" data-t="stepN">تغيّر الحصة في شهر معيّن؟ (مثلًا بعد زيادة الراتب)</div><div id="gStepL"></div><button type="button" class="btn sm ghost" id="gStepAdd" data-t="stepAdd">+ تغيير مجدول للحصة</button><div style="height:12px"></div></div>
-  <details id="gMore"><summary data-t="gMoreT">خيارات إضافية: مراحل، يبدأ بعد هدف، القيمة السوقية</summary>
-    <label class="chk"><input type="checkbox" id="gStgOn"> <span data-t="gStgOn">قسّم الهدف لمراحل</span></label>
-    <div id="gStgBox" hidden><div class="note" data-t="gStgN" style="margin:-4px 0 8px"></div><div id="gStgL"></div><button type="button" class="btn sm ghost" id="gStgAdd" data-t="gStgAdd">+ مرحلة</button><div style="height:12px"></div></div>
-    <label class="f"><span data-t="gAfterL">يبدأ بعد هدف</span><select id="gAfter"></select></label>
-    <label class="f"><span data-t="gMvL">القيمة الحالية (لو مستثمر)</span><input id="gMv" type="number" inputmode="decimal" min="0" data-tp="gMvPh"></label>
-    <p class="note" id="gMvN" style="margin:-6px 0 12px"></p>
-  </details>
-  <label class="chk"><input type="checkbox" id="gPast" checked> <span data-t="addPast">أضف التحويلات السابقة المطابقة للهدف</span></label>
-  <p class="note" data-t="linkNote"></p>
+  <div class="gh" data-t="gsBasic">الأساسيات</div>
+  <div class="gsec open"><div class="gin" style="padding-top:14px">
+    <label class="f"><span data-t="goalName">اسم الهدف</span><input id="gName" type="text" data-tp="goalPh"></label>
+    <div class="grid2" id="gTW">
+      <label class="f"><span data-t="target">المبلغ المستهدف</span><input id="gTarget" type="number" inputmode="decimal" min="0"></label>
+      <label class="f"><span data-t="have">المبلغ المتوفر حاليًا</span><input id="gStart" type="number" inputmode="decimal" min="0" value="0"></label>
+    </div>
+    <div class="grid2" id="gDW">
+      <label class="f"><span data-t="deadline">الموعد المستهدف</span><input id="gDate" type="date"></label>
+      <label class="f"><span data-t="maxDateL">الموعد الأقصى (اختياري)</span><input id="gMax" type="date"></label>
+    </div>
+    <p class="note" id="gStgHint" hidden data-t="gsStgHint"></p>
+    <label class="f" style="margin-bottom:0"><span data-t="gNoteL">ملاحظة (اختياري)</span><input id="gNote" type="text" data-tp="gNotePh"></label>
+  </div></div>
+  <div class="gh" data-t="gsMore">إعدادات إضافية (اختيارية) · اضغط على أي قسم لفتحه</div>
+  <details class="gsec" id="gsL"><summary><span class="gsi" style="background:var(--s1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><span class="gst"><b data-t="gsLink"></b><small id="gsLS"></small></span><span class="gcv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+    <div class="gin"><p class="note gdesc" data-t="gsLinkD"></p>
+      <label class="f"><span data-t="autoLink">ربط تلقائي بقسم الادخار أو الاستثمار</span><select id="gLink"></select></label>
+      <label class="chk"><input type="checkbox" id="gPast" checked> <span data-t="addPast">أضف التحويلات السابقة المطابقة للهدف</span></label>
+      <label class="f" id="gMonthlyW"><span data-t="gMonthlyL">الحصة الشهرية من الخطة</span><input id="gMonthly" type="number" inputmode="decimal" min="0" data-tp="gMonthlyPh"></label>
+      <div class="gmh" id="gMH"></div>
+      <div id="gStepW"><div class="note" style="margin:-4px 0 8px" data-t="stepN">تغيّر الحصة في شهر معيّن؟</div><div id="gStepL"></div><button type="button" class="btn sm ghost" id="gStepAdd" data-t="stepAdd">+ تغيير مجدول للحصة</button></div>
+    </div></details>
+  <details class="gsec" id="gsS"><summary><span class="gsi" style="background:var(--s3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4v-4h4v-4h4V8h4"/></svg></span><span class="gst"><b data-t="gsStg"></b><small id="gsSS"></small></span><span class="gcv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+    <div class="gin"><p class="note gdesc" data-t="gStgN"></p>
+      <label class="chk"><input type="checkbox" id="gStgOn"> <span data-t="gStgOn">قسّم الهدف لمراحل</span></label>
+      <div id="gStgBox" hidden><div id="gStgL"></div><button type="button" class="btn sm ghost" id="gStgAdd" data-t="gStgAdd">+ مرحلة</button></div>
+    </div></details>
+  <details class="gsec" id="gsA"><summary><span class="gsi" style="background:var(--s7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="gst"><b data-t="gsAfter"></b><small id="gsAS"></small></span><span class="gcv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+    <div class="gin"><p class="note gdesc" data-t="gsAfterD"></p>
+      <label class="f" style="margin-bottom:0"><span data-t="gAfterL">يبدأ بعد هدف</span><select id="gAfter"></select></label>
+    </div></details>
+  <details class="gsec" id="gsM"><summary><span class="gsi" style="background:var(--s4)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><span class="gst"><b data-t="gsMv"></b><small id="gsMS"></small></span><span class="gcv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+    <div class="gin"><p class="note gdesc" data-t="gsMvD"></p>
+      <label class="f"><span data-t="gMvL">القيمة الحالية (لو مستثمر)</span><input id="gMv" type="number" inputmode="decimal" min="0" data-tp="gMvPh"></label>
+      <p class="note" id="gMvN" style="margin:-6px 0 0"></p>
+    </div></details>
   <p class="note over" id="gErr"></p>
   <div class="acts"><button type="button" class="btn em" id="gSave" data-t="saveGoal">حفظ الهدف</button></div>
   <div class="acts" id="gDelW" hidden><button type="button" class="btn bad" id="gDel" data-t="delGoal">حذف الهدف</button></div>
@@ -566,6 +593,12 @@ gaSteps:['حصته الحين {0} وتتغير حسب خطتك: {1}','Its share 
 gaPastTarget:['فات الموعد المستهدف، والحساب الحين على الموعد الأقصى {0}.','The target date has passed; now measured against the latest date {0}.'],
 stepDue:['حسب خطتك، حصة «{0}» صارت {1} شهريًا وقسمها في الخطة أقل. حدّث الخطة (والراتب لو زاد).','Per your plan, “{0}” share is now {1}/month but its plan category is lower. Update your plan (and salary if raised).'],
 plUpdConfirm:['بيتم تحديث {0} أقسام و{1} أهداف بالقيم الجديدة بس، وأرصدتك وعملياتك ما تتغير. نكمل؟','{0} categories and {1} goals will be updated with the new values only. Balances and transactions stay. Continue?'],plUpd:['تم تحديث الخطة ✓','Plan updated ✓'],plMissing:['ما لقيت: {0}','Not found: {0}'],
+gsBasic:['الأساسيات','Basics'],gsMore:['إعدادات إضافية (اختيارية) · اضغط على أي قسم لفتحه','Extra settings (optional) · tap a section to open'],
+gsLink:['الربط بالخطة','Link to your plan'],gsLinkD:['اربط الهدف بقسم ادخار، وأي تحويل تسجله فيه ينضاف للهدف تلقائيًا.','Link the goal to a savings category; transfers you log there are added to it automatically.'],
+gsStg:['المراحل','Stages'],gsAfter:['يبدأ بعد هدف','Starts after a goal'],gsAfterD:['لو الهدف ما يبدأ إلا بعد ما يكتمل هدف ثاني (مثل الاستثمار بعد البيت).','If this goal only starts once another is complete (e.g. investing after the house).'],
+gsMv:['القيمة السوقية','Market value'],gsMvD:['لو فلوس الهدف مستثمرة وقيمتها تتغير، حدّث قيمتها هنا وبنعرض لك الربح أو الخسارة.','If the money is invested and its value changes, update it here to see gain or loss.'],
+gsStgHint:['المبلغ والموعد يتحددون من المراحل (قسم «المراحل» تحت).','Amount and date come from the stages (see “Stages” below).'],
+sNoLink:['غير مربوط','Not linked'],sShare:['حصة {0}/شهر','{0}/month share'],sNoStg:['بدون مراحل','No stages'],sStg:['{0} مراحل · النهائي {1}','{0} stages · final {1}'],sNow:['يبدأ الحين','Starts now'],sAfter:['بعد «{0}»','After “{0}”'],sNoMv:['غير مستثمر','Not invested'],sMv:['القيمة الحالية {0}','Current value {0}'],
 gaToggle:['تحليل الأهداف','Goal check'],gaHint:['شغّل التحليل عشان تعرف إذا خطتك تكفي أهدافك بمواعيدها.','Turn on the check to see if your plan covers your goals on time.'],goalsInPlan:['ربط الخطة بأهدافك','Plan vs. your goals'],gaOn:['تم تشغيل تحليل الأهداف','Goal check on'],gaOff:['تم إيقاف تحليل الأهداف','Goal check off'],gMonthlyL:['الحصة الشهرية من الخطة','Monthly share from your plan'],gMonthlyPh:['تلقائي','Automatic'],
 gmNeed:['يحتاج {0} شهريًا عشان يتحقق بموعده','Needs {0}/month to be on time'],gmUse:['استخدم {0}','Use {0}'],gmRoom:['المتاح غير المخصص في {0}: {1}','Unassigned in {0}: {1}'],gmAuto:['اتركه فاضي ونوزع له تلقائيًا من المتبقي','Leave empty to auto-assign from what\'s left'],
 gaYou:['حصته الشهرية {0} من {1}، ويحتاج {2}.','Its monthly share is {0} from {1}; it needs {2}.'],gaYouND:['حصته الشهرية {0} من {1}.','Its monthly share is {0} from {1}.'],
@@ -635,7 +668,7 @@ copied:['تم النسخ','Copied'],copyFail:['تعذر النسخ','Could not c
 bkSaved:['اختر "حفظ في الملفات" أو iCloud','Choose "Save to Files" or iCloud'],bkFail:['تعذر الحفظ','Could not save'],bkConfirm:['استرجاع النسخة ({0} عملية) سيستبدل البيانات الحالية. متأكد؟','Restoring this backup ({0} transactions) will replace your current data. Continue?'],restored:['تم الاسترجاع ✓','Restored ✓'],badFile:['الملف غير صالح','Invalid file'],
 remWeekly:['ميزانيتي: سجّل عمليات الأسبوع','My Budget: add this week\'s transactions'],remWeeklyD:['افتح ميزانيتي وسجّل كل مصروفاتك وتحويلاتك للأسبوع وشوف التزامك بالخطة.','Open My Budget, add this week\'s expenses and transfers and check your plan.'],
 remPay:['ميزانيتي: نزل الراتب - وزّعه حسب الخطة','My Budget: payday - split your salary'],remPayD:['حوّل مبالغ الادخار والاستثمار أول شي وسجّلها في ميزانيتي.','Move your savings and investments first and log them in My Budget.'],
-csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 14 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 14 · © 2026 ixYSH-apps · All rights reserved']
+csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 15 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 15 · © 2026 ixYSH-apps · All rights reserved']
 };
 const NM={'الالتزامات الثابتة':'Fixed commitments','المصروف الشهري':'Monthly spending','الادخار':'Savings','الاستثمار':'Investing','العائلة والعطاء':'Family & giving','الاحتياجات':'Needs','الرغبات':'Wants','الادخار والاستثمار':'Saving & investing','قسم جديد':'New category',
 'إيجار':'Rent','أقساط':'Installments','فواتير':'Bills','اشتراكات':'Subscriptions','جوال وإنترنت':'Phone & internet','مطاعم':'Restaurants','بنزين':'Fuel','ترفيه':'Entertainment','بقالة':'Groceries','تسوق':'Shopping','قهوة':'Coffee','سفر':'Travel',
@@ -1237,10 +1270,19 @@ function openGoal(g){
   const st=g?goalStages(g):[];$('gStgOn').checked=st.length>0;drawStg(st.length?st:[{amt:'',date:''}]);
   $('gAfter').innerHTML=`<option value="">${t('gAfterNone')}</option>`+(S.set.goals||[]).filter(x=>x.id!==g?.id).map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');$('gAfter').value=g?.after||'';
   $('gMv').value=g?.mv?+g.mv.amt:'';$('gMvN').textContent=g?.mv?t('mvNote',dLbl(g.mv.date,{day:'numeric',month:'short',year:'numeric'})):'';
-  $('gMore').open=!!(st.length||g?.after||g?.mv);stgVis();gmHint();
+  document.querySelectorAll('#gdlg details.gsec').forEach(d=>d.open=false);stgVis();gmHint();gSecSum();
   $('gdlg').showModal();
 }
 
+function gSecSum(){
+  const set=(id,txt,on)=>{const e=$(id);e.textContent=txt;e.classList.toggle('set',!!on)};
+  const lo=$('gLink').selectedOptions[0],lv=$('gLink').value,mv=$('gMonthly').value;
+  set('gsLS',lv?(lo?.textContent||'')+(mv&&ls.get('mz.ga',false)?' · '+t('sShare',fmt(+mv)):''):t('sNoLink'),lv);
+  const st=$('gStgOn').checked?readStg():[];set('gsSS',st.length?t('sStg',st.length,fmt(st[st.length-1].amt)):t('sNoStg'),st.length);
+  set('gsAS',$('gAfter').value?t('sAfter',$('gAfter').selectedOptions[0]?.textContent||''):t('sNow'),$('gAfter').value);
+  set('gsMS',$('gMv').value!==''?t('sMv',fmt(+$('gMv').value)):t('sNoMv'),$('gMv').value!=='');
+}
+$('gForm').addEventListener('input',gSecSum);$('gForm').addEventListener('change',gSecSum);
 function drawSteps(st){$('gStepL').innerHTML=st.map(x=>`<div class="stepRow"><input type="month" data-pf value="${(x.from||'').slice(0,7)}" aria-label="${t('stepFrom')}"><input type="number" inputmode="decimal" min="0" data-pa value="${x.amt}" placeholder="${t('stgAmt')}"><button type="button" data-prm aria-label="×">×</button></div>`).join('')}
 function readSteps(){return [...$('gStepL').querySelectorAll('.stepRow')].map(r=>({from:r.querySelector('[data-pf]').value?r.querySelector('[data-pf]').value+'-01':'',amt:r.querySelector('[data-pa]').value})).filter(x=>x.from&&x.amt!=='').map(x=>({from:x.from,amt:Math.max(0,+x.amt||0)})).sort((a,b)=>a.from.localeCompare(b.from))}
 $('gStepAdd').onclick=()=>{const cur=[...$('gStepL').querySelectorAll('.stepRow')].map(r=>({from:r.querySelector('[data-pf]').value,amt:r.querySelector('[data-pa]').value}));cur.push({from:'',amt:''});drawSteps(cur)};
@@ -1248,8 +1290,8 @@ $('gStepL').addEventListener('click',e=>{const b=e.target.closest('[data-prm]');
 $('gStepL').addEventListener('input',gmHint);
 function drawStg(st){$('gStgL').innerHTML=st.map(x=>`<div class="stgRow"><input type="number" inputmode="decimal" min="0" data-sa value="${x.amt}" placeholder="${t('stgAmt')}"><input type="date" data-sd value="${x.date||''}"><button type="button" data-srm aria-label="×">×</button></div>`).join('')}
 function readStg(){return [...$('gStgL').querySelectorAll('.stgRow')].map(r=>({amt:+r.querySelector('[data-sa]').value||0,date:r.querySelector('[data-sd]').value})).filter(x=>x.amt>0&&x.date).sort((a,b)=>a.amt-b.amt)}
-function stgVis(){const on=$('gStgOn').checked;$('gStgBox').hidden=!on;$('gTW').querySelector('label').hidden=on;$('gDW').hidden=on}
-$('gStgOn').onchange=()=>{stgVis();gmHint()};
+function stgVis(){const on=$('gStgOn').checked;$('gStgBox').hidden=!on;$('gStgHint').hidden=!on;$('gTW').querySelector('label').hidden=on;$('gDW').hidden=on}
+$('gStgOn').onchange=()=>{stgVis();gmHint();gSecSum()};
 $('gStgAdd').onclick=()=>{const st=[...$('gStgL').querySelectorAll('.stgRow')].map(r=>({amt:r.querySelector('[data-sa]').value,date:r.querySelector('[data-sd]').value}));st.push({amt:'',date:''});drawStg(st)};
 $('gStgL').addEventListener('click',e=>{const b=e.target.closest('[data-srm]');if(!b)return;const rows=$('gStgL').querySelectorAll('.stgRow');if(rows.length>1)b.closest('.stgRow').remove();else{rows[0].querySelectorAll('input').forEach(i=>i.value='')}gmHint()});
 $('gStgL').addEventListener('input',gmHint);
@@ -1333,7 +1375,7 @@ document.addEventListener('click',ev=>{
   else if(d.fc){F.cat=d.fc;F.sub='';F.goal=autoGoal();drawF()}
   else if(d.fs){F.sub=F.sub===d.fs?'':d.fs;F.goal=autoGoal();drawF()}
   else if(d.fg!==undefined){F.goal=d.fg;drawF()}
-  else if(d.eg){openGoal((S.set.goals||[]).find(g=>g.id===d.eg));if(d.gmv)setTimeout(()=>{$('gMore').open=true;$('gMv').scrollIntoView({block:'center'});$('gMv').focus()},350);if(d.gfocus)setTimeout(()=>{$('gMonthly').scrollIntoView({block:'center'});$('gMonthly').focus()},350)}
+  else if(d.eg){openGoal((S.set.goals||[]).find(g=>g.id===d.eg));if(d.gmv)setTimeout(()=>{$('gsM').open=true;$('gMv').scrollIntoView({block:'center'});$('gMv').focus()},350);if(d.gfocus)setTimeout(()=>{$('gsL').open=true;$('gMonthly').scrollIntoView({block:'center'});$('gMonthly').focus()},350)}
   else if(d.rm){draftCats.splice(+d.rm,1);renderPlan()}
   else if(d.preset){draftCats=mkCats(d.preset);renderPlan()}
   else if(d.th)setTheme(d.th);
