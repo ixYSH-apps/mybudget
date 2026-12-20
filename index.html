@@ -28,7 +28,7 @@
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+body{min-height:calc(100vh + 1px);min-height:calc(100lvh + 1px);margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 :root{--go:right}:root[dir=ltr]{--go:left}
 :root[dir=ltr] body{font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,sans-serif}
 .set h2.t{margin-top:26px}.set h2.t:first-child{margin-top:6px}
@@ -200,6 +200,18 @@ nav.tabs button svg{transition:transform .15s}
 .gmh{font-size:13px;color:var(--mute);margin:-6px 0 12px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
 .gmh button{border:0;background:var(--card);color:var(--em);font-weight:700;border-radius:999px;padding:4px 10px;font-size:13px}
 #q{-webkit-appearance:none;appearance:none}
+.tr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 10px}.tr h2.t{margin:0}
+.gat{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--mute);border-radius:999px;padding:5px 6px 5px 12px;font-size:14px;font-weight:500;min-height:38px}
+:root[dir=rtl] .gat{padding:5px 12px 5px 6px}
+.gat svg{width:16px;height:16px}
+.gat .sw{width:34px;height:20px;border-radius:999px;background:light-dark(#d4d7d9,#3a3f44);position:relative;transition:background .2s}
+.gat .sw::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0003;transition:inset-inline-start .2s}
+.gat[aria-checked=true]{color:var(--em);border-color:color-mix(in srgb,var(--em) 40%,transparent)}
+.gat[aria-checked=true] .sw{background:var(--em)}.gat[aria-checked=true] .sw::after{inset-inline-start:16px}
+.gaHint{font-size:13px;color:var(--mute);margin:-4px 0 12px}
+html.noga #gSum,html.noga .ga,html.noga .gpill,html.noga #pGoals,html.noga .galloc,html.noga .gaonly,html.noga #gMonthlyW,html.noga #gMH{display:none!important}
+html:not(.noga) .gaHint{display:none}
+.ga,.galloc,#gSum .gsum,#pGoals{animation:vin .3s ease both}
 .gnote{font-size:13px;color:var(--mute);margin:6px 4px 0}
 .rbar{display:grid;gap:10px;margin-bottom:12px}
 .rnav{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -326,6 +338,7 @@ svg .pt{transform-box:fill-box;transform-origin:center;animation:pop .3s .8s bot
         <div class="meta" style="margin:0"><span id="aTxt"></span><span id="aLeft"></span></div>
         <div class="stack" id="aStack"></div>
       </div>
+      <div class="tr" id="pGaRow" hidden><span class="note" style="margin:0" data-t="goalsInPlan">أهدافك</span><button type="button" class="gat" data-gat role="switch" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span data-t="gaToggle">تحليل الأهداف</span><i class="sw"></i></button></div>
       <div class="pgoal" id="pGoals" hidden></div>
       <div class="chips" style="margin-bottom:12px">
         <button class="chip" data-preset="mine" data-t="prMine">خطتي المقترحة</button>
@@ -342,7 +355,8 @@ svg .pt{transform-box:fill-box;transform-origin:center;animation:pop .3s .8s bot
 
   <section class="v" id="v-goals">
     <div class="pad">
-      <h2 class="t" data-t="finGoals">أهدافي المالية</h2>
+      <div class="tr"><h2 class="t" data-t="finGoals">أهدافي المالية</h2><button type="button" class="gat" data-gat role="switch" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span data-t="gaToggle">تحليل الأهداف</span><i class="sw"></i></button></div>
+      <p class="gaHint" data-t="gaHint">شغّل التحليل عشان تعرف إذا خطتك تكفي أهدافك بمواعيدها.</p>
       <div id="gSum"></div>
       <div id="goalList"></div>
       <button class="btn em" id="addGoal" style="width:100%" data-t="addGoal">+ هدف جديد</button>
@@ -431,7 +445,7 @@ svg .pt{transform-box:fill-box;transform-origin:center;animation:pop .3s .8s bot
   </div>
   <label class="f"><span data-t="deadline">الموعد المستهدف</span><input id="gDate" type="date"></label>
   <label class="f"><span data-t="autoLink">ربط تلقائي بقسم الادخار أو الاستثمار</span><select id="gLink"></select></label>
-  <label class="f"><span data-t="gMonthlyL">الحصة الشهرية من الخطة</span><input id="gMonthly" type="number" inputmode="decimal" min="0" data-tp="gMonthlyPh"></label>
+  <label class="f" id="gMonthlyW"><span data-t="gMonthlyL">الحصة الشهرية من الخطة</span><input id="gMonthly" type="number" inputmode="decimal" min="0" data-tp="gMonthlyPh"></label>
   <div class="gmh" id="gMH"></div>
   <label class="chk"><input type="checkbox" id="gPast" checked> <span data-t="addPast">أضف التحويلات السابقة المطابقة للهدف</span></label>
   <p class="note" data-t="linkNote"></p>
@@ -471,7 +485,7 @@ gaGets:['خطتك تخصص له {0} شهريًا، ويحتاج {1}.','Your plan
 gaEta:['بهالمعدل توصل له تقريبًا في {0}.','At this pace you\'ll reach it around {0}.'],gaFix:['الحلول:','Options:'],gaAdd:['زد {0} ر.س شهريًا (ارفع نسبة {1} بـ {2}%)','Add {0} SAR/month (raise {1} by {2} points)'],gaAddG:['تحتاج تزيد ادخارك {0} ر.س شهريًا، أو تحصل دخل إضافي','You\'d need {0} SAR/month more in savings, or extra income'],
 gaExtend:['مدّد الموعد إلى {0}','Move the date to {0}'],gaLate:['فات الموعد وباقي {0} ر.س.','The date has passed with {0} SAR to go.'],gaNoFund:['ما فيه مبلغ مخصص له. اربطه بقسم ادخار أو زد نسبة الادخار في الخطة.','No money is set aside for it. Link it to a savings category or raise savings in your plan.'],
 gaActual:['معدلك الفعلي آخر 3 أشهر: {0} شهريًا','Your actual pace (last 3 months): {0}/month'],gaDoneT:['وصلت للمبلغ المستهدف. مبروك!','You\'ve reached the target. Congrats!'],
-gMonthlyL:['الحصة الشهرية من الخطة','Monthly share from your plan'],gMonthlyPh:['تلقائي','Automatic'],
+gaToggle:['تحليل الأهداف','Goal check'],gaHint:['شغّل التحليل عشان تعرف إذا خطتك تكفي أهدافك بمواعيدها.','Turn on the check to see if your plan covers your goals on time.'],goalsInPlan:['ربط الخطة بأهدافك','Plan vs. your goals'],gaOn:['تم تشغيل تحليل الأهداف','Goal check on'],gaOff:['تم إيقاف تحليل الأهداف','Goal check off'],gMonthlyL:['الحصة الشهرية من الخطة','Monthly share from your plan'],gMonthlyPh:['تلقائي','Automatic'],
 gmNeed:['يحتاج {0} شهريًا عشان يتحقق بموعده','Needs {0}/month to be on time'],gmUse:['استخدم {0}','Use {0}'],gmRoom:['المتاح غير المخصص في {0}: {1}','Unassigned in {0}: {1}'],gmAuto:['اتركه فاضي ونوزع له تلقائيًا من المتبقي','Leave empty to auto-assign from what\'s left'],
 gaYou:['حصته الشهرية {0} من {1}، ويحتاج {2}.','Its monthly share is {0} from {1}; it needs {2}.'],gaYouND:['حصته الشهرية {0} من {1}.','Its monthly share is {0} from {1}.'],
 gaAutoT:['ما حددت له حصة، فاحتسبنا له {0} من المتبقي في {1}، ويحتاج {2}.','No share set, so we counted {0} from what\'s left in {1}; it needs {2}.'],gaAutoND:['ما حددت له حصة، فاحتسبنا له {0} من المتبقي في {1}.','No share set, so we counted {0} from what\'s left in {1}.'],
@@ -540,7 +554,7 @@ copied:['تم النسخ','Copied'],copyFail:['تعذر النسخ','Could not c
 bkSaved:['اختر "حفظ في الملفات" أو iCloud','Choose "Save to Files" or iCloud'],bkFail:['تعذر الحفظ','Could not save'],bkConfirm:['استرجاع النسخة ({0} عملية) سيستبدل البيانات الحالية. متأكد؟','Restoring this backup ({0} transactions) will replace your current data. Continue?'],restored:['تم الاسترجاع ✓','Restored ✓'],badFile:['الملف غير صالح','Invalid file'],
 remWeekly:['ميزانيتي: سجّل عمليات الأسبوع','My Budget: add this week\'s transactions'],remWeeklyD:['افتح ميزانيتي وسجّل كل مصروفاتك وتحويلاتك للأسبوع وشوف التزامك بالخطة.','Open My Budget, add this week\'s expenses and transfers and check your plan.'],
 remPay:['ميزانيتي: نزل الراتب - وزّعه حسب الخطة','My Budget: payday - split your salary'],remPayD:['حوّل مبالغ الادخار والاستثمار أول شي وسجّلها في ميزانيتي.','Move your savings and investments first and log them in My Budget.'],
-csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 8 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 8 · © 2026 ixYSH-apps · All rights reserved']
+csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 9 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 9 · © 2026 ixYSH-apps · All rights reserved']
 };
 const NM={'الالتزامات الثابتة':'Fixed commitments','المصروف الشهري':'Monthly spending','الادخار':'Savings','الاستثمار':'Investing','العائلة والعطاء':'Family & giving','الاحتياجات':'Needs','الرغبات':'Wants','الادخار والاستثمار':'Saving & investing','قسم جديد':'New category',
 'إيجار':'Rent','أقساط':'Installments','فواتير':'Bills','اشتراكات':'Subscriptions','جوال وإنترنت':'Phone & internet','مطاعم':'Restaurants','بنزين':'Fuel','ترفيه':'Entertainment','بقالة':'Groceries','تسوق':'Shopping','قهوة':'Coffee','سفر':'Travel',
@@ -552,6 +566,7 @@ let LANG=ls.get('mz.lang','ar')==='en'?'en':'ar';
 const t=(k,...a)=>{let s=(STR[k]||[k,k])[LANG==='en'?1:0];a.forEach((v,i)=>s=s.split('{'+i+'}').join(v));return s};
 const tn=s=>LANG==='en'?(NM[s]||s):s;
 const isRTL=()=>LANG!=='en';
+function applyGA(){const on=ls.get('mz.ga',false);document.documentElement.classList.toggle('noga',!on);document.querySelectorAll('[data-gat]').forEach(b=>b.setAttribute('aria-checked',on))}
 function applyLang(){
   const r=document.documentElement;r.lang=LANG;r.dir=isRTL()?'rtl':'ltr';document.title=t('app');
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
@@ -963,7 +978,7 @@ function updAlloc(){
   $('aTxt').textContent=sal?t('alloc',fmt(amt),fmt(sal),pf(tt)):t('allocP',pf(tt));
   $('aLeft').innerHTML=Math.abs(tt-100)<0.05?`<span class="ok">${t('allOk')}</span>`:tt<100?`<span class="wn">${t('remain',fmt(sal-amt),pf(100-tt))}</span>`:`<span class="over">${t('excess',fmt(amt-sal),pf(tt-100))}</span>`;
   $('aStack').innerHTML=draftCats.map(c=>`<i style="width:${Math.min(100,+c.pct||0)}%;background:${c.color}"></i>`).join('');
-  const A=analyzeGoals(draftCats,sal,draftGoals),pg=$('pGoals');updGA(A);pg.hidden=!(A.dated&&sal);
+  const A=analyzeGoals(draftCats,sal,draftGoals),pg=$('pGoals');updGA(A);$('pGaRow').hidden=!draftGoals.length;pg.hidden=!(A.dated&&sal);
   if(!pg.hidden){const ok=A.needT<=A.svPlan*1.001;pg.innerHTML=`<span>${t('pgNeed',fmt(A.needT),fmt(A.svPlan))} · <b class="${ok?'ok':'over'}">${ok?t('pgOk'):t('pgShort',fmt(A.needT-A.svPlan))}</b></span><button class="btn sm ghost" data-go="goals" type="button">${t('pgSee')}</button>`}
 }
 function renderPlan(){
@@ -975,7 +990,7 @@ function renderPlan(){
     <label class="f" style="margin:8px 0 0">${t('subsL')}<input data-k="subs" value="${esc(c.subs.map(tn).join(LANG==='en'?', ':'، '))}"></label>
     ${c.type==='save'?gaBox(c.id,draftGoals.filter(g=>g.link&&g.link.cat===c.id)):''}
     <div style="text-align:end;margin-top:6px"><button class="btn sm bad" data-rm="${i}" type="button">${t('delCat')}</button></div></div>`).join('')
-    +(()=>{const sv=draftCats.filter(c=>c.type==='save').map(c=>c.id),u=draftGoals.filter(g=>!g.link||!sv.includes(g.link.cat));return u.length&&sv.length?`<div class="pedit">${gaBox('',u)}<p class="note" style="margin:6px 0 0">${t('paUnlN')}</p></div>`:''})();
+    +(()=>{const sv=draftCats.filter(c=>c.type==='save').map(c=>c.id),u=draftGoals.filter(g=>!g.link||!sv.includes(g.link.cat));return u.length&&sv.length?`<div class="pedit gaonly">${gaBox('',u)}<p class="note" style="margin:6px 0 0">${t('paUnlN')}</p></div>`:''})();
   updAlloc();
 }
 function gaBox(cid,gs){
@@ -1142,6 +1157,7 @@ document.addEventListener('click',ev=>{
   else if(d.preset){draftCats=mkCats(d.preset);renderPlan()}
   else if(d.th)setTheme(d.th);
   else if(d.lang&&d.lang!==LANG)setLang(d.lang);
+  else if(d.gat!==undefined){const on=!ls.get('mz.ga',false);ls.set('mz.ga',on);applyGA();toast(t(on?'gaOn':'gaOff'));if(on&&S.view==='plan')updAlloc()}
   else if(d.fk){F.kind=d.fk;F.goal=autoGoal();drawF()}
   else if(d.fsrc){F.src=F.src===d.fsrc?'':d.fsrc;drawF()}
   else if(d.rmode){if(S.rmode!==d.rmode){S.rmode=d.rmode;S.roff=0;renderDash()}}
@@ -1231,7 +1247,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
 try{navigator.storage?.persist?.()}catch{}
 
 /* ================= boot ================= */
-applyLang();applyTheme(ls.get('mz.theme','auto'));fillSettings();load();fillPlan();
+applyGA();applyLang();applyTheme(ls.get('mz.theme','auto'));fillSettings();load();fillPlan();
 }
 </script>
 </body>
