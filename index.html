@@ -245,6 +245,17 @@ details.cat[open] .chev2{transform:rotate(90deg)}
 .stepRow input{min-height:42px}
 .stepRow button{border:0;background:var(--card);border-radius:10px;height:42px;color:var(--bad);font-size:18px}
 html.noga #gStepW{display:none!important}
+.srow.sq{padding:0;gap:0}
+.srow.sq .sql{display:flex;align-items:center;gap:12px;flex:1;min-height:56px;padding:8px 14px;padding-inline-end:6px;cursor:pointer}
+.qbtn{flex:none;width:34px;height:34px;margin-inline-end:12px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--em);font-weight:700;font-size:16px}
+#hdlg .hb2{display:grid;gap:12px;font-size:15px}
+#hdlg h4{margin:6px 0 0;font-size:16px}
+#hdlg ol,#hdlg ul{margin:0;padding-inline-start:20px;display:grid;gap:4px}
+#hdlg code{direction:ltr;unicode-bidi:embed;background:var(--card);padding:1px 6px;border-radius:6px;font-size:13px}
+#hdlg table{width:100%;border-collapse:collapse;font-size:13px}
+#hdlg td{border-bottom:1px solid var(--line);padding:6px 4px;vertical-align:top}
+#hdlg td:first-child{white-space:nowrap}
+#hdlg pre{max-height:260px;overflow:auto}
 .gnote{font-size:13px;color:var(--mute);margin:6px 4px 0}
 .rbar{display:grid;gap:10px;margin-bottom:12px}
 .rnav{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -418,7 +429,7 @@ svg .pt{transform-box:fill-box;transform-origin:center;animation:pop .3s .8s bot
       <div class="grp">
         <button class="srow" id="bkSave"><span class="ri" style="background:var(--em)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg></span><span class="rl"><span data-t="bkSave">حفظ نسخة احتياطية</span><small id="bkLast"></small></span><span class="chev">›</span></button>
         <label class="srow"><span class="ri" style="background:var(--s3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9m-5 5 5-5 5 5M5 3h14"/></svg></span><span class="rl" data-t="bkLoad">استرجاع نسخة</span><span class="chev">›</span><input id="bkLoad" type="file" accept=".json,application/json" hidden></label>
-        <label class="srow"><span class="ri" style="background:var(--s7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><span class="rl"><span data-t="plImp">استيراد خطة</span><small data-t="plImpS">يدمج الخطة والأهداف بدون ما يمس عملياتك</small></span><span class="chev">›</span><input id="plImp" type="file" accept=".json,application/json" hidden></label>
+        <div class="srow sq"><label class="sql"><span class="ri" style="background:var(--s7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><span class="rl"><span data-t="plImp">استيراد خطة</span><small data-t="plImpS">جهّز خطتك في ملف واستوردها بضغطة</small></span><span class="chev">›</span><input id="plImp" type="file" accept=".json,application/json" hidden></label><button type="button" class="qbtn" id="plHelp" data-ta="plHelpA">?</button></div>
         <button class="srow" id="csvCopy"><span class="ri" style="background:var(--s1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span><span class="rl" data-t="csvCopy">نسخ عمليات الفترة (CSV)</span><span class="chev">›</span></button>
         <button class="srow" id="csvDl"><span class="ri" style="background:var(--s6)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><span class="rl" data-t="csvDl">تنزيل كملف</span><span class="chev">›</span></button>
       </div>
@@ -500,6 +511,12 @@ svg .pt{transform-box:fill-box;transform-origin:center;animation:pop .3s .8s bot
   <div class="acts" id="gDelW" hidden><button type="button" class="btn bad" id="gDel" data-t="delGoal">حذف الهدف</button></div>
 </form></dialog>
 
+<dialog id="hdlg"><div class="sheet"><div class="grab" aria-hidden="true"></div>
+  <h3><span data-t="plImp">استيراد خطة</span><button type="button" class="x" id="hX" data-ta="close">×</button></h3>
+  <div class="hb2" id="hBody"></div>
+  <div class="acts"><button type="button" class="btn em" id="hTpl" data-t="plTplDl">تنزيل قالب جاهز</button><button type="button" class="btn ghost" id="hCopy" data-t="plTplCopy">نسخ القالب</button></div>
+</div></dialog>
+
 <div id="tip"></div>
 <div class="toast" id="toast" role="status"><span id="tMsg"></span><button id="tBtn" hidden data-t="undo">تراجع</button></div>
 
@@ -542,7 +559,7 @@ gNoteL:['ملاحظة (اختياري)','Note (optional)'],gNotePh:['مثلًا:
 gStgOn:['قسّم الهدف لمراحل','Split into stages'],gStgN:['لكل مرحلة مبلغ تراكمي وموعد. آخر مرحلة هي هدفك النهائي.','Each stage has a cumulative amount and date. The last one is your final target.'],gStgAdd:['+ مرحلة','+ Stage'],stgAmt:['المبلغ','Amount'],
 gAfterL:['يبدأ بعد هدف','Starts after goal'],gAfterNone:['يبدأ الحين','Starts now'],gMvL:['القيمة الحالية (لو مستثمر)','Current value (if invested)'],gMvPh:['اتركه فاضي لو مو مستثمر','Leave empty if not invested'],
 stWait:['ينتظر','Waiting'],gaWait:['يبدأ بعد ما يكتمل هدف «{0}»، فما ينحسب له شي من خطتك الحين.','Starts after “{0}” is complete, so nothing is counted for it yet.'],
-offPlan:['خارج الخطة','Not in plan'],plReplace:['بيتم بناء الخطة من الصفر: {0} أقسام و{1} أهداف.\n\nتنبيه: كل العمليات والأقسام والأهداف الموجودة حاليًا في التطبيق بتنحذف نهائيًا. نكمل؟','The plan will be built from scratch: {0} categories and {1} goals.\n\nWarning: all current transactions, categories and goals will be permanently deleted. Continue?'],plImp:['استيراد خطة','Import a plan'],plImpS:['يدمج الخطة والأهداف بدون ما يمس عملياتك','Merges plan & goals, keeps your transactions'],plConfirm:['بيتم استبدال أقسام خطتك بـ {0} أقسام، وإضافة أو تحديث {1} أهداف. عملياتك المسجلة ما تتأثر. نكمل؟','Your plan categories will be replaced with {0}, and {1} goals added or updated. Your transactions stay. Continue?'],plDone:['تم استيراد الخطة ✓','Plan imported ✓'],
+offPlan:['خارج الخطة','Not in plan'],plReplace:['بيتم بناء الخطة من الصفر: {0} أقسام و{1} أهداف.\n\nتنبيه: كل العمليات والأقسام والأهداف الموجودة حاليًا في التطبيق بتنحذف نهائيًا. نكمل؟','The plan will be built from scratch: {0} categories and {1} goals.\n\nWarning: all current transactions, categories and goals will be permanently deleted. Continue?'],plHelpA:['شرح استيراد الخطة','About plan import'],plTplDl:['تنزيل قالب جاهز','Download a template'],plTplCopy:['نسخ القالب','Copy template'],plTplCopied:['تم نسخ القالب','Template copied'],plImp:['استيراد خطة','Import a plan'],plImpS:['جهّز خطتك في ملف واستوردها بضغطة','Set up your whole plan from a file'],plConfirm:['بيتم استبدال أقسام خطتك بـ {0} أقسام، وإضافة أو تحديث {1} أهداف. عملياتك المسجلة ما تتأثر. نكمل؟','Your plan categories will be replaced with {0}, and {1} goals added or updated. Your transactions stay. Continue?'],plDone:['تم استيراد الخطة ✓','Plan imported ✓'],
 maxDateL:['الموعد الأقصى (اختياري)','Latest date (optional)'],maxDue:['الموعد الأقصى {0}','Latest date {0}'],stepN:['تغيّر الحصة في شهر معيّن؟ (مثلًا بعد زيادة الراتب)','Share changes in a given month? (e.g. after a raise)'],stepAdd:['+ تغيير مجدول للحصة','+ Scheduled share change'],stepFrom:['من شهر','From month'],
 stMaxOk:['يلحق قبل الموعد الأقصى','Makes the latest date'],gaMaxOk:['ما يلحق الموعد المستهدف، بس يوصل تقريبًا في {0} قبل الموعد الأقصى {1}.','Misses the target date, but gets there around {0}, before the latest date {1}.'],
 gaSteps:['حصته الحين {0} وتتغير حسب خطتك: {1}','Its share is {0} now and changes per your plan: {1}'],stepAt:['{0} من {1}','{0} from {1}'],
@@ -618,7 +635,7 @@ copied:['تم النسخ','Copied'],copyFail:['تعذر النسخ','Could not c
 bkSaved:['اختر "حفظ في الملفات" أو iCloud','Choose "Save to Files" or iCloud'],bkFail:['تعذر الحفظ','Could not save'],bkConfirm:['استرجاع النسخة ({0} عملية) سيستبدل البيانات الحالية. متأكد؟','Restoring this backup ({0} transactions) will replace your current data. Continue?'],restored:['تم الاسترجاع ✓','Restored ✓'],badFile:['الملف غير صالح','Invalid file'],
 remWeekly:['ميزانيتي: سجّل عمليات الأسبوع','My Budget: add this week\'s transactions'],remWeeklyD:['افتح ميزانيتي وسجّل كل مصروفاتك وتحويلاتك للأسبوع وشوف التزامك بالخطة.','Open My Budget, add this week\'s expenses and transfers and check your plan.'],
 remPay:['ميزانيتي: نزل الراتب - وزّعه حسب الخطة','My Budget: payday - split your salary'],remPayD:['حوّل مبالغ الادخار والاستثمار أول شي وسجّلها في ميزانيتي.','Move your savings and investments first and log them in My Budget.'],
-csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 13 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 13 · © 2026 ixYSH-apps · All rights reserved']
+csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 14 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 14 · © 2026 ixYSH-apps · All rights reserved']
 };
 const NM={'الالتزامات الثابتة':'Fixed commitments','المصروف الشهري':'Monthly spending','الادخار':'Savings','الاستثمار':'Investing','العائلة والعطاء':'Family & giving','الاحتياجات':'Needs','الرغبات':'Wants','الادخار والاستثمار':'Saving & investing','قسم جديد':'New category',
 'إيجار':'Rent','أقساط':'Installments','فواتير':'Bills','اشتراكات':'Subscriptions','جوال وإنترنت':'Phone & internet','مطاعم':'Restaurants','بنزين':'Fuel','ترفيه':'Entertainment','بقالة':'Groceries','تسوق':'Shopping','قهوة':'Coffee','سفر':'Travel',
@@ -1383,6 +1400,37 @@ $('csvCopy').onclick=async()=>{try{await navigator.clipboard.writeText(csv());to
 $('csvDl').onclick=async()=>{if(!(await dl('expenses-'+period(S.off).s+'.csv',csv(),'text/csv')))toast(t('dlFail'))};
 $('bkSave').onclick=async()=>{const data=JSON.stringify({app:'mizaniyati',v:1,at:Date.now(),settings:S.set,exp:local.all(),theme:ls.get('mz.theme','auto'),lang:LANG});
   if(await dl('mizaniyati-backup-'+ymd(new Date())+'.json',data,'application/json')){ls.set('mz.lastBk',Date.now());fillSettings();toast(t('bkSaved'))}else toast(t('bkFail'))};
+function planTpl(){const ar=LANG!=='en';return {app:'mizaniyati',kind:'plan',mode:'replace',v:2,settings:{salary:10000,
+  cats:[{id:'living',name:ar?'المعيشة':'Living',type:'spend',amount:4000,subs:ar?['بقالة','بنزين','مطاعم']:['Groceries','Fuel','Restaurants'],budgets:ar?{'بقالة':1500,'بنزين':500,'مطاعم':800}:{Groceries:1500,Fuel:500,Restaurants:800}},
+    {id:'annual',name:ar?'صندوق المصاريف السنوية':'Annual expenses fund',type:'fund',amount:1000,fundBal:0,subs:ar?['سفر','تأمين السيارة']:['Travel','Car insurance'],budgets:ar?{'سفر':10000,'تأمين السيارة':2000}:{Travel:10000,'Car insurance':2000}},
+    {id:'saving',name:ar?'الادخار':'Savings',type:'save',amount:3000,subs:[]},
+    {id:'invest',name:ar?'الاستثمار':'Investing',type:'save',amount:2000,subs:[]}],
+  goals:[{id:'g_car',name:ar?'سيارة':'Car',target:60000,start:5000,date:'2028-06-01',maxDate:'2028-12-01',link:{cat:'saving',sub:''},monthly:2000,steps:[{from:'2028-01-01',amt:2500}],note:ar?'الدفعة الأولى':'Down payment'},
+    {id:'g_emg',name:ar?'صندوق الطوارئ':'Emergency fund',target:30000,start:0,date:'2029-01-01',link:{cat:'saving',sub:''},stages:[{amt:10000,date:'2027-06-01'},{amt:30000,date:'2029-01-01'}]},
+    {id:'g_port',name:ar?'محفظة استثمارية':'Portfolio',target:100000,start:0,date:'2033-01-01',link:{cat:'invest',sub:''},after:'g_car'}]}}}
+function planHelp(){const ar=LANG!=='en',c=x=>`<code>${x}</code>`;
+  const rows=(L)=>`<table>${L.map(([k,v])=>`<tr><td>${c(k)}</td><td>${v}</td></tr>`).join('')}</table>`;
+  $('hBody').innerHTML=ar?`
+  <p style="margin:0">بدل ما تدخل الراتب والأقسام والأهداف وحدة وحدة، تجهّز <b>ملف خطة</b> فيه كل شي وتستورده بضغطة. الملف يبقى على جوالك وما يُرسل لأي مكان.</p>
+  <h4>طريقة الاستيراد</h4><ol><li>نزّل القالب الجاهز من الزر تحت.</li><li>عدّل الأرقام والأسماء على خطتك (بأي محرر نصوص).</li><li>احفظ الملف في «الملفات» بجوالك بامتداد ${c('.json')}.</li><li>الإعدادات ← استيراد خطة ← اختر الملف ← وافق.</li></ol>
+  <p class="note" style="margin:0">💡 أسهل طريقة: أعطِ القالب وخطتك المكتوبة لأي مساعد ذكاء اصطناعي، واطلب منه يحوّلها لنفس الصيغة.</p>
+  <h4>نوع الاستيراد (${c('mode')})</h4>${rows([['replace','من الصفر: يحذف كل البيانات الحالية (عمليات وأقسام وأهداف) ويبني الخطة من جديد.'],['update','تحديث: يغيّر بس القيم المكتوبة للأقسام والأهداف الموجودة بنفس الاسم، والأرصدة والعمليات ما تتغير.'],['(بدون)','دمج: يستبدل الأقسام ويضيف أو يحدّث الأهداف بالاسم، وعملياتك تبقى.']])}
+  <h4>الأقسام (${c('cats')})</h4>${rows([['name','اسم القسم'],['type',`${c('spend')} صرف · ${c('save')} ادخار أو استثمار · ${c('fund')} صندوق سنوي يتجمع شهريًا`],['amount / pct','المبلغ الشهري بالريال، أو النسبة من الراتب'],['subs','التصنيفات داخل القسم'],['budgets','ميزانية كل تصنيف (شهرية للصرف، سنوية للصندوق)'],['fundBal','رصيد الصندوق الحالي (للصندوق السنوي)'],['id','رمز قصير تستخدمه الأهداف للربط']])}
+  <h4>الأهداف (${c('goals')})</h4>${rows([['name','اسم الهدف'],['target','المبلغ المستهدف'],['start','الرصيد الحالي'],['date','الموعد المستهدف بصيغة '+c('YYYY-MM-DD')],['maxDate','الموعد الأقصى (اختياري)'],['link',`ربطه بقسم ادخار: ${c('{"cat":"id القسم"}')}`],['monthly','الحصة الشهرية من القسم (اختياري)'],['steps',`تغيير مجدول للحصة: ${c('[{"from":"2028-01-01","amt":2500}]')}`],['stages',`مراحل: ${c('[{"amt":10000,"date":"2027-06-01"}]')}`],['after','يبدأ بعد هدف ثاني ('+c('id')+' الهدف)'],['note','ملاحظة']])}
+  <h4>مثال (القالب)</h4><pre class="ics">${esc(JSON.stringify(planTpl(),null,2))}</pre>`
+  :`
+  <p style="margin:0">Instead of entering salary, categories and goals one by one, prepare a <b>plan file</b> and import it in one tap. The file stays on your phone.</p>
+  <h4>How to import</h4><ol><li>Download the template below.</li><li>Edit names and numbers to match your plan (any text editor).</li><li>Save it in Files with a ${c('.json')} extension.</li><li>Settings → Import a plan → pick the file → confirm.</li></ol>
+  <p class="note" style="margin:0">💡 Easiest: give the template and your written plan to any AI assistant and ask it to convert it to this format.</p>
+  <h4>Import mode (${c('mode')})</h4>${rows([['replace','From scratch: deletes all current data (transactions, categories, goals) and builds the plan anew.'],['update','Update: changes only the listed values of existing categories and goals with the same name. Balances and transactions stay.'],['(none)','Merge: replaces categories and adds or updates goals by name. Transactions stay.']])}
+  <h4>Categories (${c('cats')})</h4>${rows([['name','Category name'],['type',`${c('spend')} spending · ${c('save')} saving/investing · ${c('fund')} annual fund that builds monthly`],['amount / pct','Monthly amount in SAR, or percent of salary'],['subs','Subcategories'],['budgets','Budget per subcategory (monthly for spending, yearly for a fund)'],['fundBal','Current fund balance (funds only)'],['id','Short code goals use to link']])}
+  <h4>Goals (${c('goals')})</h4>${rows([['name','Goal name'],['target','Target amount'],['start','Current balance'],['date','Target date as '+c('YYYY-MM-DD')],['maxDate','Latest date (optional)'],['link',`Link to a savings category: ${c('{"cat":"category id"}')}`],['monthly','Monthly share from the category (optional)'],['steps',`Scheduled share change: ${c('[{"from":"2028-01-01","amt":2500}]')}`],['stages',`Stages: ${c('[{"amt":10000,"date":"2027-06-01"}]')}`],['after','Starts after another goal (its '+c('id')+')'],['note','Note']])}
+  <h4>Example (template)</h4><pre class="ics">${esc(JSON.stringify(planTpl(),null,2))}</pre>`;
+}
+$('plHelp').onclick=()=>{planHelp();$('hdlg').showModal()};
+$('hX').onclick=()=>closeSheet($('hdlg'));
+$('hTpl').onclick=async()=>{if(!(await dl('mizaniyati-plan-template.json',JSON.stringify(planTpl(),null,2),'application/json')))toast(t('dlFail'))};
+$('hCopy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(planTpl(),null,2));toast(t('plTplCopied'))}catch{toast(t('copyFail'))}};
 $('plImp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   try{const d=JSON.parse(await f.text());if(d.app!=='mizaniyati'||d.kind!=='plan'||!d.settings||!Array.isArray(d.settings.cats))throw 0;
     if(d.mode==='update'){const P=d.settings,uc=P.cats||[],ug=P.goals||[];if(!confirm(t('plUpdConfirm',uc.length,ug.length)))return;
@@ -1402,7 +1450,7 @@ $('plImp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)
     else if(!confirm(t('plConfirm',P.cats.length,goals.length)))return;
     const cm={},used=new Set(local.all().map(x=>x.cat));
     const cats=P.cats.map((c,i)=>{const ex=S.set.cats.find(x=>x.name===c.name);const id=ex?ex.id:'c'+uid()+i;cm[c.id]=id;
-      const o={...c,id,subs:c.subs||[],color:ex?.color||COLORS[i%COLORS.length]};if(o.type==='fund'&&!o.fundStart)o.fundStart=period(0).s;return o});
+      const o={...c,id,subs:c.subs||[],color:ex?.color||COLORS[i%COLORS.length]};const sal0=+P.salary||+S.set.salary||0;if(o.amount!=null&&sal0)o.pct=Math.round(o.amount/sal0*1e6)/1e4;delete o.amount;o.pct=+o.pct||0;if(o.type==='fund'&&!o.fundStart)o.fundStart=period(0).s;return o});
     for(const c of S.set.cats)if(!cats.some(x=>x.id===c.id)&&used.has(c.id))cats.push({...c,pct:0});
     const gs=[...(S.set.goals||[])],gm={},today=ymd(new Date());
     for(const g of goals){const ex=gs.find(x=>x.name===g.name),id=ex?ex.id:'g'+uid()+Math.random().toString(36).slice(2,6);gm[g.id]=id}
@@ -1420,7 +1468,7 @@ $('bkLoad').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f
     load();fillPlan();fillSettings();toast(t('restored'))}catch{toast(t('badFile'))}};
 
 /* sheet gestures */
-for(const d of [$('dlg'),$('gdlg')]){
+for(const d of [$('dlg'),$('gdlg'),$('hdlg')]){
   d.addEventListener('click',e=>{if(e.target===d)closeSheet(d)});
   d.addEventListener('cancel',e=>{e.preventDefault();closeSheet(d)});
   const sh=d.querySelector('.sheet');let y0=null,dy=0;
