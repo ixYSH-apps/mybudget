@@ -269,6 +269,33 @@ html.noga #gStepW{display:none!important}
 #hdlg td{border-bottom:1px solid var(--line);padding:6px 4px;vertical-align:top}
 #hdlg td:first-child{white-space:nowrap}
 #hdlg pre{max-height:260px;overflow:auto}
+.gsec.pedit{border:1.5px solid transparent;padding:0;margin-bottom:10px;border-radius:16px}
+details.gsec.pedit[open]{border-color:var(--line)}
+.pedit .gst small{direction:inherit}
+.pedit .pnm{font-weight:700}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:24px 0 10px}.sh h2.t{margin:0}
+.sh button{border:0;background:none;color:var(--em);font-weight:700;font-size:14px;padding:6px 2px}
+.hcard{background:var(--card);border-radius:18px;padding:2px 14px}
+.hcard>.cat,.hcard>details.cat{border-bottom:1px solid var(--line)}.hcard>.cat:last-child,.hcard>details.cat:last-child{border-bottom:0}
+.hcard .bar{background:var(--bg)}
+.hcard .empty{padding:14px 0;margin:0}
+.ci{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none}.ci svg{width:19px;height:19px}
+.cat .nm2{display:flex;align-items:center;gap:10px;min-width:0}
+.cat .nm2 .tx{display:grid;min-width:0}.cat .nm2 .tx b{font-size:16px}.cat .nm2 .tx small{font-size:12px;color:var(--mute);font-weight:500}
+.cat .camt{text-align:end;display:grid;justify-items:end;gap:0;font-size:15px;font-weight:700;white-space:nowrap}.cat .camt small{font-size:12px;color:var(--mute)}
+.cat .gcv{width:26px;height:26px}.cat .gcv svg{width:14px;height:14px}details.cat[open] .gcv{transform:rotate(180deg)}
+.cat .top2{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.subs2{background:var(--bg);border-radius:12px;padding:10px 12px;margin:8px 0 4px}
+.gm{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.gm:last-child{border-bottom:0}
+.ring{width:52px;height:52px;flex:none;position:relative;display:grid;place-items:center}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring b{font-size:13px;font-weight:700;direction:ltr}
+.ring .fg{transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
+.gm .gx{flex:1;min-width:0;display:grid;gap:2px}
+.gm .gx .t1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.gm .gx .t1 b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gm .gx .t2{font-size:13px;color:var(--mute)}
+.gm .track{margin-top:0;font-size:13px}
 .gnote{font-size:13px;color:var(--mute);margin:6px 4px 0}
 .rbar{display:grid;gap:10px;margin-bottom:12px}
 .rnav{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -350,10 +377,10 @@ svg .pt{transform-box:fill-box;transform-origin:center;animation:pop .3s .8s bot
     <div class="week" id="weekBox"></div>
     <div class="incbox" id="incBox" hidden></div>
     <div class="pad">
-      <h2 class="t" data-t="catsVsPlan">الأقسام مقابل الخطة</h2>
-      <div id="catList"></div>
-      <h2 class="t" style="margin-top:22px" data-t="myGoals">أهدافي</h2>
-      <div id="goalMini"></div>
+      <div class="sh"><h2 class="t" data-t="catsVsPlan">الأقسام مقابل الخطة</h2><button type="button" data-go="plan" data-t="shEdit">تعديل</button></div>
+      <div class="hcard" id="catList"></div>
+      <div class="sh"><h2 class="t" data-t="myGoals">أهدافي</h2><button type="button" data-go="goals" data-t="shAll">التفاصيل</button></div>
+      <div class="hcard" id="goalMini"></div>
     </div>
     </div>
     <div id="homeDash" class="pg pad dash">
@@ -387,24 +414,27 @@ svg .pt{transform-box:fill-box;transform-origin:center;animation:pop .3s .8s bot
   <section class="v" id="v-plan">
     <div class="pad">
       <h2 class="t" data-t="salPlan">الراتب والخطة</h2>
-      <div class="grid2">
-        <label class="f"><span data-t="salary">الراتب الشهري (ر.س)</span><input id="sSalary" type="number" inputmode="decimal" min="0" data-tp="salPh"></label>
-        <label class="f"><span data-t="payday">يوم نزول الراتب</span><input id="sPay" type="number" inputmode="numeric" min="1" max="28" value="27"></label>
-      </div>
+      <div class="gh" data-t="gsBasic">الأساسيات</div>
+      <div class="gsec open"><div class="gin" style="padding-top:14px"><div class="grid2">
+        <label class="f" style="margin-bottom:0"><span data-t="salary">الراتب الشهري (ر.س)</span><input id="sSalary" type="number" inputmode="decimal" min="0" data-tp="salPh"></label>
+        <label class="f" style="margin-bottom:0"><span data-t="payday">يوم نزول الراتب</span><input id="sPay" type="number" inputmode="numeric" min="1" max="28" value="27"></label>
+      </div></div></div>
       <div class="alloc">
         <div class="meta" style="margin:0"><span id="aTxt"></span><span id="aLeft"></span></div>
         <div class="stack" id="aStack"></div>
       </div>
       <div class="tr" id="pGaRow" hidden><span class="note" style="margin:0" data-t="goalsInPlan">أهدافك</span><button type="button" class="gat" data-gat role="switch" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span data-t="gaToggle">تحليل الأهداف</span><i class="sw"></i></button></div>
       <div class="pgoal" id="pGoals" hidden></div>
-      <div class="chips" style="margin-bottom:12px">
+      <div class="gh" data-t="pCatsH">أقسام الخطة · اضغط على أي قسم لتعديله</div>
+      <div id="pList"></div>
+      <button class="btn ghost" id="addCat" style="width:100%" data-t="addCat">+ قسم جديد</button>
+      <div class="gh" data-t="pTplH">قوالب جاهزة</div>
+      <details class="gsec" id="pTpl"><summary><span class="gsi" style="background:var(--s6)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="gst"><b data-t="pTplT">ابدأ من قالب جاهز</b><small data-t="pTplS">يستبدل أقسام خطتك الحالية</small></span><span class="gcv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <div class="gin"><p class="note gdesc" data-t="pTplD"></p><div class="chips" style="margin:0">
         <button class="chip" data-preset="mine" data-t="prMine">خطتي المقترحة</button>
         <button class="chip" data-preset="503020" data-t="pr503020">قاعدة 50/30/20</button>
         <button class="chip" data-preset="aggr" data-t="prAggr">ادخار مرتفع</button>
-      </div>
-      <p class="note" style="margin:0 0 10px" data-t="amtOrPct">اكتب المبلغ أو النسبة لكل قسم، والثاني يتحسب تلقائيًا.</p>
-      <div id="pList"></div>
-      <button class="btn ghost" id="addCat" style="width:100%" data-t="addCat">+ قسم جديد</button>
+      </div></div></details>
       <div class="acts"><button class="btn em" id="savePlan" data-t="savePlan">حفظ الخطة</button></div>
       <p class="note" id="planMsg"></p>
     </div>
@@ -599,6 +629,8 @@ gsStg:['المراحل','Stages'],gsAfter:['يبدأ بعد هدف','Starts afte
 gsMv:['القيمة السوقية','Market value'],gsMvD:['لو فلوس الهدف مستثمرة وقيمتها تتغير، حدّث قيمتها هنا وبنعرض لك الربح أو الخسارة.','If the money is invested and its value changes, update it here to see gain or loss.'],
 gsStgHint:['المبلغ والموعد يتحددون من المراحل (قسم «المراحل» تحت).','Amount and date come from the stages (see “Stages” below).'],
 sNoLink:['غير مربوط','Not linked'],sShare:['حصة {0}/شهر','{0}/month share'],sNoStg:['بدون مراحل','No stages'],sStg:['{0} مراحل · النهائي {1}','{0} stages · final {1}'],sNow:['يبدأ الحين','Starts now'],sAfter:['بعد «{0}»','After “{0}”'],sNoMv:['غير مستثمر','Not invested'],sMv:['القيمة الحالية {0}','Current value {0}'],
+pCatsH:['أقسام الخطة · اضغط على أي قسم لتعديله','Plan categories · tap one to edit'],pTplH:['قوالب جاهزة','Templates'],pTplT:['ابدأ من قالب جاهز','Start from a template'],pTplS:['يستبدل أقسام خطتك الحالية','Replaces your current categories'],pTplD:['اختر قالب وبعدين عدّل المبالغ على راحتك. ما يتحفظ إلا لما تضغط «حفظ الخطة».','Pick one, then adjust amounts. Nothing is saved until you tap “Save plan”.'],
+pcSum:['{0} · {1} ر.س · {2}%','{0} · {1} SAR · {2}%'],tSpendL:['حد صرف','Spending'],tSaveL:['ادخار','Saving'],tFundL:['صندوق سنوي','Annual fund'],shEdit:['تعديل','Edit'],shAll:['التفاصيل','Details'],
 gaToggle:['تحليل الأهداف','Goal check'],gaHint:['شغّل التحليل عشان تعرف إذا خطتك تكفي أهدافك بمواعيدها.','Turn on the check to see if your plan covers your goals on time.'],goalsInPlan:['ربط الخطة بأهدافك','Plan vs. your goals'],gaOn:['تم تشغيل تحليل الأهداف','Goal check on'],gaOff:['تم إيقاف تحليل الأهداف','Goal check off'],gMonthlyL:['الحصة الشهرية من الخطة','Monthly share from your plan'],gMonthlyPh:['تلقائي','Automatic'],
 gmNeed:['يحتاج {0} شهريًا عشان يتحقق بموعده','Needs {0}/month to be on time'],gmUse:['استخدم {0}','Use {0}'],gmRoom:['المتاح غير المخصص في {0}: {1}','Unassigned in {0}: {1}'],gmAuto:['اتركه فاضي ونوزع له تلقائيًا من المتبقي','Leave empty to auto-assign from what\'s left'],
 gaYou:['حصته الشهرية {0} من {1}، ويحتاج {2}.','Its monthly share is {0} from {1}; it needs {2}.'],gaYouND:['حصته الشهرية {0} من {1}.','Its monthly share is {0} from {1}.'],
@@ -633,7 +665,7 @@ prMine:['خطتي المقترحة','Suggested plan'],pr503020:['قاعدة 50/3
 amtOrPct:['اكتب المبلغ أو النسبة لكل قسم، والثاني يتحسب تلقائيًا.','Enter an amount or a percentage for each category; the other is calculated automatically.'],
 addCat:['+ قسم جديد','+ New category'],savePlan:['حفظ الخطة','Save plan'],newCat:['قسم جديد','New category'],
 alloc:['الموزع {0} من {1} ر.س ({2}%)','Allocated {0} of {1} SAR ({2}%)'],allocP:['الموزع {0}%','Allocated {0}%'],allOk:['كل ريال له مكان ✓','Every riyal has a job ✓'],remain:['باقي {0} ر.س ({1}%)','{0} SAR unallocated ({1}%)'],excess:['زيادة {0} ر.س ({1}%)','{0} SAR over ({1}%)'],
-amtSar:['المبلغ (ر.س)','Amount (SAR)'],pct:['النسبة %','Percent %'],salFirst:['أدخل الراتب أولًا','Enter salary first'],catName:['اسم القسم','Category name'],
+amtSar:['المبلغ (ر.س)','Amount (SAR)'],pct:['النسبة %','Percent %'],salFirst:['أدخل الراتب أولًا','Enter salary first'],catType:['نوع القسم','Category type'],catName:['اسم القسم','Category name'],
 typeSpend:['حد صرف (لا تتجاوزه)','Spending limit (don\'t exceed)'],typeSave:['هدف تحويل (ادخار/استثمار)','Transfer target (save/invest)'],subsL:['التصنيفات (افصل بفاصلة)','Subcategories (comma separated)'],delCat:['حذف القسم','Delete category'],
 needName:['كل قسم يحتاج اسم','Every category needs a name'],saved:['تم الحفظ ✓','Saved ✓'],savedWarn:['تم الحفظ. تنبيه: مجموع النسب {0}% (الأفضل 100% حتى يكون لكل ريال مكان).','Saved. Note: total is {0}% (aim for 100% so every riyal has a job).'],saveFail:['تعذر الحفظ، حاول مرة ثانية','Could not save, try again'],
 finGoals:['أهدافي المالية','Financial goals'],addGoal:['+ هدف جديد','+ New goal'],goalHint:['اربط الهدف بقسم ادخار أو استثمار، وكل تحويل تسجله فيه ينضاف للهدف تلقائيًا.','Link a goal to a savings or investment category, and every transfer you log there is added to it automatically.'],
@@ -668,7 +700,7 @@ copied:['تم النسخ','Copied'],copyFail:['تعذر النسخ','Could not c
 bkSaved:['اختر "حفظ في الملفات" أو iCloud','Choose "Save to Files" or iCloud'],bkFail:['تعذر الحفظ','Could not save'],bkConfirm:['استرجاع النسخة ({0} عملية) سيستبدل البيانات الحالية. متأكد؟','Restoring this backup ({0} transactions) will replace your current data. Continue?'],restored:['تم الاسترجاع ✓','Restored ✓'],badFile:['الملف غير صالح','Invalid file'],
 remWeekly:['ميزانيتي: سجّل عمليات الأسبوع','My Budget: add this week\'s transactions'],remWeeklyD:['افتح ميزانيتي وسجّل كل مصروفاتك وتحويلاتك للأسبوع وشوف التزامك بالخطة.','Open My Budget, add this week\'s expenses and transfers and check your plan.'],
 remPay:['ميزانيتي: نزل الراتب - وزّعه حسب الخطة','My Budget: payday - split your salary'],remPayD:['حوّل مبالغ الادخار والاستثمار أول شي وسجّلها في ميزانيتي.','Move your savings and investments first and log them in My Budget.'],
-csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 15 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 15 · © 2026 ixYSH-apps · All rights reserved']
+csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 16 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 16 · © 2026 ixYSH-apps · All rights reserved']
 };
 const NM={'الالتزامات الثابتة':'Fixed commitments','المصروف الشهري':'Monthly spending','الادخار':'Savings','الاستثمار':'Investing','العائلة والعطاء':'Family & giving','الاحتياجات':'Needs','الرغبات':'Wants','الادخار والاستثمار':'Saving & investing','قسم جديد':'New category',
 'إيجار':'Rent','أقساط':'Installments','فواتير':'Bills','اشتراكات':'Subscriptions','جوال وإنترنت':'Phone & internet','مطاعم':'Restaurants','بنزين':'Fuel','ترفيه':'Entertainment','بقالة':'Groceries','تسوق':'Shopping','قهوة':'Coffee','سفر':'Travel',
@@ -835,7 +867,7 @@ function render(){
     const subRows=bk.map(k=>{const B=+bud[k],v=isF?sumBy(S.allE.filter(e=>e.kind!=='inc'&&e.cat===c.id&&e.sub===k&&e.date>=yS),e=>e.amt):(c.subSp[k]||0),q=B?v/B:0;
       return `<div class="sr"><span>${esc(tn(k))}</span><span class="num ${q>1?'over':q>=.8?'wn':''}">${fmt(v)} / ${fmt(B)}</span><div class="bar"><i style="width:${Math.min(100,q*100)}%;background:${q>1?'var(--bad)':q>=.8?'var(--warn)':c.color}"></i></div></div>`}).join('');
     const n80=bk.filter(k=>{const B=+bud[k],v=isF?0:(c.subSp[k]||0);return !isF&&v>=.8*B}).length;
-    const head=`<div class="top"><span class="nm"><i class="dot" style="background:${c.color}"></i>${esc(tn(c.name))} <span class="tag">${t(isF?'tFund':isS?'tSave':'tSpend')} · ${pf(c.pct)}%</span>${bk.length?' <span class="chev2">›</span>':''}</span>${top}</div>
+    const head=`<div class="top2"><span class="nm2"><span class="ci" style="background:color-mix(in srgb,${c.color} 18%,transparent);color:${c.color}">${ico(c.type)}</span><span class="tx"><b>${esc(tn(c.name))}</b><small>${tLbl(c.type)} · ${pf(c.pct)}%</small></span></span><span class="nm2"><span class="camt">${top}</span>${bk.length?`<span class="gcv">${CHEV}</span>`:''}</span></div>
      <div class="bar"><i style="width:${barW}%;background:${barC}"></i>${isS||isF?'':`<b style="inset-inline-start:${C.tp*100}%"></b>`}</div>
      <div class="meta"><span>${metaL}${n80?` · <span class="wn">⚠ ${t('sub80',n80)}</span>`:''}</span><span class="${cls}">${metaR}</span></div>`;
     return bk.length?`<details class="cat"><summary>${head}</summary><div class="subs2">${subRows}</div></details>`:`<div class="cat">${head}</div>`}).join('')+(C.other?`<div class="meta">${t('deletedCats',fmt(C.other))}</div>`:'');
@@ -957,7 +989,10 @@ function gaBlock(r,sal){
 }
 function renderGoals(){
   const gs=S.set.goals||[],A=analyzeGoals(),sal=+S.set.salary||0;S.lastA=A;
-  $('goalMini').innerHTML=gs.length?gs.map(g=>{const i=goalInfo(g),r=A.res[g.id];return `<div class="cat"><div class="top"><span class="nm">${esc(g.name)} <span class="gpill ${stCls[r.st]}">${t(stKey[r.st])}</span></span><span class="num">${Math.round(i.r*100)}%</span></div><div class="bar"><i style="width:${Math.min(100,i.r*100)}%;background:var(--em)"></i>${i.stg.st.slice(0,-1).map(x=>`<span class="tk" style="inset-inline-start:${x.amt/(+g.target||1)*100}%"></span>`).join('')}</div><div class="meta"><span>${t('ofT',fmt(i.saved),fmt(g.target))}</span>${i.monthly!==null&&!i.wait&&i.saved<g.target?`<span>${t('needMonthly',fmt(i.monthly))}</span>`:''}</div>${trackHTML(g,i).replace('class="track','style="font-size:13px;margin-top:4px" class="track')}</div>`}).join(''):`<p class="empty">${t('noGoals')} <button class="btn sm em" data-go="goals">${t('addGoalS')}</button></p>`;
+  $('goalMini').innerHTML=gs.length?gs.map(g=>{const i=goalInfo(g),r=A.res[g.id],pc=Math.min(1,i.r),C2=2*Math.PI*21,done=i.saved>=(+g.target||0);
+    const sub=done?`<span class="ok">${t('stDone')}</span>`:i.wait?'':(i.monthly!==null?t('needMonthly',fmt(i.monthly)):'');
+    return `<div class="gm"><span class="ring"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="21" fill="none" stroke="var(--bg)" stroke-width="6"/><circle class="fg" cx="26" cy="26" r="21" fill="none" stroke="${done?'var(--em)':'var(--s1)'}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C2}" stroke-dashoffset="${C2*(1-pc)}"/></svg><b>${Math.round(i.r*100)}%</b></span>
+      <span class="gx"><span class="t1"><b>${esc(g.name)}</b><span class="gpill ${stCls[r.st]}">${t(stKey[r.st])}</span></span><span class="t2"><span class="num">${fmt(i.saved)}</span> / ${fmt(g.target)} ${t('sarU')}${sub?' · '+sub:''}</span>${trackHTML(g,i)}</span></div>`}).join(''):`<p class="empty">${t('noGoals')} <button class="btn sm em" data-go="goals">${t('addGoalS')}</button></p>`;
   if(gs.length){
     const mx=Math.max(A.svPlan,A.needT,A.sharesT)||1,ok=A.needT<=A.svPlan*1.001;
     $('gSum').innerHTML=`<div class="gsum"><h3>${t('gaTitle')}</h3>${A.dated?`<div class="cmp">
@@ -1166,18 +1201,26 @@ function updAlloc(){
 }
 function renderPlan(){
   const sal=+$('sSalary').value||0;updAlloc();
-  $('pList').innerHTML=draftCats.map((c,i)=>`<div class="pedit" data-i="${i}" style="border-inline-start:5px solid ${c.color}">
-    <input class="nm" data-k="name" value="${esc(tn(c.name))}" aria-label="${t('catName')}">
+  const op=new Set([...document.querySelectorAll('#pList details.pedit[open]')].map(d=>d.dataset.cid));if(S.openCid)op.add(S.openCid);S.openCid=null;
+  $('pList').innerHTML=draftCats.map((c,i)=>`<details class="gsec pedit" data-i="${i}" data-cid="${esc(c.id)}" ${op.has(c.id)?'open':''}><summary><span class="gsi" style="background:${c.color}">${ico(c.type)}</span><span class="gst"><b data-cn>${esc(tn(c.name))}</b><small data-cs>${t('pcSum',tLbl(c.type),fmt(sal*(+c.pct||0)/100),pf(c.pct))}</small></span><span class="gcv">${CHEV}</span></summary>
+   <div class="gin">
+    <label class="f"><span>${t('catName')}</span><input class="pnm" data-k="name" value="${esc(tn(c.name))}"></label>
     <div class="r"><label>${t('amtSar')}<input data-k="amt" type="number" inputmode="decimal" min="0" value="${sal?Math.round(sal*(+c.pct||0)/100):''}" placeholder="${sal?'0':t('salFirst')}" ${sal?'':'disabled'}></label><label>${t('pct')}<input data-k="pct" type="number" inputmode="decimal" min="0" max="100" step="any" value="${pf(c.pct)}"></label></div>
-    <select data-k="type" aria-label="type"><option value="spend" ${c.type==='spend'?'selected':''}>${t('typeSpend')}</option><option value="save" ${c.type==='save'?'selected':''}>${t('typeSave')}</option><option value="fund" ${c.type==='fund'?'selected':''}>${t('typeFund')}</option></select>
-    ${c.type==='fund'?`<label class="f" style="margin:8px 0 0">${t('fBalL')}<input data-k="fbal" type="number" inputmode="decimal" min="0" value="${+c.fundBal||0}"></label>`:''}
-    <label class="f" style="margin:8px 0 0">${t('subsL')}<input data-k="subs" value="${esc(c.subs.map(tn).join(LANG==='en'?', ':'، '))}"></label>
+    <p class="note" style="margin:-2px 0 10px">${t('amtOrPct')}</p>
+    <label class="f"><span>${t('catType')}</span><select data-k="type"><option value="spend" ${c.type==='spend'?'selected':''}>${t('typeSpend')}</option><option value="save" ${c.type==='save'?'selected':''}>${t('typeSave')}</option><option value="fund" ${c.type==='fund'?'selected':''}>${t('typeFund')}</option></select></label>
+    ${c.type==='fund'?`<label class="f">${t('fBalL')}<input data-k="fbal" type="number" inputmode="decimal" min="0" value="${+c.fundBal||0}"></label>`:''}
+    <label class="f" style="margin-bottom:0">${t('subsL')}<input data-k="subs" value="${esc(c.subs.map(tn).join(LANG==='en'?', ':'، '))}"></label>
     ${c.type!=='save'?`<div class="sbud" data-sbw>${sbHTML(c)}</div>`:''}
     ${c.type==='save'?gaBox(c.id,draftGoals.filter(g=>g.link&&g.link.cat===c.id)):''}
-    <div style="text-align:end;margin-top:6px"><button class="btn sm bad" data-rm="${i}" type="button">${t('delCat')}</button></div></div>`).join('')
-    +(()=>{const sv=draftCats.filter(c=>c.type==='save').map(c=>c.id),u=draftGoals.filter(g=>!g.link||!sv.includes(g.link.cat));return u.length&&sv.length?`<div class="pedit gaonly">${gaBox('',u)}<p class="note" style="margin:6px 0 0">${t('paUnlN')}</p></div>`:''})();
+    <div style="text-align:end;margin-top:12px"><button class="btn sm bad" data-rm="${i}" type="button">${t('delCat')}</button></div></div></details>`).join('')
+    +(()=>{const sv=draftCats.filter(c=>c.type==='save').map(c=>c.id),u=draftGoals.filter(g=>!g.link||!sv.includes(g.link.cat));return u.length&&sv.length?`<div class="gsec gaonly" style="padding:2px 14px 12px">${gaBox('',u)}<p class="note" style="margin:6px 0 0">${t('paUnlN')}</p></div>`:''})();
   updAlloc();document.querySelectorAll('#pList .pedit[data-i]').forEach(updSB);
 }
+const TICO={spend:'<path d="M3 7h18v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7l2-4h14l2 4"/><circle cx="16" cy="14" r="1.5"/>',save:'<path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 21h14"/>',fund:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>'};
+const ico=(k,w=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${TICO[k]||TICO.spend}</svg>`;
+const CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+const tLbl=ty=>t(ty==='fund'?'tFundL':ty==='save'?'tSaveL':'tSpendL');
+function updCatSum(box){const c=draftCats[+box.dataset.i];if(!c)return;const sal=+$('sSalary').value||0;box.querySelector('[data-cn]').textContent=tn(c.name)||'—';box.querySelector('[data-cs]').textContent=t('pcSum',tLbl(c.type),fmt(sal*(+c.pct||0)/100),pf(c.pct))}
 function sbHTML(c){
   if(!c.subs.length)return '';const b=c.budgets||{};
   return `<div class="note" style="margin:0">${t(c.type==='fund'?'sbTY':'sbT')}</div>${c.subs.map(sb=>`<div class="sbr"><span>${esc(tn(sb))}</span><input data-k="sb" data-sub="${esc(sb)}" type="number" inputmode="decimal" min="0" value="${+b[sb]||''}" placeholder="—"></div>`).join('')}<div class="sbf"></div>`;
@@ -1377,7 +1420,7 @@ document.addEventListener('click',ev=>{
   else if(d.fg!==undefined){F.goal=d.fg;drawF()}
   else if(d.eg){openGoal((S.set.goals||[]).find(g=>g.id===d.eg));if(d.gmv)setTimeout(()=>{$('gsM').open=true;$('gMv').scrollIntoView({block:'center'});$('gMv').focus()},350);if(d.gfocus)setTimeout(()=>{$('gsL').open=true;$('gMonthly').scrollIntoView({block:'center'});$('gMonthly').focus()},350)}
   else if(d.rm){draftCats.splice(+d.rm,1);renderPlan()}
-  else if(d.preset){draftCats=mkCats(d.preset);renderPlan()}
+  else if(d.preset){draftCats=mkCats(d.preset);renderPlan();$('pTpl').open=false;flash()}
   else if(d.th)setTheme(d.th);
   else if(d.lang&&d.lang!==LANG)setLang(d.lang);
   else if(d.gat!==undefined){const on=!ls.get('mz.ga',false);ls.set('mz.ga',on);applyGA();toast(t(on?'gaOn':'gaOff'));if(on&&S.view==='plan')updAlloc()}
@@ -1400,7 +1443,7 @@ $('q').oninput=renderLog;
 $('pList').addEventListener('input',e=>{
   if(e.target.dataset.gm){const g=draftGoals.find(x=>x.id===e.target.dataset.gm);if(g){const v=e.target.value.trim();g.monthly=v===''?null:Math.max(0,+v||0)}updAlloc();return}
   const box=e.target.closest('.pedit'),k=e.target.dataset.k;if(!box||!k)return;
-  const c=draftCats[+box.dataset.i],sal=+$('sSalary').value||0;
+  const c=draftCats[+box.dataset.i],sal=+$('sSalary').value||0;queueMicrotask(()=>updCatSum(box));
   if(k==='pct'){c.pct=Math.max(0,+e.target.value||0);if(sal)box.querySelector('[data-k=amt]').value=Math.round(sal*c.pct/100);updAlloc();updSB(box)}
   else if(k==='amt'){const v=Math.max(0,+e.target.value||0);c.pct=sal?Math.round(v/sal*1e6)/1e4:0;box.querySelector('[data-k=pct]').value=pf(c.pct);updAlloc();updSB(box)}
   else if(k==='subs'){const shown=e.target.value.split(/[,،]/).map(s=>s.trim()).filter(Boolean);c.subs=shown.map(s=>c.subs.find(o=>tn(o)===s)||s);const w=box.querySelector('[data-sbw]');if(w){w.innerHTML=sbHTML(c);updSB(box)}}
@@ -1410,9 +1453,9 @@ $('pList').addEventListener('input',e=>{
   else if(k==='type'){c.type=e.target.value;if(c.type==='fund'&&!c.fundStart)c.fundStart=period(0).s;renderPlan()}
   else c[k]=e.target.value;
 });
-$('sSalary').oninput=()=>{const sal=+$('sSalary').value||0;document.querySelectorAll('#pList .pedit').forEach(b=>{const c=draftCats[+b.dataset.i],a=b.querySelector('[data-k=amt]');a.disabled=!sal;a.placeholder=sal?'0':t('salFirst');a.value=sal?Math.round(sal*(+c.pct||0)/100):''});updAlloc()};
+$('sSalary').oninput=()=>{const sal=+$('sSalary').value||0;document.querySelectorAll('#pList .pedit[data-i]').forEach(b=>{updCatSum(b);updSB(b);const c=draftCats[+b.dataset.i],a=b.querySelector('[data-k=amt]');a.disabled=!sal;a.placeholder=sal?'0':t('salFirst');a.value=sal?Math.round(sal*(+c.pct||0)/100):''});updAlloc()};
 $('pList').addEventListener('click',e=>{const b=e.target.closest('[data-guse]');if(!b)return;const g=draftGoals.find(x=>x.id===b.dataset.guse);if(!g)return;g.monthly=+b.dataset.val;const inp=$('pList').querySelector(`[data-gm="${CSS.escape(g.id)}"]`);if(inp)inp.value=g.monthly;updAlloc()});
-$('addCat').onclick=()=>{draftCats.push({id:'c'+uid(),name:'قسم جديد',pct:0,type:'spend',subs:[],color:COLORS[draftCats.length%COLORS.length]});renderPlan()};
+$('addCat').onclick=()=>{const nid='c'+uid();S.openCid=nid;draftCats.push({id:nid,name:'قسم جديد',pct:0,type:'spend',subs:[],color:COLORS[draftCats.length%COLORS.length]});renderPlan();setTimeout(()=>{const d=$('pList').querySelector(`[data-cid="${nid}"]`);d&&d.scrollIntoView({block:'center',behavior:'smooth'})},50)};
 $('savePlan').onclick=async()=>{
   const tot=Math.round(draftCats.reduce((a,c)=>a+(+c.pct||0),0)*100)/100;
   if(draftCats.some(c=>!String(c.name).trim())){$('planMsg').textContent=t('needName');return}
