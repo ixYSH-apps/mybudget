@@ -317,6 +317,7 @@ details.gsec.pedit[open]{border-color:var(--line)}
 .gm .track{margin-top:0;font-size:13px}
 .sform{padding:12px 14px 14px;display:grid;gap:10px;border-top:1px solid var(--line)}.sform #syIn,.sform #syChg{display:grid;gap:10px}.sform [hidden]{display:none!important}.sform label{display:grid;gap:4px;font-size:13px;color:var(--mute)}.sform input,.sform select{background:var(--bg)}.sform .btn{width:100%}
 #syncSt.err{color:var(--bad)}#syncSt.ok{color:var(--em)}
+.day .fut{color:var(--warn);font-weight:700}
 .gnote{font-size:13px;color:var(--mute);margin:6px 4px 0}
 .rbar{display:grid;gap:10px;margin-bottom:12px}
 .rnav{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -748,7 +749,7 @@ weeklyRem:['التذكير الأسبوعي','Weekly reminder'],remDay:['يوم 
 icsNote:['يضيف حدثين متكررين بتنبيه: مراجعة أسبوعية لتسجيل العمليات، وتذكير يوم الراتب لتوزيعه حسب الخطة. افتح الملف بعد تنزيله واختر "إضافة الكل".','Adds two repeating events with alerts: a weekly review to add transactions, and a payday reminder to split your salary. Open the file and choose "Add All".'],
 icsManual:['ما نزل الملف؟ أضفه يدويًا','File didn\'t download? Add it manually'],icsManualTxt:['افتح تطبيق التذكيرات في الآيفون ← تذكير جديد "سجّل عمليات الأسبوع" ← التاريخ والوقت ← التكرار: أسبوعيًا. أو انسخ نص الملف التالي:','Open the Reminders app → new reminder "Add this week\'s transactions" → date & time → repeat weekly. Or copy the file text below:'],
 copy:['نسخ','Copy'],myData:['بياناتي','My data'],dataLocal:['بياناتك محفوظة على هذا الجوال فقط ولا تُرسل لأي مكان، إلا إذا فعّلت المزامنة المشفرة بنفسك.','Your data is stored on this phone only and is never sent anywhere, unless you turn on encrypted sync yourself.'],
-syncG:['المزامنة المشفرة','Encrypted sync'],syncT:['المزامنة المشفرة','Encrypted sync'],syOffS:['مطفية · بياناتك في جوالك فقط','Off · your data stays on this phone'],syOkS:['مفعّلة · آخر مزامنة {0}','On · last synced {0}'],syWaitS:['مفعّلة · بانتظار أول مزامنة','On · waiting for first sync'],syErrS:['مفعّلة · تعذرت آخر مزامنة: {0}','On · last sync failed: {0}'],syDemoS:['غير متاحة في وضع التجربة','Not available in demo mode'],
+syncG:['المزامنة المشفرة','Encrypted sync'],futTag:['فترة الراتب الجاية','next pay period'],syncT:['المزامنة المشفرة','Encrypted sync'],syOffS:['مطفية · بياناتك في جوالك فقط','Off · your data stays on this phone'],syOkS:['مفعّلة · آخر مزامنة {0}','On · last synced {0}'],syWaitS:['مفعّلة · بانتظار أول مزامنة','On · waiting for first sync'],syErrS:['مفعّلة · تعذرت آخر مزامنة: {0}','On · last sync failed: {0}'],syDemoS:['غير متاحة في وضع التجربة','Not available in demo mode'],
 syRepo:['المستودع الخاص (owner/repo)','Private repository (owner/repo)'],syTok:['مفتاح GitHub (token)','GitHub token'],syPw:['كلمة سر التشفير (8 أحرف أو أكثر)','Encryption password (8+ characters)'],syPw2:['أعد كلمة السر','Repeat the password'],
 syOn:['تفعيل المزامنة','Turn on sync'],syNow:['زامن الحين','Sync now'],syRest:['استرجاع من المزامنة','Restore from sync'],syRest2:['استرجع النسخة المختارة','Restore selected copy'],syOff:['إيقاف المزامنة','Turn off sync'],
 syLatest:['آخر نسخة','Latest copy'],syPwChg:['تغيير كلمة السر','Change password'],syPwCur:['كلمة السر الحالية','Current password'],syPwNew:['كلمة السر الجديدة (8 أحرف أو أكثر)','New password (8+ characters)'],syPwSave:['حفظ كلمة السر الجديدة','Save new password'],
@@ -785,7 +786,7 @@ copied:['تم النسخ','Copied'],copyFail:['تعذر النسخ','Could not c
 bkSaved:['اختر "حفظ في الملفات" أو iCloud','Choose "Save to Files" or iCloud'],bkFail:['تعذر الحفظ','Could not save'],bkConfirm:['استرجاع النسخة ({0} عملية) سيستبدل البيانات الحالية. متأكد؟','Restoring this backup ({0} transactions) will replace your current data. Continue?'],restored:['تم الاسترجاع ✓','Restored ✓'],badFile:['الملف غير صالح','Invalid file'],
 remWeekly:['ميزانيتي: سجّل عمليات الأسبوع','My Budget: add this week\'s transactions'],remWeeklyD:['افتح ميزانيتي وسجّل كل مصروفاتك وتحويلاتك للأسبوع وشوف التزامك بالخطة.','Open My Budget, add this week\'s expenses and transfers and check your plan.'],
 remPay:['ميزانيتي: نزل الراتب - وزّعه حسب الخطة','My Budget: payday - split your salary'],remPayD:['حوّل مبالغ الادخار والاستثمار أول شي وسجّلها في ميزانيتي.','Move your savings and investments first and log them in My Budget.'],
-csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 26 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 26 · © 2026 ixYSH-apps · All rights reserved']
+csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 27 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 27 · © 2026 ixYSH-apps · All rights reserved']
 };
 const NM={'الالتزامات الثابتة':'Fixed commitments','المصروف الشهري':'Monthly spending','الادخار':'Savings','الاستثمار':'Investing','العائلة والعطاء':'Family & giving','الاحتياجات':'Needs','الرغبات':'Wants','الادخار والاستثمار':'Saving & investing','قسم جديد':'New category',
 'إيجار':'Rent','أقساط':'Installments','فواتير':'Bills','اشتراكات':'Subscriptions','جوال وإنترنت':'Phone & internet','مطاعم':'Restaurants','بنزين':'Fuel','ترفيه':'Entertainment','بقالة':'Groceries','تسوق':'Shopping','قهوة':'Coffee','سفر':'Travel',
@@ -1124,13 +1125,13 @@ function renderLog(){
   if(S.logCat==='__inc'&&!S.inc.length)S.logCat='';
   $('logF').innerHTML=chips.map(([id,n])=>`<button class="chip ${S.logCat===id?'on':''}" data-lf="${esc(id)}">${esc(n)}</button>`).join('');
   const txt=e=>e.kind==='inc'?[e.src,tn(e.src||''),e.note,t('extraInc')].join(' '):[e.sub,tn(e.sub||''),e.note,catOf(e.cat)?.name,cName(catOf(e.cat))].join(' ');
-  const a=[...S.exp,...S.inc].filter(e=>(!S.logCat||(S.logCat==='__inc'?e.kind==='inc':e.cat===S.logCat))&&(!q||txt(e).toLowerCase().includes(q)));
+  const pe=period(0).e,fut=S.off===0?local.all().filter(e=>e.date>pe):[],a=[...S.exp,...S.inc,...fut].filter(e=>(!S.logCat||(S.logCat==='__inc'?e.kind==='inc':e.cat===S.logCat))&&(!q||txt(e).toLowerCase().includes(q)));
   a.sort((x,y)=>y.date.localeCompare(x.date)||y.ts-x.ts);
   const out=sumBy(a.filter(e=>e.kind!=='inc'),e=>e.amt),inn=sumBy(a.filter(e=>e.kind==='inc'),e=>e.amt);
   $('logTot').textContent=a.length?(inn?t('ops2',a.length,fmt(out),fmt(inn)):t('ops',a.length,fmt(out))):'';
   if(!a.length){$('logList').innerHTML=`<p class="empty">${t('noExp')}</p>`;return}
   const g={};for(const e of a)(g[e.date]=g[e.date]||[]).push(e);
-  $('logList').innerHTML=Object.entries(g).map(([d,xs])=>`<div class="day"><span>${dLbl(d,{weekday:'long',day:'numeric',month:'long'})}</span><span class="num" style="font-weight:700">${fmt(sumBy(xs.filter(e=>e.kind!=='inc'),e=>e.amt))}</span></div>`+xs.map(e=>{
+  $('logList').innerHTML=Object.entries(g).map(([d,xs])=>`<div class="day"><span>${dLbl(d,{weekday:'long',day:'numeric',month:'long'})}${d>pe?` · <b class="fut">${t('futTag')}</b>`:''}</span><span class="num" style="font-weight:700">${fmt(sumBy(xs.filter(e=>e.kind!=='inc'),e=>e.amt))}</span></div>`+xs.map(e=>{
     const gl=e.goal&&(S.set.goals||[]).find(x=>x.id===e.goal);
     if(e.kind==='inc')return `<div class="swr"><span>${t('del')}</span><button class="item" data-ee="${esc(e.id)}"><span class="ic" style="background:var(--em)">+</span><span class="tx">${esc(tn(e.src||'أخرى'))}<small>${t('extraInc')}${e.note?' · '+esc(e.note):''}${gl?' · '+esc(gl.name):''}</small></span><span class="num plus">+${fmt(e.amt)}</span></button></div>`;
     const c=catOf(e.cat),nm=e.sub?tn(e.sub):c?tn(c.name):t('uncat');
@@ -1517,7 +1518,7 @@ document.addEventListener('click',ev=>{
   else if(d.go)go(d.go);
   else if(d.hv)setHV(d.hv);
   else if(d.lf!==undefined){S.logCat=d.lf;renderLog()}
-  else if(d.ee){const e=[...S.exp,...S.inc].find(x=>x.id===d.ee);e&&openAdd(e)}
+  else if(d.ee){const e=local.all().find(x=>x.id===d.ee);e&&openAdd(e)}
   else if(d.fc){F.cat=d.fc;F.sub='';F.goal=autoGoal();drawF()}
   else if(d.fs){F.sub=F.sub===d.fs?'':d.fs;F.goal=autoGoal();drawF()}
   else if(d.fg!==undefined){F.goal=d.fg;drawF()}
@@ -1536,7 +1537,7 @@ $('thm').onclick=()=>{const o=['auto','light','dark'],c=ls.get('mz.theme','auto'
 $('fX').onclick=()=>closeSheet($('dlg'));$('gX').onclick=()=>closeSheet($('gdlg'));
 $('fSave').onclick=()=>saveF(false);$('fMore').onclick=()=>saveF(true);
 $('fAdd').onsubmit=e=>{e.preventDefault();saveF(false)};
-$('fDel').onclick=async()=>{const e=[...S.exp,...S.inc].find(x=>x.id===S.editId);if(!e)return;await delExp(e.id);closeSheet($('dlg'));toast(t('deletedT',fmt(e.amt)),()=>putExp(e))};
+$('fDel').onclick=async()=>{const e=local.all().find(x=>x.id===S.editId);if(!e)return;await delExp(e.id);closeSheet($('dlg'));toast(t('deletedT',fmt(e.amt)),()=>putExp(e))};
 $('tBtn').onclick=async()=>{const u=undo;undo=null;$('toast').classList.remove('on');u&&await u()};
 $('mons').onclick=e=>{const b=e.target.closest('[data-poff]');if(!b||b.disabled)return;const o=+b.dataset.poff;if(o!==S.off&&o<=0){S.off=o;load();flash()}};
 $('rPrev').onclick=()=>{S.roff--;renderDash();flash()};
@@ -1726,7 +1727,7 @@ L.addEventListener('pointermove',e=>{if(!it)return;const mx=e.clientX-x0,my=e.cl
   if(drag){dx=mx;it.style.transform='translateX('+dx+'px)';it.parentNode.querySelector('span').style.cssText=dx<0?'right:0;left:auto':'left:0;right:auto'}});
 const up=()=>{if(!it)return;const el=it;it=null;if(!drag)return;block=true;setTimeout(()=>block=false,50);
   el.style.transition='transform .25s cubic-bezier(.2,.8,.2,1)';
-  if(Math.abs(dx)>el.offsetWidth*.33){el.style.transform='translateX('+(dx<0?-1:1)*el.offsetWidth+'px)';const x=[...S.exp,...S.inc].find(q=>q.id===el.dataset.ee);
+  if(Math.abs(dx)>el.offsetWidth*.33){el.style.transform='translateX('+(dx<0?-1:1)*el.offsetWidth+'px)';const x=local.all().find(q=>q.id===el.dataset.ee);
     setTimeout(async()=>{if(!x)return;await delExp(x.id);toast(t('deletedT',fmt(x.amt)),()=>putExp(x))},220)}
   else el.style.transform=''};
 L.addEventListener('pointerup',up);L.addEventListener('pointercancel',up);
@@ -1790,7 +1791,7 @@ const TT={ar:[['هلا فيك 👋','هذي جولة سريعة تشرح لك ا
  ['زر الإخفاء','تبي تعرض التطبيق قدام أحد بدون ما تبان أرقامك؟ اضغط العين وتختفي كل المبالغ والأهداف، واضغطها مرة ثانية وترجع.'],
  ['التقرير','اختار أسبوعي أو شهري أو سنوي، وتنقل بين الفترات بالأسهم.'],
  ['أرقام التقرير','الدخل، والمصروف ونسبته من الحد، والمدخر، ومعدل الادخار. وتحتها رسوم: وين راحت فلوسك، والصرف اليومي، والمصروف مقابل المدخر، وأكثر التصنيفات صرفًا.'],
- ['السجل','كل عملياتك مرتبة بالأيام. اضغط على أي عملية لتعديلها، واسحبها يمين أو يسار لحذفها، وتقدر تبحث وتفلتر بالقسم من فوق.'],
+ ['السجل','كل عملياتك مرتبة بالأيام. اضغط على أي عملية لتعديلها، واسحبها يمين أو يسار لحذفها، وتقدر تبحث وتفلتر بالقسم من فوق. ولو سجلت عملية بتاريخ بعد الراتب الجاي، تطلع فوق بعلامة «فترة الراتب الجاية» وتقدر تعدلها أو تحذفها.'],
  ['الراتب ويوم نزوله','أول خطوة في الخطة: تكتب راتبك ويوم نزوله، وعلى أساسها تنحسب الفترات والمبالغ كلها.'],
  ['توزيع الراتب','هذا الشريط يبين كيف راتبك موزع على الأقسام، وكم باقي ما وزعته. الهدف إن كل ريال يكون له مكان.'],
  ['أقسام الخطة','كل قسم تحدده بمبلغ أو نسبة وتختار نوعه: «حد صرف» للمصاريف، و«ادخار» للأهداف والاستثمار، و«صندوق سنوي» للمصاريف اللي تجي مرة بالسنة مثل السفر والتأمين، ويتجمع لها شهريًا. اضغط على أي قسم لتعديله.'],
@@ -1813,7 +1814,7 @@ const TT={ar:[['هلا فيك 👋','هذي جولة سريعة تشرح لك ا
  ['Hide button','Want to show the app without revealing your numbers? Tap the eye to hide all amounts and goals, and tap again to show them.'],
  ['Report','Pick weekly, monthly or yearly and move between periods with the arrows.'],
  ['Report numbers','Income, spending vs limit, saved and saving rate, followed by charts: where your money went, daily spending, spending vs saving and top categories.'],
- ['History','All transactions by day. Tap one to edit, swipe it to delete, and search or filter by category at the top.'],
+ ['History','All transactions by day. Tap one to edit, swipe it to delete, and search or filter by category at the top. Anything dated after your next payday shows at the top, marked “next pay period”, so you can edit or delete it.'],
  ['Salary & payday','First step of the plan: enter your salary and payday; periods and amounts are based on them.'],
  ['Salary split','This bar shows how your salary is split and what’s still unassigned. Give every riyal a job.'],
  ['Plan categories','Set each category by amount or percent and pick its type: Spending limit, Saving for goals and investing, or Annual fund for yearly costs like travel and insurance, which builds up monthly. Tap a category to edit it.'],
