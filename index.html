@@ -315,6 +315,8 @@ details.gsec.pedit[open]{border-color:var(--line)}
 .gm .gx .t1 b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gm .gx .t2{font-size:13px;color:var(--mute)}
 .gm .track{margin-top:0;font-size:13px}
+.sform{padding:12px 14px 14px;display:grid;gap:10px;border-top:1px solid var(--line)}.sform #syIn{display:grid;gap:10px}.sform label{display:grid;gap:4px;font-size:13px;color:var(--mute)}.sform input,.sform select{background:var(--bg)}.sform .btn{width:100%}
+#syncSt.err{color:var(--bad)}#syncSt.ok{color:var(--em)}
 .gnote{font-size:13px;color:var(--mute);margin:6px 4px 0}
 .rbar{display:grid;gap:10px;margin-bottom:12px}
 .rnav{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -518,6 +520,23 @@ svg .pt{transform-box:fill-box;transform-origin:center;animation:pop .3s .8s bot
         <button class="srow" id="csvDl"><span class="ri" style="background:var(--s6)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><span class="rl" data-t="csvDl">تنزيل كملف</span><span class="chev">›</span></button>
       </div>
       <p class="gnote" data-t="backupNote"></p>
+
+      <div class="gh" data-t="syncG"></div>
+      <div class="grp" id="syncGrp">
+        <button class="srow" id="syncRow"><span class="ri" style="background:var(--s5)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.9-8.9A6 6 0 0 1 17.6 8 4 4 0 0 1 18 16"/><rect x="9" y="13" width="7" height="6" rx="1.5"/><path d="M10.5 13v-1.5a2 2 0 0 1 4 0V13"/></svg></span><span class="rl"><span data-t="syncT"></span><small id="syncSt"></small></span><span class="chev">›</span></button>
+        <div id="syncForm" class="sform" hidden>
+          <div id="syIn"><label><span data-t="syRepo"></span><input id="syRepo" dir="ltr" placeholder="owner/repo" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+          <label><span data-t="syTok"></span><input id="syTok" type="password" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+          <label><span data-t="syPw"></span><input id="syPw" type="password" autocomplete="new-password"></label>
+          <label><span data-t="syPw2"></span><input id="syPw2" type="password" autocomplete="new-password"></label>
+          <button class="btn em" id="syOn" data-t="syOn"></button></div>
+          <button class="btn em" id="syNow" data-t="syNow"></button>
+          <select id="syPick" hidden></select>
+          <button class="btn ghost" id="syRest" data-t="syRest"></button>
+          <button class="btn ghost" id="syOff" data-t="syOff" style="color:var(--bad)"></button>
+        </div>
+      </div>
+      <p class="gnote" data-t="syncNote"></p>
 
       <div class="gh" data-t="gAbout">حول التطبيق</div>
       <div class="grp">
@@ -723,7 +742,17 @@ settings:['الإعدادات','Settings'],language:['اللغة','Language'],ap
 weeklyRem:['التذكير الأسبوعي','Weekly reminder'],remDay:['يوم التذكير','Reminder day'],time:['الوقت','Time'],icsBtn:['أضف التذكيرات لتقويم الآيفون','Add reminders to iPhone Calendar'],
 icsNote:['يضيف حدثين متكررين بتنبيه: مراجعة أسبوعية لتسجيل العمليات، وتذكير يوم الراتب لتوزيعه حسب الخطة. افتح الملف بعد تنزيله واختر "إضافة الكل".','Adds two repeating events with alerts: a weekly review to add transactions, and a payday reminder to split your salary. Open the file and choose "Add All".'],
 icsManual:['ما نزل الملف؟ أضفه يدويًا','File didn\'t download? Add it manually'],icsManualTxt:['افتح تطبيق التذكيرات في الآيفون ← تذكير جديد "سجّل عمليات الأسبوع" ← التاريخ والوقت ← التكرار: أسبوعيًا. أو انسخ نص الملف التالي:','Open the Reminders app → new reminder "Add this week\'s transactions" → date & time → repeat weekly. Or copy the file text below:'],
-copy:['نسخ','Copy'],myData:['بياناتي','My data'],dataLocal:['بياناتك محفوظة على هذا الجوال فقط ولا تُرسل لأي مكان.','Your data is stored on this phone only and is never sent anywhere.'],
+copy:['نسخ','Copy'],myData:['بياناتي','My data'],dataLocal:['بياناتك محفوظة على هذا الجوال فقط ولا تُرسل لأي مكان، إلا إذا فعّلت المزامنة المشفرة بنفسك.','Your data is stored on this phone only and is never sent anywhere, unless you turn on encrypted sync yourself.'],
+syncG:['المزامنة المشفرة','Encrypted sync'],syncT:['المزامنة المشفرة','Encrypted sync'],syOffS:['مطفية · بياناتك في جوالك فقط','Off · your data stays on this phone'],syOkS:['مفعّلة · آخر مزامنة {0}','On · last synced {0}'],syWaitS:['مفعّلة · بانتظار أول مزامنة','On · waiting for first sync'],syErrS:['مفعّلة · تعذرت آخر مزامنة: {0}','On · last sync failed: {0}'],syDemoS:['غير متاحة في وضع التجربة','Not available in demo mode'],
+syRepo:['المستودع الخاص (owner/repo)','Private repository (owner/repo)'],syTok:['مفتاح GitHub (token)','GitHub token'],syPw:['كلمة سر التشفير (8 أحرف أو أكثر)','Encryption password (8+ characters)'],syPw2:['أعد كلمة السر','Repeat the password'],
+syOn:['تفعيل المزامنة','Turn on sync'],syNow:['زامن الحين','Sync now'],syRest:['استرجاع من المزامنة','Restore from sync'],syRest2:['استرجع النسخة المختارة','Restore selected copy'],syOff:['إيقاف المزامنة','Turn off sync'],
+syLatest:['آخر نسخة','Latest copy'],sySnap:['نسخة أسبوعية {0}','Weekly copy {0}'],
+syBadRepo:['اكتب المستودع بهالشكل: owner/repo','Enter the repository as owner/repo'],syNoTok:['اكتب مفتاح GitHub','Enter your GitHub token'],syShortPw:['كلمة السر لازم تكون 8 أحرف أو أكثر','Password must be at least 8 characters'],syPwMis:['كلمتين السر مو متطابقة','Passwords don’t match'],
+syNotPriv:['المستودع لازم يكون خاص (Private)، ما راح أرفع بياناتك لمستودع عام','The repository must be private; your data won’t be uploaded to a public one'],syWrongPw:['كلمة السر ما تطابق النسخة المحفوظة','The password doesn’t match the saved copy'],
+syFound:['لقيت نسخة محفوظة فيها {0} عملية. تسترجعها الحين؟','Found a saved copy with {0} transactions. Restore it now?'],syOver:['فيه نسخة محفوظة من قبل وبتنكتب فوقها ببياناتك الحالية (النسخ الأسبوعية تبقى). تكمل؟','A saved copy already exists and will be replaced with your current data (weekly copies stay). Continue?'],
+syOnT:['تفعّلت المزامنة المشفرة ✓','Encrypted sync is on ✓'],syDone:['تمت المزامنة ✓','Synced ✓'],syOffQ:['توقف المزامنة وتمسح المفتاح وكلمة السر من هالجوال؟ نسختك في GitHub تبقى.','Turn off sync and remove the token and password from this phone? Your copy on GitHub stays.'],syOffT:['توقفت المزامنة','Sync turned off'],syNone:['ما لقيت نسخة محفوظة','No saved copy found'],
+syE401:['المفتاح غير صالح أو منتهي','token invalid or expired'],syE404:['المستودع غير موجود أو المفتاح ما يوصل له','repository not found or token has no access'],syE403:['المفتاح ما عنده صلاحية الكتابة','token lacks write access'],syENet:['ما فيه اتصال','no connection'],
+syncNote:['اختيارية ومطفية افتراضيًا. تنشفر بياناتك في جوالك بكلمة سرك قبل ما ترفع لمستودع GitHub خاص فيك، وتتحدث تلقائيًا بعد كل تعديل. المفتاح وكلمة السر ينحفظون في هالجوال بس، ولو نسيت كلمة السر ما يقدر أحد يفك النسخة.','Optional and off by default. Your data is encrypted on this phone with your password before it’s uploaded to your own private GitHub repository, and it updates after every change. The token and password are kept on this phone only; if you forget the password, nobody can decrypt the copy.'],
 csvCopy:['نسخ عمليات الفترة (CSV)','Copy period transactions (CSV)'],csvDl:['تنزيل كملف','Download file'],backup:['النسخة الاحتياطية','Backup'],
 backupNote:['بياناتك محفوظة في جوالك فقط. خذ نسخة احتياطية كل شهر واحفظها في الملفات أو iCloud، وتقدر تسترجعها لو غيرت جوالك.','Your data lives only on this phone. Back up monthly to Files or iCloud so you can restore it on a new phone.'],
 bkSave:['حفظ نسخة احتياطية','Save backup'],bkLoad:['استرجاع نسخة','Restore backup'],
@@ -750,7 +779,7 @@ copied:['تم النسخ','Copied'],copyFail:['تعذر النسخ','Could not c
 bkSaved:['اختر "حفظ في الملفات" أو iCloud','Choose "Save to Files" or iCloud'],bkFail:['تعذر الحفظ','Could not save'],bkConfirm:['استرجاع النسخة ({0} عملية) سيستبدل البيانات الحالية. متأكد؟','Restoring this backup ({0} transactions) will replace your current data. Continue?'],restored:['تم الاسترجاع ✓','Restored ✓'],badFile:['الملف غير صالح','Invalid file'],
 remWeekly:['ميزانيتي: سجّل عمليات الأسبوع','My Budget: add this week\'s transactions'],remWeeklyD:['افتح ميزانيتي وسجّل كل مصروفاتك وتحويلاتك للأسبوع وشوف التزامك بالخطة.','Open My Budget, add this week\'s expenses and transfers and check your plan.'],
 remPay:['ميزانيتي: نزل الراتب - وزّعه حسب الخطة','My Budget: payday - split your salary'],remPayD:['حوّل مبالغ الادخار والاستثمار أول شي وسجّلها في ميزانيتي.','Move your savings and investments first and log them in My Budget.'],
-csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 24 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 24 · © 2026 ixYSH-apps · All rights reserved']
+csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 25 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 25 · © 2026 ixYSH-apps · All rights reserved']
 };
 const NM={'الالتزامات الثابتة':'Fixed commitments','المصروف الشهري':'Monthly spending','الادخار':'Savings','الاستثمار':'Investing','العائلة والعطاء':'Family & giving','الاحتياجات':'Needs','الرغبات':'Wants','الادخار والاستثمار':'Saving & investing','قسم جديد':'New category',
 'إيجار':'Rent','أقساط':'Installments','فواتير':'Bills','اشتراكات':'Subscriptions','جوال وإنترنت':'Phone & internet','مطاعم':'Restaurants','بنزين':'Fuel','ترفيه':'Entertainment','بقالة':'Groceries','تسوق':'Shopping','قهوة':'Coffee','سفر':'Travel',
@@ -1615,9 +1644,59 @@ $('plImp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)
     load();fillPlan();fillSettings();toast(t('plDone'))}catch(err){console.error(err);toast(t('badFile'))}};
 $('bkLoad').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   try{const d=JSON.parse(await f.text());if(d.app!=='mizaniyati'||!d.settings||!Array.isArray(d.exp))throw 0;
-    if(!confirm(t('bkConfirm',d.exp.length)))return;
-    S.set=fixCols({...defaults(),...d.settings});ls.set('mz.settings',S.set);local.save(d.exp);if(d.theme){ls.set('mz.theme',d.theme);applyTheme(d.theme)}
-    load();fillPlan();fillSettings();toast(t('restored'))}catch{toast(t('badFile'))}};
+    if(!confirm(t('bkConfirm',d.exp.length)))return;applyData(d);toast(t('restored'))}catch{toast(t('badFile'))}};
+function applyData(d){S.set=fixCols({...defaults(),...d.settings});ls.set('mz.settings',S.set);local.save(d.exp);if(d.theme){ls.set('mz.theme',d.theme);applyTheme(d.theme)}
+  load();fillPlan();fillSettings()}
+
+/* encrypted sync (optional; config lives on this device only) */
+const SYF='data/latest.enc.json',b64e=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)},b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const syCfg=()=>{try{return JSON.parse(localStorage.getItem('mz.sync'))||null}catch{return null}};
+async function syKey(pw,salt,it){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:it},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function syEnc(o,pw){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),it=310000;
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await syKey(pw,salt,it),new TextEncoder().encode(JSON.stringify(o))));
+  return {app:'mizaniyati',kind:'enc',v:1,kdf:'PBKDF2-SHA256',it,alg:'AES-256-GCM',salt:b64e(salt),iv:b64e(iv),ct:b64e(ct)}}
+async function syDec(f,pw){if(f?.kind!=='enc')throw 'fmt';const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(f.iv)},await syKey(pw,b64d(f.salt),f.it),b64d(f.ct));return JSON.parse(new TextDecoder().decode(pt))}
+async function gh(c,path,o={}){let r;try{r=await fetch('https://api.github.com/repos/'+c.repo+(path?'/contents/'+path:''),{method:o.method||'GET',cache:'no-store',body:o.body,
+  headers:{Authorization:'Bearer '+c.tok,Accept:o.raw?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(o.body?{'Content-Type':'application/json'}:{})}})}catch{throw 'net'}return r}
+const syErr=e=>e==='net'?t('syENet'):e===401?t('syE401'):e===404?t('syE404'):e===403?t('syE403'):String(e);
+async function syGet(c,path){const r=await gh(c,path,{raw:1});if(r.status===404)return null;if(!r.ok)throw r.status;return r.json()}
+async function syPush(c){const body=b64e(new TextEncoder().encode(JSON.stringify(await syEnc({app:'mizaniyati',v:1,at:Date.now(),settings:S.set,exp:local.all(),theme:ls.get('mz.theme','auto'),lang:LANG},c.pw))));
+  for(let a=0;a<3;a++){const m=await gh(c,SYF);let sha;if(m.status===200)sha=(await m.json()).sha;else if(m.status!==404)throw m.status;
+    const r=await gh(c,SYF,{method:'PUT',body:JSON.stringify({message:'sync',content:body,...(sha?{sha}:{})})});if(r.ok)return;if(r.status!==409&&r.status!==422)throw r.status}throw 409}
+let syT=0,syBusy=false;
+function syMark(){if(DEMO||!syCfg()?.on)return;localStorage.setItem('mz.syncDirty','1');clearTimeout(syT);syT=setTimeout(syRun,4000)}
+async function syRun(){const c=syCfg();if(DEMO||!c?.on||syBusy)return;if(!navigator.onLine){syShow();return}syBusy=true;
+  try{localStorage.removeItem('mz.syncDirty');await syPush(c);c.at=Date.now();c.err='';localStorage.setItem('mz.sync',JSON.stringify(c))}
+  catch(e){localStorage.setItem('mz.syncDirty','1');c.err=syErr(e);localStorage.setItem('mz.sync',JSON.stringify(c))}finally{syBusy=false;syShow()}}
+{const _set=ls.set;ls.set=(k,v)=>{_set(k,v);if(k==='mz.settings'||k==='mz.exp')syMark()}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&localStorage.getItem('mz.syncDirty'))syRun()});
+addEventListener('online',()=>{if(localStorage.getItem('mz.syncDirty'))syRun()});
+if(localStorage.getItem('mz.syncDirty'))setTimeout(syRun,2500);
+function syShow(){const c=syCfg(),st=$('syncSt');st.className='';
+  if(DEMO)st.textContent=t('syDemoS');else if(!c?.on)st.textContent=t('syOffS');
+  else if(c.err){st.textContent=t('syErrS',c.err);st.className='err'}
+  else if(c.at){st.textContent=t('syOkS',new Date(c.at).toLocaleString(LANG==='en'?'en-GB':'ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}));st.className='ok'}
+  else st.textContent=t('syWaitS');
+  const on=!!c?.on;$('syIn').hidden=on;$('syNow').hidden=!on;$('syOff').hidden=!on}
+function syForm(){const c=syCfg();if(c?.on)return c;const repo=$('syRepo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$|\/$/g,''),tok=$('syTok').value.trim(),pw=$('syPw').value;
+  if(!/^[\w.-]+\/[\w.-]+$/.test(repo))throw t('syBadRepo');if(!tok)throw t('syNoTok');if(pw.length<8)throw t('syShortPw');return {repo,tok,pw}}
+$('syncRow').onclick=()=>{if(DEMO)return toast(t('syDemoS'));const f=$('syncForm');f.hidden=!f.hidden;$('syPick').hidden=true;$('syRest').textContent=t('syRest');syShow()};
+$('syOn').onclick=async()=>{let c;try{c=syForm()}catch(m){return toast(m)}if($('syPw').value!==$('syPw2').value)return toast(t('syPwMis'));
+  const b=$('syOn');b.disabled=true;
+  try{const r=await gh(c,'');if(!r.ok)throw r.status;if(!(await r.json()).private)return toast(t('syNotPriv'));
+    const f=await syGet(c,SYF);if(f){let d;try{d=await syDec(f,c.pw)}catch{return toast(t('syWrongPw'))}
+      if(!local.all().length&&confirm(t('syFound',d.exp?.length||0)))applyData(d);else if(local.all().length&&!confirm(t('syOver')))return}
+    localStorage.setItem('mz.sync',JSON.stringify({...c,on:true,at:0,err:''}));['syTok','syPw','syPw2'].forEach(i=>$(i).value='');syShow();await syRun();toast(syCfg().err?t('syErrS',syCfg().err):t('syOnT'))}
+  catch(e){toast(syErr(e))}finally{b.disabled=false}};
+$('syNow').onclick=async()=>{await syRun();const c=syCfg();toast(c?.err?t('syErrS',c.err):t('syDone'))};
+$('syRest').onclick=async()=>{let c;try{c=syForm()}catch(m){return toast(m)}const P=$('syPick'),b=$('syRest');b.disabled=true;
+  try{if(P.hidden){const r=await gh(c,'snapshots');let snaps=[];if(r.ok)snaps=(await r.json()).filter(x=>/\.enc\.json$/.test(x.name)).map(x=>x.path).sort().reverse();else if(r.status!==404)throw r.status;
+      if(!(await gh(c,SYF)).ok&&!snaps.length)return toast(t('syNone'));
+      P.innerHTML=`<option value="${SYF}">${t('syLatest')}</option>`+snaps.map(x=>`<option value="${esc(x)}">${esc(t('sySnap',x.replace(/^.*\/|\.enc\.json$/g,'')))}</option>`).join('');P.hidden=false;b.textContent=t('syRest2');return}
+    const f=await syGet(c,P.value);if(!f)return toast(t('syNone'));let d;try{d=await syDec(f,c.pw)}catch{return toast(t('syWrongPw'))}
+    if(!d.settings||!Array.isArray(d.exp))return toast(t('badFile'));if(!confirm(t('bkConfirm',d.exp.length)))return;applyData(d);P.hidden=true;b.textContent=t('syRest');toast(t('restored'))}
+  catch(e){toast(syErr(e))}finally{b.disabled=false}};
+$('syOff').onclick=()=>{if(!confirm(t('syOffQ')))return;localStorage.removeItem('mz.sync');localStorage.removeItem('mz.syncDirty');syShow();toast(t('syOffT'))};
 
 /* sheet gestures */
 for(const d of [$('dlg'),$('gdlg'),$('hdlg')]){
@@ -1659,7 +1738,7 @@ function applyPriv(){document.documentElement.classList.toggle('priv',PRIV);cons
 function setPriv(on){if(on===PRIV)return;PRIV=on;ls.set('mz.priv',on);applyPriv();load();fillPlan();if(S.hv==='dash')renderDash();toast(t(on?'privOn':'privOff'))}
 $('eyeBtn').onclick=()=>setPriv(!PRIV);
 document.addEventListener('click',e=>{if(e.target.closest('[data-unlock]'))setPriv(false)});
-function fillPrv(){$('demoL').textContent=t(DEMO?'demoX':'demoT');$('demoS').textContent=t(DEMO?'demoXS':'demoS');$('demoBar').hidden=!DEMO}
+function fillPrv(){syShow();$('demoL').textContent=t(DEMO?'demoX':'demoT');$('demoS').textContent=t(DEMO?'demoXS':'demoS');$('demoBar').hidden=!DEMO}
 function makeDemo(){const keep=S.set;S.set={...S.set,payday:27};try{return makeDemo0()}finally{S.set=keep}}
 function makeDemo0(){
   const en=LANG==='en',N=(a,b)=>en?b:a,sal=8000,today=ymd(new Date()),p0=period(-2).s;
@@ -1688,7 +1767,7 @@ $('demoBtn').onclick=async()=>{
   localStorage.setItem('mz.demo','true');if(!ls.get('mz.tourSeen',false))localStorage.setItem('mz.tourGo','true');location.reload()};
 $('dbExit').onclick=()=>$('demoBtn').click();
 const TOUR=[['home',null],['home','#mons'],['home','.segw'],['home','.hero'],['home','.stat3'],['home','#weekBox'],['home','#catList'],['home','#goalMini'],['home','#fab'],['home','#eyeBtn'],
-  ['home','#rMode','dash'],['home','#dK','dash'],['log','#logList'],['plan','#v-plan .gsec.open'],['plan','.alloc'],['plan','#pList'],['goals','#gHero'],['goals','#goalList .gc'],['goals','#v-goals .gat'],['set','#prvGrp'],['set','#dataGrp'],['home',null]];
+  ['home','#rMode','dash'],['home','#dK','dash'],['log','#logList'],['plan','#v-plan .gsec.open'],['plan','.alloc'],['plan','#pList'],['goals','#gHero'],['goals','#goalList .gc'],['goals','#v-goals .gat'],['set','#prvGrp'],['set','#dataGrp'],['set','#syncGrp'],['home',null]];
 const TT={ar:[['هلا فيك 👋','هذي جولة سريعة تشرح لك التطبيق خانة خانة. الأرقام اللي بتشوفها وهمية للتعلّم، فجرّب براحتك. اضغط «التالي».'],
  ['الشهور','كل شهر هنا يمثل فترة راتب: من يوم نزول الراتب لين اليوم اللي قبل الراتب الجاي. اضغط على أي شهر وتشوف أرقامه.'],
  ['الملخص والتقرير','«الملخص» يعطيك وضعك الحين بنظرة وحدة، و«التقرير» يعطيك التفاصيل والرسوم أسبوعي وشهري وسنوي. وتقدر تسحب يمين ويسار للتنقل بينهم.'],
@@ -1710,6 +1789,7 @@ const TT={ar:[['هلا فيك 👋','هذي جولة سريعة تشرح لك ا
  ['تحليل الأهداف','شغّل هذا الزر ويقارن التطبيق بين اللي تحتاجه أهدافك شهريًا واللي مخصص للادخار في خطتك، ويقولك إذا فيه نقص أو مبلغ غير مخصص.'],
  ['وضع التجربة','من هنا تدخل وضع التجربة وتجرّب التطبيق ببيانات وهمية بدون ما تأثر على بياناتك، وتعيد هالجولة متى ما بغيت.'],
  ['النسخ الاحتياطي','بياناتك محفوظة على جوالك بس. خذ نسخة احتياطية كل فترة واحفظها في «الملفات»، وتقدر ترجعها أو تستورد خطة كاملة.'],
+ ['المزامنة المشفرة','اختيارية: تحفظ نسخة مشفرة من بياناتك تلقائيًا في مستودع GitHub خاص فيك، وتسترجعها لو غيرت جوالك أو انحذف التطبيق. تنشفر بكلمة سرك قبل ما تطلع من جوالك، ومطفية في وضع التجربة.'],
  ['جاهز! 🎉','جرّب الحين تسجل عملية من زر +، وتنقل بين الصفحات براحتك. ولما تخلص روح للإعدادات واضغط «إنهاء وضع التجربة».']],
  en:[['Welcome 👋','A quick tour of the app, one part at a time. The numbers are sample data, so try anything. Tap Next.'],
  ['Months','Each month is one salary period, from payday to the day before the next one. Tap a month to see its numbers.'],
@@ -1732,6 +1812,7 @@ const TT={ar:[['هلا فيك 👋','هذي جولة سريعة تشرح لك ا
  ['Goal check','Turn this on and the app compares what your goals need each month with what your plan sets aside for saving, and tells you if you’re short or have money unassigned.'],
  ['Demo mode','Try the app with sample data without touching your own, and replay this tour anytime.'],
  ['Backup','Your data lives only on your phone. Save a backup to Files now and then; you can restore it or import a full plan.'],
+ ['Encrypted sync','Optional: keep an encrypted copy of your data in your own private GitHub repository, updated automatically, and restore it if you change phones or delete the app. It’s encrypted with your password before it leaves your phone, and it’s off in demo mode.'],
  ['All set! 🎉','Try logging a transaction with the + button and explore. When you’re done, go to Settings and tap “Exit demo mode”.']]};
 let TI=-1,TD=1;
 function tourStart(){TI=-1;TD=1;$('tour').hidden=false;tourGo(0)}
