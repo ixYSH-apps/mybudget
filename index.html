@@ -317,6 +317,18 @@ details.gsec.pedit[open]{border-color:var(--line)}
 .gm .track{margin-top:0;font-size:13px}
 .sform{padding:12px 14px 14px;display:grid;gap:10px;border-top:1px solid var(--line)}.sform #syIn,.sform #syChg{display:grid;gap:10px}.sform [hidden]{display:none!important}.sform label{display:grid;gap:4px;font-size:13px;color:var(--mute)}.sform input,.sform select{background:var(--bg)}.sform .btn{width:100%}
 #syncSt.err{color:var(--bad)}#syncSt.ok{color:var(--em)}
+.seg.lt{background:var(--card);margin:4px 0 14px}.seg.lt .ind{background:var(--bg);transition:transform .28s cubic-bezier(.2,.8,.2,1)}.seg.lt button{color:var(--mute);opacity:1}.seg.lt button.on{color:var(--ink)}
+.seg.lt.r2 .ind{transform:translateX(-100%)}:root[dir=ltr] .seg.lt.r2 .ind{transform:translateX(100%)}
+.gcard{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px}.gcard h3{margin:0;font-size:16px}.gcard>small{color:var(--mute);font-size:12.5px;display:block;margin-top:2px}
+.ghc .gh1 b{font-size:20px;display:block;margin-top:2px}.ghc .gh1 span{font-size:12.5px;opacity:.85}
+.cvb{display:flex;gap:2px;height:22px;border-radius:8px;overflow:hidden;margin-top:12px;position:relative;background:var(--line)}.cvb i{display:block;height:100%}
+.cvw{position:relative}.cvm{position:absolute;top:-4px;bottom:-4px;width:3px;margin-inline-start:-1.5px;background:var(--ink);border-radius:2px}
+.cvl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin-top:6px}.cvs{font-size:13.5px;font-weight:700;margin-top:8px}.cvs.ok{color:var(--em)}.cvs.over{color:var(--bad)}
+.gnote2{font-size:13px;color:var(--mute);margin-top:8px;line-height:1.6}
+.dnw{display:flex;align-items:center;gap:14px;margin-top:8px}.dnw svg{flex:none}.dnl{display:grid;gap:7px;flex:1;font-size:13px;min-width:0}.dnl span{display:flex;align-items:center;gap:6px}.dnl i{flex:none;width:10px;height:10px;border-radius:3px}.dnl b{margin-inline-start:auto}
+.gdh{display:flex;gap:12px;align-items:center;margin-bottom:12px}.gdh b{font-size:19px}.gdh>div{flex:1;min-width:0}.gdh .gamt{font-size:13px;color:var(--mute)}.gdh .gamt .num{color:var(--ink);font-size:16px}
+.gd4{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.gd4 div{background:var(--card);border-radius:14px;padding:10px 12px}.gd4 small{display:block;color:var(--mute);font-size:12px}.gd4 b{font-size:15px}
+#gdBody .btn{width:100%;margin-top:8px}
 .sgill{background:var(--card);border-radius:16px;padding:14px;margin:8px 0 12px;min-height:200px;display:grid;place-items:center}
 #sgDlg h4{margin:0 0 6px;font-size:18px}#sgDlg p{margin:0;font-size:15px;line-height:1.75}#sgDlg p b{font-weight:700;unicode-bidi:isolate}#sgDlg code{direction:ltr;unicode-bidi:isolate;white-space:nowrap;background:var(--card);padding:1px 6px;border-radius:6px;font-size:13px}
 .sgact{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:12px;text-decoration:none}.sgact[hidden]{display:none}
@@ -494,12 +506,16 @@ svg .pt{transform-box:fill-box;transform-origin:center;animation:pop .3s .8s bot
   <section class="v" id="v-goals">
     <div class="pad">
       <div class="tr"><h2 class="t" data-t="finGoals">أهدافي المالية</h2><button type="button" class="gat" data-gat role="switch" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span data-t="gaToggle">تحليل الأهداف</span><i class="sw"></i></button></div>
+      <div class="seg lt" id="gSeg" role="tablist"><span class="ind"></span><button type="button" data-gv="list" class="on" role="tab" data-t="gvList"></button><button type="button" data-gv="rep" role="tab" data-t="gvRep"></button></div>
+      <div id="gvList">
       <p class="gaHint" data-t="gaHint">شغّل التحليل عشان تعرف إذا خطتك تكفي أهدافك بمواعيدها.</p>
       <div id="gHero"></div>
       <div id="gSum"></div>
       <div id="goalList"></div>
       <button class="btn em" id="addGoal" style="width:100%" data-t="addGoal">+ هدف جديد</button>
       <p class="note" data-t="goalHint">اربط الهدف بقسم ادخار أو استثمار، وكل تحويل تسجله فيه ينضاف للهدف تلقائيًا.</p>
+      </div>
+      <div id="gvRep" hidden></div>
     </div>
   </section>
 
@@ -650,6 +666,10 @@ svg .pt{transform-box:fill-box;transform-origin:center;animation:pop .3s .8s bot
   <div class="acts" id="gDelW" hidden><button type="button" class="btn bad" id="gDel" data-t="delGoal">حذف الهدف</button></div>
 </form></dialog>
 
+<dialog id="gdDlg"><div class="sheet"><div class="grab" aria-hidden="true"></div>
+  <h3><span id="gdT"></span><button type="button" class="x" id="gdX" data-ta="close">×</button></h3>
+  <div id="gdBody"></div>
+</div></dialog>
 <dialog id="sgDlg"><div class="sheet"><div class="grab" aria-hidden="true"></div>
   <h3><span data-t="sgTitle"></span><button type="button" class="x" id="sgX" data-ta="close">×</button></h3>
   <div class="tstep" id="sgStep"></div><div class="sgill" id="sgIll"></div><h4 id="sgH"></h4><p id="sgP"></p>
@@ -771,7 +791,13 @@ weeklyRem:['التذكير الأسبوعي','Weekly reminder'],remDay:['يوم 
 icsNote:['يضيف حدثين متكررين بتنبيه: مراجعة أسبوعية لتسجيل العمليات، وتذكير يوم الراتب لتوزيعه حسب الخطة. افتح الملف بعد تنزيله واختر "إضافة الكل".','Adds two repeating events with alerts: a weekly review to add transactions, and a payday reminder to split your salary. Open the file and choose "Add All".'],
 icsManual:['ما نزل الملف؟ أضفه يدويًا','File didn\'t download? Add it manually'],icsManualTxt:['افتح تطبيق التذكيرات في الآيفون ← تذكير جديد "سجّل عمليات الأسبوع" ← التاريخ والوقت ← التكرار: أسبوعيًا. أو انسخ نص الملف التالي:','Open the Reminders app → new reminder "Add this week\'s transactions" → date & time → repeat weekly. Or copy the file text below:'],
 copy:['نسخ','Copy'],myData:['بياناتي','My data'],dataLocal:['بياناتك محفوظة على هذا الجوال فقط ولا تُرسل لأي مكان، إلا إذا فعّلت المزامنة المشفرة بنفسك.','Your data is stored on this phone only and is never sent anywhere, unless you turn on encrypted sync yourself.'],
-syncG:['المزامنة المشفرة','Encrypted sync'],futTag:['فترة الراتب الجاية','next pay period'],sgRow:['كيف أفعّل المزامنة؟','How do I set up sync?'],sgRowS:['شرح بالخطوات والصور، 5 دقايق','Step-by-step with pictures, 5 minutes'],sgTitle:['تفعيل المزامنة المشفرة','Set up encrypted sync'],sgStep:['الخطوة {0} من {1}','Step {0} of {1}'],sgPrev:['السابق','Back'],sgNext:['التالي','Next'],sgDone:['تم','Done'],sgF1:['جوالك','Your phone'],sgF2:['تشفير بكلمة سرك','Encrypted with your password'],sgF3:['مستودعك الخاص','Your private repo'],sgNow:['قبل لحظات','just now'],syncT:['المزامنة المشفرة','Encrypted sync'],syOffS:['مطفية · بياناتك في جوالك فقط','Off · your data stays on this phone'],syOkS:['مفعّلة · آخر مزامنة {0}','On · last synced {0}'],syWaitS:['مفعّلة · بانتظار أول مزامنة','On · waiting for first sync'],syErrS:['مفعّلة · تعذرت آخر مزامنة: {0}','On · last sync failed: {0}'],syDemoS:['غير متاحة في وضع التجربة','Not available in demo mode'],
+syncG:['المزامنة المشفرة','Encrypted sync'],futTag:['فترة الراتب الجاية','next pay period'],gvList:['أهدافي','My goals'],gvRep:['التقرير','Report'],ghHealth:['صحة أهدافك','Goal health'],ghGood:['ماشي صح 👍','On track 👍'],ghMid:['قريب، بس يحتاج انتباه','Close, needs attention'],ghBad:['متأخر، راجع خطتك','Behind, review your plan'],ghCnt2:['{0} ماشية صح · {1} تحتاج انتباه','{0} on track · {1} need attention'],ghAllDone:['كل أهدافك تحققت 🎉','All your goals are achieved 🎉'],
+cvT:['هل خطتك تكفي؟','Does your plan cover it?'],cvS:['اللي تحتاجه أهدافك شهريًا مقابل المخصص للادخار في خطتك','What your goals need each month vs what your plan sets aside'],cvNeed:['تحتاج {0}','Need {0}'],cvPlan:['المخصص {0}','Planned {0}'],cvOk:['✓ تكفي، ويبقى {0} شهريًا غير مخصص','✓ Covered, with {0}/month unassigned'],cvOk0:['✓ تكفي بالضبط','✓ Exactly covered'],cvShort:['ينقصك {0} شهريًا','{0}/month short'],cvFree:['غير مخصص','Unassigned'],cvTip:['{0}: تحتاج {1} شهريًا','{0}: needs {1}/month'],
+tlT:['متى توصل لكل هدف؟','When will you reach each goal?'],tlS:['الشريط لين الموعد · ○ متى توصل بحصتك الشهرية','Bar until the due date · ○ when you get there at your monthly share'],tlToday:['اليوم','Today'],tlLate:['«{0}» بحصتك الحالية توصل {1}، يعني متأخر {2} شهر عن الموعد.','“{0}” at your current share arrives {1}, {2} months after the due date.'],tlOk:['كل أهدافك بحصصها الحالية توصل في موعدها أو قبل 👍','All goals arrive on time or early at their current shares 👍'],tlNoFund:['ما له حصة','No share'],tlPast:['فات الموعد','Past due'],tlWaitT:['ينتظر «{0}»','Waits for “{0}”'],tlTip:['{0}: الموعد {1} · بحصتك توصل {2}','{0}: due {1} · arrives {2}'],tlNone:['حدد موعد لأهدافك عشان يطلع الخط الزمني.','Set due dates on your goals to see the timeline.'],
+dnT:['وين يروح ادخارك الشهري','Where your monthly saving goes'],dnC:['شهريًا للادخار','saved monthly'],dnNone:['ما فيه قسم ادخار في خطتك.','Your plan has no saving category.'],
+gdPath:['المدخر مقابل المسار','Saved vs required path'],gdPathS:['من بداية الهدف لين موعده','From the start of the goal to its due date'],gdAct:['المدخر','Saved'],gdProj:['توقعك بحصتك','Projection'],gdReq:['المسار المطلوب','Required path'],gdBars:['إيداعاتك الشهرية','Your monthly deposits'],gdBarsS:['آخر 6 فترات راتب','Last 6 pay periods'],gdNeedL:['المطلوب {0}','Need {0}'],
+gdEta:['بحصتك توصل','You’ll get there'],gdDue:['الموعد','Due'],gdShare:['حصته الشهرية','Monthly share'],gdNeed:['المطلوب شهريًا','Needed monthly'],gdFew:['الرسوم تصير أدق كل ما سجلت إيداعات أكثر لهالهدف.','Charts get more accurate as you log more deposits to this goal.'],gdEdit:['تعديل الهدف','Edit goal'],gdTitle:['تفاصيل الهدف','Goal details'],
+sgRow:['كيف أفعّل المزامنة؟','How do I set up sync?'],sgRowS:['شرح بالخطوات والصور، 5 دقايق','Step-by-step with pictures, 5 minutes'],sgTitle:['تفعيل المزامنة المشفرة','Set up encrypted sync'],sgStep:['الخطوة {0} من {1}','Step {0} of {1}'],sgPrev:['السابق','Back'],sgNext:['التالي','Next'],sgDone:['تم','Done'],sgF1:['جوالك','Your phone'],sgF2:['تشفير بكلمة سرك','Encrypted with your password'],sgF3:['مستودعك الخاص','Your private repo'],sgNow:['قبل لحظات','just now'],syncT:['المزامنة المشفرة','Encrypted sync'],syOffS:['مطفية · بياناتك في جوالك فقط','Off · your data stays on this phone'],syOkS:['مفعّلة · آخر مزامنة {0}','On · last synced {0}'],syWaitS:['مفعّلة · بانتظار أول مزامنة','On · waiting for first sync'],syErrS:['مفعّلة · تعذرت آخر مزامنة: {0}','On · last sync failed: {0}'],syDemoS:['غير متاحة في وضع التجربة','Not available in demo mode'],
 syRepo:['المستودع الخاص (owner/repo)','Private repository (owner/repo)'],syTok:['مفتاح GitHub (token)','GitHub token'],syPw:['كلمة سر التشفير (8 أحرف أو أكثر)','Encryption password (8+ characters)'],syPw2:['أعد كلمة السر','Repeat the password'],
 syOn:['تفعيل المزامنة','Turn on sync'],syNow:['زامن الحين','Sync now'],syRest:['استرجاع من المزامنة','Restore from sync'],syRest2:['استرجع النسخة المختارة','Restore selected copy'],syOff:['إيقاف المزامنة','Turn off sync'],
 syLatest:['آخر نسخة','Latest copy'],syPwChg:['تغيير كلمة السر','Change password'],syPwCur:['كلمة السر الحالية','Current password'],syPwNew:['كلمة السر الجديدة (8 أحرف أو أكثر)','New password (8+ characters)'],syPwSave:['حفظ كلمة السر الجديدة','Save new password'],
@@ -808,7 +834,7 @@ copied:['تم النسخ','Copied'],copyFail:['تعذر النسخ','Could not c
 bkSaved:['اختر "حفظ في الملفات" أو iCloud','Choose "Save to Files" or iCloud'],bkFail:['تعذر الحفظ','Could not save'],bkConfirm:['استرجاع النسخة ({0} عملية) سيستبدل البيانات الحالية. متأكد؟','Restoring this backup ({0} transactions) will replace your current data. Continue?'],restored:['تم الاسترجاع ✓','Restored ✓'],badFile:['الملف غير صالح','Invalid file'],
 remWeekly:['ميزانيتي: سجّل عمليات الأسبوع','My Budget: add this week\'s transactions'],remWeeklyD:['افتح ميزانيتي وسجّل كل مصروفاتك وتحويلاتك للأسبوع وشوف التزامك بالخطة.','Open My Budget, add this week\'s expenses and transfers and check your plan.'],
 remPay:['ميزانيتي: نزل الراتب - وزّعه حسب الخطة','My Budget: payday - split your salary'],remPayD:['حوّل مبالغ الادخار والاستثمار أول شي وسجّلها في ميزانيتي.','Move your savings and investments first and log them in My Budget.'],
-csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 28 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 28 · © 2026 ixYSH-apps · All rights reserved']
+csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 29 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 29 · © 2026 ixYSH-apps · All rights reserved']
 };
 const NM={'الالتزامات الثابتة':'Fixed commitments','المصروف الشهري':'Monthly spending','الادخار':'Savings','الاستثمار':'Investing','العائلة والعطاء':'Family & giving','الاحتياجات':'Needs','الرغبات':'Wants','الادخار والاستثمار':'Saving & investing','قسم جديد':'New category',
 'إيجار':'Rent','أقساط':'Installments','فواتير':'Bills','اشتراكات':'Subscriptions','جوال وإنترنت':'Phone & internet','مطاعم':'Restaurants','بنزين':'Fuel','ترفيه':'Entertainment','بقالة':'Groceries','تسوق':'Shopping','قهوة':'Coffee','سفر':'Travel',
@@ -1120,7 +1146,7 @@ function renderGoals(){
       ${Object.values(A.P).filter(q=>q.mine>q.plan+.5).map(q=>`<div class="over" style="font-size:14px">${esc(t('gaOverCat',tn(q.c.name),fmt(q.mine),fmt(q.plan)))}</div>`).join('')}
       ${A.free>=1?`<div class="note" style="margin:4px 0 0">${t('gaFree',fmt(A.free))}</div>`:''}<p class="note" style="margin:6px 0 0">${t('gaFoot')}</p></div>`;
   }else $('gSum').innerHTML='';
-  if(PRIV){const L=lockCard();if(gs.length)$('goalMini').innerHTML=L;$('gSum').innerHTML='';$('gHero').innerHTML='';$('goalList').innerHTML=L;return}
+  if(PRIV){const L=lockCard();if(gs.length)$('goalMini').innerHTML=L;$('gSum').innerHTML='';$('gHero').innerHTML='';$('goalList').innerHTML=L;$('gvRep').innerHTML=L;return}
   const ring=(pc,col,sz,trk,tc)=>{const r=sz/2-4.5,C=2*Math.PI*r,c=sz/2;return `<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" style="flex:none"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${trk}" stroke-width="7"/><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-Math.min(1,Math.max(0,pc)))}" transform="rotate(-90 ${c} ${c})"/><text x="${c}" y="${c+5}" text-anchor="middle" font-size="${sz>60?14:13}" font-weight="800" fill="${tc}">${PRIV?'•':Math.round(pc*100)}%</text></svg>`};
   const II=gs.map(g=>goalInfo(g));
   if(gs.length){const sv=sumBy(II,i=>i.saved),tg=sumBy(gs,g=>+g.target||0),mo=sumBy(II.filter((i,k)=>i.monthly&&i.saved<(+gs[k].target||0)),i=>i.monthly),ok=A.needT<=A.svPlan*1.001,n=gs.length;
@@ -1138,8 +1164,103 @@ function renderGoals(){
     ${g.note?`<div class="gnoteL">${esc(g.note)}</div>`:''}
     <div class="g3"><div><small>${t('gRem')}</small><b class="num">${fmt(Math.max(0,T-i.saved))}</b></div><div><small>${t('gNeedM')}</small><b class="num">${done?'—':i.wait?'—':i.monthly!=null?fmt(i.monthly):'—'}</b></div><div><small>${t('gDueT')}</small><b>${due?dLbl(due,{month:'short',year:'numeric'}):'—'}</b></div></div>
     ${stLine}${i.wait?trackHTML(g,i):''}${mv}${g.mv?`<div style="margin-top:8px"><button class="btn sm ghost" data-eg="${esc(g.id)}" data-gmv="1">${t('mvUpd')}</button></div>`:''}${gaBlock(A.res[g.id],sal)}
-    <div class="gft"><span>${g.link?esc(t('gLink2',linkName(g.link))):t('gNoLink')}</span><button data-eg="${esc(g.id)}">${t('gDet')}</button></div></div>`}).join(''):`<p class="empty">${t('goalsEmpty')}</p>`;
+    <div class="gft"><span>${g.link?esc(t('gLink2',linkName(g.link))):t('gNoLink')}</span><button data-gd="${esc(g.id)}">${t('gDet')}</button></div></div>`}).join(''):`<p class="empty">${t('goalsEmpty')}</p>`;
+  if(S.gv==='rep')renderGRep();
 }
+
+/* goals report */
+S.gv='list';
+function setGV(v){S.gv=v;const sg=$('gSeg');sg.classList.toggle('r2',v==='rep');sg.querySelectorAll('[data-gv]').forEach(b=>{b.classList.toggle('on',b.dataset.gv===v);b.setAttribute('aria-selected',b.dataset.gv===v)});$('gvList').hidden=v!=='list';$('gvRep').hidden=v!=='rep';if(v==='rep')renderGRep()}
+const mDiff=(a,b)=>{const x=parse(a),y=parse(b);return (y.getFullYear()-x.getFullYear())*12+y.getMonth()-x.getMonth()};
+const svgRing=(sz,pc,col,txt,trk,tc,sw=8,fs=15)=>{const r=sz/2-sw/2-1,C=2*Math.PI*r,c=sz/2;return `<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" style="flex:none"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${trk}" stroke-width="${sw}"/><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-Math.min(1,Math.max(0,pc)))}" transform="rotate(-90 ${c} ${c})"/><text x="${c}" y="${c+fs*.36}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${tc}">${txt}</text></svg>`};
+function gPill(g,i){const T=+g.target||0,tol=Math.max(1,T*.01);if(i.saved>=T&&T>0)return `<span class="gst ok">${t('gsDone')}</span>`;if(i.wait)return `<span class="gst mid">${t('gsWait')}</span>`;
+  if(!i.path)return '';return i.path.diff>tol?`<span class="gst ok">${t('gsAhead',fmt(i.path.diff))}</span>`:i.path.diff<-tol?`<span class="gst bad">${t('gsBehind',fmt(-i.path.diff))}</span>`:`<span class="gst ok">${t('gsOn')}</span>`}
+function renderGRep(){const el=$('gvRep'),gs=S.set.goals||[];if(PRIV){el.innerHTML=lockCard();return}
+  if(!gs.length){el.innerHTML=`<p class="empty">${t('goalsEmpty')}</p>`;return}
+  const A=S.lastA||analyzeGoals(),R=gs.map((g,k)=>({g,k,r:A.res[g.id],i:goalInfo(g),col:COLORS[k%COLORS.length]})),today=ymd(new Date());
+  /* health */
+  const SW={done:1,ok:1,maxok:.95,nodate:.85,close:.7,no:.4,nofund:.2,late:.1};let sum=0,n=0,good=0,warn=0;
+  for(const x of R){const st=x.r.st;if(SW[st]===undefined)continue;let w=SW[st];if(st!=='done'&&x.i.path&&x.i.path.exp>0)w=(w+Math.min(1,x.i.saved/x.i.path.exp))/2;sum+=w;n++;if(w>=.85)good++;else warn++}
+  const allDone=R.every(x=>x.r.st==='done'),sc=n?Math.round(sum/n*100):100,lab=allDone?t('ghAllDone'):sc>=85?t('ghGood'):sc>=60?t('ghMid'):t('ghBad');
+  let h=`<div class="ghero ghc"><div class="gh1" style="justify-content:flex-start;gap:14px">${svgRing(84,sc/100,'#fff',sc,'rgba(255,255,255,.2)','#fff',9,22)}<div><small>${t('ghHealth')}</small><b>${lab}</b><span>${t('ghCnt2',good,warn)}</span></div></div></div>`;
+  /* coverage */
+  const act=R.filter(x=>x.r.need!=null&&x.r.rem>0&&!x.r.wait&&x.r.need>0),needT=sumBy(act,x=>x.r.need),plan=A.svPlan,sca=Math.max(needT,plan)||1;
+  h+=`<div class="gcard"><h3>${t('cvT')}</h3><small>${t('cvS')}</small>`;
+  if(act.length){h+=`<div class="cvw"><div class="cvb">${act.map(x=>`<i style="width:${x.r.need/sca*100}%;background:${x.col}" data-tip="${esc(t('cvTip',x.g.name,fmt(x.r.need)))}"></i>`).join('')}${plan>needT?`<i style="flex:1;background:var(--line)" data-tip="${esc(t('cvFree'))}: ${fmt(plan-needT)}"></i>`:''}</div>${needT>plan&&plan>0?`<span class="cvm" style="inset-inline-start:${plan/sca*100}%"></span>`:''}</div>
+    <div class="cvl"><span>${t('cvNeed',fmt(needT))}</span><span>${t('cvPlan',fmt(plan))}</span></div>
+    <div class="cvs ${needT<=plan*1.001?'ok':'over'}">${needT<=plan*1.001?(plan-needT>=1?t('cvOk',fmt(plan-needT)):t('cvOk0')):t('cvShort',fmt(needT-plan))}</div>`}
+  else h+=`<p class="gnote2">${t('gaNoDated')}</p>`;h+='</div>';
+  /* timeline */
+  const rows=R.filter(x=>x.r.st!=='done').map(x=>({...x,dd:x.r.wait?null:x.i.stg.date||x.g.date||null,eta:x.r.eta}));
+  const dated=rows.filter(x=>x.dd||x.r.wait);
+  h+=`<div class="gcard gtl"><h3>${t('tlT')}</h3><small>${t('tlS')}</small>`;
+  if(dated.length){const t0=new Date(),y0=t0.getFullYear(),lim=y0+25;let ymax=y0+2;
+    for(const x of dated){if(x.dd)ymax=Math.max(ymax,parse(x.dd).getFullYear()+1);if(x.eta)ymax=Math.max(ymax,Math.min(lim,parse(x.eta).getFullYear()+1))}
+    const fy=q=>q.getFullYear()+q.getMonth()/12+(q.getDate()-1)/365,f0=fy(t0),W=340,rh=44,H=dated.length*rh+34,L=10,Rr=W-10,span=ymax+1-f0,X=d=>{const q=typeof d==='string'?parse(d):d;return L+(Rr-L)*Math.min(1,Math.max(0,(fy(q)-f0)/span))};
+    const stp=span<=4?1:span<=10?2:5;let sv=`<svg class="ch" viewBox="0 0 ${W} ${H}" style="height:auto">`;
+    for(let y=y0+1;y<=ymax+1;y+=stp){const x=X(new Date(y,0,1));if(x<L+14)continue;sv+=`<line x1="${x}" x2="${x}" y1="4" y2="${H-22}" stroke="currentColor" stroke-opacity=".08"/><text x="${x}" y="${H-6}" text-anchor="middle">${y}</text>`}
+    const xt=X(t0);sv+=`<line x1="${xt}" x2="${xt}" y1="4" y2="${H-22}" stroke="var(--ink)" stroke-dasharray="3 3"/>`;
+    dated.forEach((x,i)=>{const y=12+i*rh+14;sv+=`<text x="${Rr}" y="${y-5}" text-anchor="end" style="fill:var(--ink);font-weight:700">${esc(x.g.name)}${x.i.stg.n?` · ${x.i.stg.idx+1}/${x.i.stg.n}`:''}</text>`;
+      if(x.r.wait){sv+=`<text x="${xt+4}" y="${y+12}" font-size="12">${esc(t('tlWaitT',x.r.wait.name))}</text>`;return}
+      const xd=X(x.dd),tip=esc(t('tlTip',x.g.name,mLbl(x.dd),x.eta?mLbl(x.eta):'—'));
+      if(x.dd<=today){sv+=`<text x="${xt+4}" y="${y+12}" font-size="12" style="fill:var(--bad)">${t('tlPast')}</text>`;return}
+      sv+=`<rect x="${xt}" y="${y+2}" width="${Math.max(4,xd-xt)}" height="14" rx="7" fill="${x.col}" data-tip="${tip}"/>`;
+      if(x.eta&&mDiff(x.dd,x.eta)>0){const xe=X(x.eta);sv+=`<rect x="${xd}" y="${y+2}" width="${Math.max(4,xe-xd)}" height="14" rx="7" fill="none" stroke="var(--bad)" stroke-width="1.6" stroke-dasharray="4 3" data-tip="${tip}"/>`}
+      if(x.eta)sv+=`<circle cx="${X(x.eta)}" cy="${y+9}" r="6.5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2" data-tip="${tip}"/>`;
+      else sv+=`<text x="${Math.min(xd+6,Rr-40)}" y="${y+14}" font-size="12" style="fill:var(--bad)">${t('tlNoFund')}</text>`});
+    sv+=`<text x="${xt+4}" y="12" font-size="11" style="fill:var(--ink)">${t('tlToday')}</text></svg>`;
+    const late=dated.filter(x=>x.dd&&x.eta&&mDiff(x.dd,x.eta)>0);
+    h+=sv+`<p class="gnote2">${late.length?late.slice(0,2).map(x=>esc(t('tlLate',x.g.name,mLbl(x.eta),mDiff(x.dd,x.eta)))).join('<br>'):t('tlOk')}</p>`}
+  else h+=`<p class="gnote2">${t('tlNone')}</p>`;h+='</div>';
+  /* allocation donut */
+  h+=`<div class="gcard"><h3>${t('dnT')}</h3>`;
+  if(plan>0){const parts=R.filter(x=>x.r.rem>0&&!x.r.wait&&(x.r.pcNow??x.r.pc)>0).map(x=>({n:x.g.name,v:x.r.pcNow??x.r.pc,c:x.col}));const used=sumBy(parts,x=>x.v);if(plan-used>=1)parts.push({n:t('cvFree'),v:plan-used,c:'var(--line)'});
+    const sz=150,r=sz/2-13,C=2*Math.PI*r,c=sz/2,tot=sumBy(parts,x=>x.v)||1;let off=0,d=`<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}">`;
+    for(const x of parts){const Lp=C*x.v/tot;d+=`<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${x.c}" stroke-width="20" stroke-dasharray="${Math.max(0,Lp-(parts.length>1?2.5:0))} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 ${c} ${c})" data-tip="${esc(x.n)}: ${fmt(x.v)}"/>`;off+=Lp}
+    d+=`<text x="${c}" y="${c}" text-anchor="middle" font-size="19" font-weight="800" style="fill:var(--ink)">${fmt(plan)}</text><text x="${c}" y="${c+18}" text-anchor="middle" font-size="11.5" style="fill:var(--mute)">${t('dnC')}</text></svg>`;
+    h+=`<div class="dnw">${d}<div class="dnl">${parts.map(x=>`<span><i style="background:${x.c}"></i>${esc(x.n)}<b class="num">${fmt(x.v)}</b></span>`).join('')}</div></div>`}
+  else h+=`<p class="gnote2">${t('dnNone')}</p>`;
+  el.innerHTML=h+'</div>';
+}
+function gPathPts(g,gs){const pre=g.after&&gs.find(x=>x.id===g.after);const sd=pre&&pre.date&&(!g.created||pre.date>g.created)?pre.date:g.created;if(!sd)return null;
+  const pts=[[sd,g.base!==undefined?+g.base:+g.start||0]];const st=goalStages(g);if(st.length)st.forEach(x=>pts.push([x.date,x.amt]));else if(g.date)pts.push([g.date,+g.target||0]);else return null;return pts}
+function pathAt(pts,d){const q=parse(d);if(q<=parse(pts[0][0]))return pts[0][1];for(let i=1;i<pts.length;i++){const d0=parse(pts[i-1][0]),d1=parse(pts[i][0]);if(q<d1)return pts[i-1][1]+(pts[i][1]-pts[i-1][1])*(q-d0)/((d1-d0)||1)}return pts[pts.length-1][1]}
+function openGD(id){const gs=S.set.goals||[],k=gs.findIndex(g=>g.id===id);if(k<0)return;const g=gs[k],i=goalInfo(g),A=S.lastA||analyzeGoals(),r=A.res[id],col=COLORS[k%COLORS.length],T=+g.target||0;
+  $('gdT').textContent=t('gdTitle');
+  if(PRIV){$('gdBody').innerHTML=lockCard();$('gdDlg').showModal();return}
+  const ents=local.all().filter(e=>e.goal===id&&e.kind!=='inc'),now=new Date(),today=ymd(now),dd=i.stg.date||g.date||null;
+  let h=`<div class="gdh">${svgRing(74,T?i.saved/T:0,col,Math.round((T?i.saved/T:0)*100)+'%','var(--card)','var(--ink)')}<div><b>${esc(g.name)}</b><div class="gamt"><span class="num">${fmt(i.saved)}</span> / ${fmt(T)} ${t('sarU')}</div><div style="margin-top:4px">${gPill(g,i)}</div></div></div>`;
+  h+=`<div class="gd4"><div><small>${t('gdEta')}</small><b>${r.st==='done'?t('gsDone'):r.eta?mLbl(r.eta):'—'}</b></div><div><small>${t('gdDue')}</small><b>${dd?mLbl(dd):'—'}</b></div><div><small>${t('gdShare')}</small><b class="num">${fmt(r.pcNow??r.pc)}</b></div><div><small>${t('gdNeed')}</small><b class="num">${r.need!=null&&r.rem>0?fmt(r.need):'—'}</b></div></div>`;
+  /* path chart (monthly) */
+  const pts=gPathPts(g,gs),first=ents.reduce((a,e)=>e.date<a?e.date:a,g.created||today),s0=new Date(parse(first).getFullYear(),parse(first).getMonth(),1);
+  let endD=dd&&dd>today?parse(dd):new Date(now.getFullYear(),now.getMonth()+6,1);const cap=new Date(now.getFullYear()+12,now.getMonth(),1);if(endD>cap)endD=cap;
+  const NM=Math.max(2,(endD.getFullYear()-s0.getFullYear())*12+endD.getMonth()-s0.getMonth()+1),nowI=(now.getFullYear()-s0.getFullYear())*12+now.getMonth()-s0.getMonth();
+  const me=j=>ymd(new Date(s0.getFullYear(),s0.getMonth()+j+1,0)),base=+g.start||0,act=[],req=[],prj=[];
+  for(let j=0;j<NM;j++){const d=me(j);if(j<nowI)act.push(base+sumBy(ents.filter(e=>e.date<=d),e=>e.amt));else if(j===nowI)act.push(i.saved);req.push(pts?pathAt(pts,d):null)}
+  const rate=(r.pcNow??r.pc)||r.pace||0;for(let j=nowI;j<NM;j++)prj.push(Math.min(T||Infinity,i.saved+rate*(j-nowI)));
+  const W=340,H=200,m={l:44,r:10,t:10,b:24},mx=niceMax(Math.max(T&&dd?Math.min(T,Math.max(...req.filter(v=>v!=null),0)):0,...act,...prj,1)),X=j=>m.l+(W-m.l-m.r)*j/(NM-1),Y=v=>H-m.b-(H-m.t-m.b)*Math.min(v,mx)/mx;
+  let sv=`<svg class="ch" viewBox="0 0 ${W} ${H}" style="height:auto">`;
+  for(let q=0;q<=4;q++){const v=mx*q/4,y=Y(v);sv+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="currentColor" stroke-opacity="${q?.08:.25}"/><text x="${m.l-6}" y="${y+4}" text-anchor="end">${kfmt(v)}</text>`}
+  [[0,'start'],[Math.min(nowI,NM-1),'middle'],[NM-1,'end']].forEach(([j,a],q)=>{if(q===1&&(j<NM*.18||j>NM*.82))return;sv+=`<text x="${X(j)}" y="${H-6}" text-anchor="${a}">${q===1?t('tlToday'):dLbl(me(j),{month:'short',year:'2-digit'})}</text>`});
+  const pl=(arr,off=0)=>arr.map((v,j)=>v==null?null:X(j+off)+','+Y(v)).filter(Boolean).join(' ');
+  if(pts)sv+=`<polyline points="${pl(req)}" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="5 5"/>`;
+  if(prj.length>1)sv+=`<polyline points="${pl(prj,nowI)}" fill="none" stroke="${col}" stroke-opacity=".55" stroke-width="2" stroke-dasharray="3 4"/>`;
+  sv+=`<polygon points="${X(0)},${Y(0)} ${pl(act)} ${X(act.length-1)},${Y(0)}" fill="${col}" fill-opacity=".12"/><polyline points="${pl(act)}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linejoin="round"/>`;
+  act.forEach((v,j)=>{sv+=`<circle cx="${X(j)}" cy="${Y(v)}" r="${j===act.length-1?5:3}" fill="${col}" stroke="var(--card)" stroke-width="1.5" data-tip="${dLbl(me(j),{month:'long',year:'numeric'})}: ${fmt(v)}"/>`});
+  sv+='</svg>';
+  h+=`<div class="gcard"><h3>${t('gdPath')}</h3><small>${t('gdPathS')}</small><div class="legend2"><span><i style="width:10px;height:10px;border-radius:3px;background:${col}"></i>${t('gdAct')}</span><span><i style="width:14px;border-top:2px dashed ${col};opacity:.6"></i>${t('gdProj')}</span>${pts?`<span><i style="width:14px;border-top:2px dashed var(--mute)"></i>${t('gdReq')}</span>`:''}</div>${sv}</div>`;
+  /* monthly deposits per pay period */
+  const per=[];for(let o=-5;o<=0;o++){const q=period(o),mid=new Date((q.sd.getTime()+q.ed.getTime())/2);per.push({v:sumBy(ents.filter(e=>e.date>=q.s&&e.date<=q.e),e=>e.amt),l:mid.toLocaleDateString(LANG==='en'?'en-GB':'ar-SA-u-ca-gregory-nu-latn',{month:'short'})})}
+  const need=r.need!=null&&r.rem>0?r.need:0,bm=niceMax(Math.max(need,...per.map(x=>x.v),1)),bH=160,bm2={l:44,r:10,t:12,b:24},bw=(W-bm2.l-bm2.r)/6,BY=v=>bH-bm2.b-(bH-bm2.t-bm2.b)*v/bm;
+  let bs=`<svg class="ch" viewBox="0 0 ${W} ${bH}" style="height:auto">`;
+  for(let q=0;q<=4;q++){const v=bm*q/4,y=BY(v);bs+=`<line x1="${bm2.l}" x2="${W-bm2.r}" y1="${y}" y2="${y}" stroke="currentColor" stroke-opacity="${q?.08:.25}"/><text x="${bm2.l-6}" y="${y+4}" text-anchor="end">${kfmt(v)}</text>`}
+  per.forEach((x,j)=>{const cx=bm2.l+bw*(j+.5),w=bw*.56,y=BY(x.v);bs+=`<rect x="${cx-w/2}" y="${y}" width="${w}" height="${Math.max(0,BY(0)-y)}" rx="4" fill="${col}" data-tip="${x.l}: ${fmt(x.v)}"/><text x="${cx}" y="${bH-6}" text-anchor="middle">${x.l}</text>`});
+  if(need){const y=BY(need);bs+=`<line x1="${bm2.l}" x2="${W-bm2.r}" y1="${y}" y2="${y}" stroke="var(--em)" stroke-width="1.6" stroke-dasharray="5 4"/><text x="${W-bm2.r}" y="${y-5}" text-anchor="end" style="fill:var(--em);font-weight:700">${t('gdNeedL',fmt(need))}</text>`}
+  h+=`<div class="gcard"><h3>${t('gdBars')}</h3><small>${t('gdBarsS')}</small>${bs}</svg></div>`;
+  if(ents.length<3)h+=`<p class="gnote2">${t('gdFew')}</p>`;
+  h+=`<button class="btn em" data-eg="${esc(id)}">${t('gdEdit')}</button>${g.mv?`<button class="btn ghost" data-eg="${esc(id)}" data-gmv="1">${t('mvUpd')}</button>`:''}`;
+  $('gdBody').innerHTML=h;$('gdDlg').showModal()}
+$('gdX').onclick=()=>closeSheet($('gdDlg'));
 
 function renderLog(){
   const q=$('q').value.trim().toLowerCase();
@@ -1544,7 +1665,9 @@ document.addEventListener('click',ev=>{
   else if(d.fc){F.cat=d.fc;F.sub='';F.goal=autoGoal();drawF()}
   else if(d.fs){F.sub=F.sub===d.fs?'':d.fs;F.goal=autoGoal();drawF()}
   else if(d.fg!==undefined){F.goal=d.fg;drawF()}
-  else if(d.eg){openGoal((S.set.goals||[]).find(g=>g.id===d.eg));if(d.gmv)setTimeout(()=>{$('gsM').open=true;$('gMv').scrollIntoView({block:'center'});$('gMv').focus()},350);if(d.gfocus)setTimeout(()=>{$('gsL').open=true;$('gMonthly').scrollIntoView({block:'center'});$('gMonthly').focus()},350)}
+  else if(d.gv){setGV(d.gv)}
+  else if(d.gd){openGD(d.gd)}
+  else if(d.eg){if($('gdDlg').open)closeSheet($('gdDlg'));openGoal((S.set.goals||[]).find(g=>g.id===d.eg));if(d.gmv)setTimeout(()=>{$('gsM').open=true;$('gMv').scrollIntoView({block:'center'});$('gMv').focus()},350);if(d.gfocus)setTimeout(()=>{$('gsL').open=true;$('gMonthly').scrollIntoView({block:'center'});$('gMonthly').focus()},350)}
   else if(d.rm){draftCats.splice(+d.rm,1);renderPlan()}
   else if(d.preset){draftCats=mkCats(d.preset);renderPlan();$('pTpl').open=false;flash()}
   else if(d.th)setTheme(d.th);
@@ -1772,7 +1895,7 @@ $('sgAct').onclick=e=>{if(!e.currentTarget.dataset.form)return;e.preventDefault(
 $('syOff').onclick=()=>{if(!confirm(t('syOffQ')))return;localStorage.removeItem('mz.sync');localStorage.removeItem('mz.syncDirty');syShow();toast(t('syOffT'))};
 
 /* sheet gestures */
-for(const d of [$('dlg'),$('gdlg'),$('hdlg'),$('sgDlg')]){
+for(const d of [$('dlg'),$('gdlg'),$('hdlg'),$('sgDlg'),$('gdDlg')]){
   d.addEventListener('click',e=>{if(e.target===d)closeSheet(d)});
   d.addEventListener('cancel',e=>{e.preventDefault();closeSheet(d)});
   const sh=d.querySelector('.sheet');let y0=null,dy=0;
@@ -1840,7 +1963,7 @@ $('demoBtn').onclick=async()=>{
   localStorage.setItem('mz.demo','true');if(!ls.get('mz.tourSeen',false))localStorage.setItem('mz.tourGo','true');location.reload()};
 $('dbExit').onclick=()=>$('demoBtn').click();
 const TOUR=[['home',null],['home','#mons'],['home','.segw'],['home','.hero'],['home','.stat3'],['home','#weekBox'],['home','#catList'],['home','#goalMini'],['home','#fab'],['home','#eyeBtn'],
-  ['home','#rMode','dash'],['home','#dK','dash'],['log','#logList'],['plan','#v-plan .gsec.open'],['plan','.alloc'],['plan','#pList'],['goals','#gHero'],['goals','#goalList .gc'],['goals','#v-goals .gat'],['set','#prvGrp'],['set','#dataGrp'],['set','#syncGrp'],['home',null]];
+  ['home','#rMode','dash'],['home','#dK','dash'],['log','#logList'],['plan','#v-plan .gsec.open'],['plan','.alloc'],['plan','#pList'],['goals','#gHero'],['goals','#goalList .gc'],['goals','#v-goals .gat'],['goals','#gSeg'],['goals','#gvRep .ghc','rep'],['goals','#gvRep .gtl','rep'],['set','#prvGrp'],['set','#dataGrp'],['set','#syncGrp'],['home',null]];
 const TT={ar:[['هلا فيك 👋','هذي جولة سريعة تشرح لك التطبيق خانة خانة. الأرقام اللي بتشوفها وهمية للتعلّم، فجرّب براحتك. اضغط «التالي».'],
  ['الشهور','كل شهر هنا يمثل فترة راتب: من يوم نزول الراتب لين اليوم اللي قبل الراتب الجاي. اضغط على أي شهر وتشوف أرقامه.'],
  ['الملخص والتقرير','«الملخص» يعطيك وضعك الحين بنظرة وحدة، و«التقرير» يعطيك التفاصيل والرسوم أسبوعي وشهري وسنوي. وتقدر تسحب يمين ويسار للتنقل بينهم.'],
@@ -1858,8 +1981,11 @@ const TT={ar:[['هلا فيك 👋','هذي جولة سريعة تشرح لك ا
  ['توزيع الراتب','هذا الشريط يبين كيف راتبك موزع على الأقسام، وكم باقي ما وزعته. الهدف إن كل ريال يكون له مكان.'],
  ['أقسام الخطة','كل قسم تحدده بمبلغ أو نسبة وتختار نوعه: «حد صرف» للمصاريف، و«ادخار» للأهداف والاستثمار، و«صندوق سنوي» للمصاريف اللي تجي مرة بالسنة مثل السفر والتأمين، ويتجمع لها شهريًا. اضغط على أي قسم لتعديله.'],
  ['ملخص الأهداف','هنا مجموع اللي جمعته لكل أهدافك من المبلغ المستهدف، والدائرة تبين النسبة. وتحتها كم هدف عندك وكم تحتاج تحط لها شهريًا، وإذا شغّلت التحليل يقولك هل خطتك تكفي.'],
- ['بطاقة الهدف','كل هدف له دائرة بلونه تبين نسبة الإنجاز، وجنب اسمه حالة: متقدم أو متأخر عن المسار وبكم. وتحت: الباقي، وكم تحتاج شهريًا، والموعد، والمرحلة الحالية إذا قسمته مراحل. ومن «التفاصيل والتعديل» تعدل المبلغ والموعد والقسم المرتبط.'],
+ ['بطاقة الهدف','كل هدف له دائرة بلونه تبين نسبة الإنجاز، وجنب اسمه حالة: متقدم أو متأخر عن المسار وبكم. وتحت: الباقي، وكم تحتاج شهريًا، والموعد، والمرحلة الحالية إذا قسمته مراحل. واضغط «التفاصيل والتعديل» تفتح صفحة الهدف: رسم تقدمه مقابل المسار، وإيداعاتك الشهرية، ومتى بتوصل، ومنها تعدله.'],
  ['تحليل الأهداف','شغّل هذا الزر ويقارن التطبيق بين اللي تحتاجه أهدافك شهريًا واللي مخصص للادخار في خطتك، ويقولك إذا فيه نقص أو مبلغ غير مخصص.'],
+ ['أهدافي والتقرير','فوق تتنقل بين «أهدافي» و«التقرير». التقرير يعطيك صورة كاملة عن أهدافك بالرسوم.'],
+ ['صحة أهدافك','رقم من 100 يلخص وضع أهدافك: هل هي ماشية على المسار، وهل خطتك تكفيها. وتحته «هل خطتك تكفي؟» يقارن اللي تحتاجه أهدافك شهريًا باللي مخصص للادخار في خطتك.'],
+ ['متى توصل لكل هدف؟','كل هدف شريط لين موعده، والدائرة متى بتوصل بحصتك الشهرية الحالية. إذا الدائرة بعد نهاية الشريط يعني بتتأخر، ويطلع الجزء المتأخر بخط أحمر. وتحته توزيع ادخارك الشهري على الأهداف.'],
  ['وضع التجربة','من هنا تدخل وضع التجربة وتجرّب التطبيق ببيانات وهمية بدون ما تأثر على بياناتك، وتعيد هالجولة متى ما بغيت.'],
  ['النسخ الاحتياطي','بياناتك محفوظة على جوالك بس. خذ نسخة احتياطية كل فترة واحفظها في «الملفات»، وتقدر ترجعها أو تستورد خطة كاملة.'],
  ['المزامنة المشفرة','اختيارية: تحفظ نسخة مشفرة من بياناتك تلقائيًا في مستودع GitHub خاص فيك، وتسترجعها لو غيرت جوالك أو انحذف التطبيق. تنشفر بكلمة سرك قبل ما تطلع من جوالك، وتقدر تغير كلمة السر من نفس المكان. ولو تبي تفعّلها، اضغط «كيف أفعّل المزامنة؟» ويشرح لك خطوة بخطوة بالصور. ومطفية في وضع التجربة.'],
@@ -1881,19 +2007,23 @@ const TT={ar:[['هلا فيك 👋','هذي جولة سريعة تشرح لك ا
  ['Salary split','This bar shows how your salary is split and what’s still unassigned. Give every riyal a job.'],
  ['Plan categories','Set each category by amount or percent and pick its type: Spending limit, Saving for goals and investing, or Annual fund for yearly costs like travel and insurance, which builds up monthly. Tap a category to edit it.'],
  ['Goals summary','Total saved across all goals out of the total target, with the ring showing progress. Below it: how many goals you have and the monthly amount they need, and with the check on, whether your plan covers them.'],
- ['Goal card','Each goal has a ring in its own color and a status next to its name: ahead or behind pace, and by how much. Below: what’s left, the monthly amount needed, the due date and the current stage if it has stages. Tap “Details & edit” to change the target, date or linked category.'],
+ ['Goal card','Each goal has a ring in its own color and a status next to its name: ahead or behind pace, and by how much. Below: what’s left, the monthly amount needed, the due date and the current stage if it has stages. Tap “Details & edit” to open the goal’s page: progress vs the required path, your monthly deposits and when you’ll get there, with editing from there.'],
  ['Goal check','Turn this on and the app compares what your goals need each month with what your plan sets aside for saving, and tells you if you’re short or have money unassigned.'],
+ ['Goals & report','Switch between “My goals” and “Report” at the top. The report gives you the full picture of your goals in charts.'],
+ ['Goal health','A score out of 100 that sums up your goals: are they on pace, and does your plan cover them. Below it, “Does your plan cover it?” compares what your goals need each month with what your plan sets aside for saving.'],
+ ['When will you reach each goal?','Each goal is a bar to its due date, and the circle shows when you’ll get there at your current monthly share. If the circle is past the bar, you’ll be late, and the late part shows as a red dashed line. Below it: how your monthly saving is split across goals.'],
  ['Demo mode','Try the app with sample data without touching your own, and replay this tour anytime.'],
  ['Backup','Your data lives only on your phone. Save a backup to Files now and then; you can restore it or import a full plan.'],
  ['Encrypted sync','Optional: keep an encrypted copy of your data in your own private GitHub repository, updated automatically, and restore it if you change phones or delete the app. It’s encrypted with your password before it leaves your phone, you can change the password here too. To set it up, tap “How do I set up sync?” for a step-by-step guide with pictures. It’s off in demo mode.'],
  ['All set! 🎉','Try logging a transaction with the + button and explore. When you’re done, go to Settings and tap “Exit demo mode”.']]};
 let TI=-1,TD=1;
 function tourStart(){TI=-1;TD=1;$('tour').hidden=false;tourGo(0)}
-function tourEnd(){$('tour').hidden=true;TI=-1;ls.set('mz.tourSeen',true);markHV('sum');go('home')}
+function tourEnd(){$('tour').hidden=true;TI=-1;ls.set('mz.tourSeen',true);setGV('list');markHV('sum');go('home')}
 async function tourGo(i){
   if(i<0)i=0;if(i>=TOUR.length)return tourEnd();TD=i>=TI?1:-1;TI=i;
   const [v,sel,hv]=TOUR[i];if(S.view!==v)go(v);
   if(v==='home'){const w=hv||'sum';if(S.hv!==w){setHV(w);await new Promise(r=>setTimeout(r,450))}}
+  if(v==='goals'){const w=hv||'list';if(S.gv!==w){setGV(w);await new Promise(r=>setTimeout(r,250))}}
   await new Promise(r=>setTimeout(r,v===S._tv?60:260));S._tv=v;
   const el=sel&&document.querySelector(sel);
   if(sel&&(!el||!el.getClientRects().length||(!el.offsetHeight&&!el.offsetWidth)))return tourGo(i+TD);
