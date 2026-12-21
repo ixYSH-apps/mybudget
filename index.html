@@ -317,6 +317,20 @@ details.gsec.pedit[open]{border-color:var(--line)}
 .gm .track{margin-top:0;font-size:13px}
 .sform{padding:12px 14px 14px;display:grid;gap:10px;border-top:1px solid var(--line)}.sform #syIn,.sform #syChg{display:grid;gap:10px}.sform [hidden]{display:none!important}.sform label{display:grid;gap:4px;font-size:13px;color:var(--mute)}.sform input,.sform select{background:var(--bg)}.sform .btn{width:100%}
 #syncSt.err{color:var(--bad)}#syncSt.ok{color:var(--em)}
+.sgill{background:var(--card);border-radius:16px;padding:14px;margin:8px 0 12px;min-height:200px;display:grid;place-items:center}
+#sgDlg h4{margin:0 0 6px;font-size:18px}#sgDlg p{margin:0;font-size:15px;line-height:1.75}#sgDlg p b{font-weight:700;unicode-bidi:isolate}#sgDlg code{direction:ltr;unicode-bidi:isolate;white-space:nowrap;background:var(--card);padding:1px 6px;border-radius:6px;font-size:13px}
+.sgact{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:12px;text-decoration:none}.sgact[hidden]{display:none}
+.mk{width:100%;max-width:330px;background:#fff;color:#1f2328;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.14);overflow:hidden;font:13px/1.4 -apple-system,system-ui,sans-serif;direction:ltr;text-align:left}
+.mk .ub{background:#eef0f2;padding:6px 10px;font-size:11px;color:#57606a}.mk .bd{padding:11px 12px;display:grid;gap:7px}
+.mk .tt{font-weight:700;font-size:14px}.mk .lb{font-size:11.5px;font-weight:600}.mk .in{border:1px solid #d0d7de;border-radius:6px;padding:5px 8px;font-size:12px;background:#fff}
+.mk .rd{display:flex;gap:7px;align-items:center;font-size:12px}.mk .rd i{flex:none;width:12px;height:12px;border-radius:50%;border:1.5px solid #8c959f}.mk .rd.on i{border:4px solid #0969da}
+.mk .gb{background:#1f883d;color:#fff;border-radius:6px;padding:6px 11px;font-weight:600;font-size:12px;justify-self:start}
+.mk .pr{display:flex;justify-content:space-between;align-items:center;border:1px solid #d0d7de;border-radius:6px;padding:6px 8px;font-size:12px}.mk .pr b{font-weight:600}
+.mk .tk{font-family:ui-monospace,monospace;font-size:11.5px;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px;padding:6px 8px;display:flex;justify-content:space-between}
+.mk .wn{background:#fff8c5;border:1px solid #d4a72c66;border-radius:6px;padding:5px 8px;font-size:11px}.mk .ch{display:inline-block;background:#ddf4ff;color:#0969da;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:600}
+.mk .hl{outline:2.5px solid #f0a030;outline-offset:2px;border-radius:6px;animation:hlp 1.4s infinite}@keyframes hlp{50%{outline-color:rgba(240,160,48,.2)}}
+.mk.app{direction:rtl;text-align:right;font-family:inherit;background:var(--bg);color:var(--ink)}.mk.app .in{background:var(--card);border-color:var(--line);color:var(--ink)}.mk.app .lb{color:var(--mute);font-weight:500}.mk.app .gb{background:var(--em);justify-self:stretch;text-align:center}
+.sgflow{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;font-size:12.5px;color:var(--mute)}.sgflow b{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:var(--bg);font-size:26px;margin:0 auto 5px;box-shadow:0 2px 8px rgba(0,0,0,.08)}.sgflow i{font-style:normal;font-size:18px;color:var(--em)}
 .day .fut{color:var(--warn);font-weight:700}
 .gnote{font-size:13px;color:var(--mute);margin:6px 4px 0}
 .rbar{display:grid;gap:10px;margin-bottom:12px}
@@ -541,6 +555,7 @@ svg .pt{transform-box:fill-box;transform-origin:center;animation:pop .3s .8s bot
           <button class="btn em" id="syPwSave" data-t="syPwSave"></button></div>
           <button class="btn ghost" id="syOff" data-t="syOff" style="color:var(--bad)"></button>
         </div>
+        <button class="srow" id="syHelp"><span class="ri" style="background:var(--s2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5h.01"/></svg></span><span class="rl"><span data-t="sgRow"></span><small data-t="sgRowS"></small></span><span class="chev">›</span></button>
       </div>
       <p class="gnote" data-t="syncNote"></p>
 
@@ -635,6 +650,13 @@ svg .pt{transform-box:fill-box;transform-origin:center;animation:pop .3s .8s bot
   <div class="acts" id="gDelW" hidden><button type="button" class="btn bad" id="gDel" data-t="delGoal">حذف الهدف</button></div>
 </form></dialog>
 
+<dialog id="sgDlg"><div class="sheet"><div class="grab" aria-hidden="true"></div>
+  <h3><span data-t="sgTitle"></span><button type="button" class="x" id="sgX" data-ta="close">×</button></h3>
+  <div class="tstep" id="sgStep"></div><div class="sgill" id="sgIll"></div><h4 id="sgH"></h4><p id="sgP"></p>
+  <a class="btn ghost sgact" id="sgAct" target="_blank" rel="noopener"></a>
+  <div class="tbar"><i id="sgBar"></i></div>
+  <div class="tacts"><span></span><button type="button" class="btn sm ghost" id="sgPrev" data-t="sgPrev"></button><button type="button" class="btn sm em" id="sgNext"></button></div>
+</div></dialog>
 <dialog id="hdlg"><div class="sheet"><div class="grab" aria-hidden="true"></div>
   <h3><span data-t="plImp">استيراد خطة</span><button type="button" class="x" id="hX" data-ta="close">×</button></h3>
   <div class="hb2" id="hBody"></div>
@@ -749,7 +771,7 @@ weeklyRem:['التذكير الأسبوعي','Weekly reminder'],remDay:['يوم 
 icsNote:['يضيف حدثين متكررين بتنبيه: مراجعة أسبوعية لتسجيل العمليات، وتذكير يوم الراتب لتوزيعه حسب الخطة. افتح الملف بعد تنزيله واختر "إضافة الكل".','Adds two repeating events with alerts: a weekly review to add transactions, and a payday reminder to split your salary. Open the file and choose "Add All".'],
 icsManual:['ما نزل الملف؟ أضفه يدويًا','File didn\'t download? Add it manually'],icsManualTxt:['افتح تطبيق التذكيرات في الآيفون ← تذكير جديد "سجّل عمليات الأسبوع" ← التاريخ والوقت ← التكرار: أسبوعيًا. أو انسخ نص الملف التالي:','Open the Reminders app → new reminder "Add this week\'s transactions" → date & time → repeat weekly. Or copy the file text below:'],
 copy:['نسخ','Copy'],myData:['بياناتي','My data'],dataLocal:['بياناتك محفوظة على هذا الجوال فقط ولا تُرسل لأي مكان، إلا إذا فعّلت المزامنة المشفرة بنفسك.','Your data is stored on this phone only and is never sent anywhere, unless you turn on encrypted sync yourself.'],
-syncG:['المزامنة المشفرة','Encrypted sync'],futTag:['فترة الراتب الجاية','next pay period'],syncT:['المزامنة المشفرة','Encrypted sync'],syOffS:['مطفية · بياناتك في جوالك فقط','Off · your data stays on this phone'],syOkS:['مفعّلة · آخر مزامنة {0}','On · last synced {0}'],syWaitS:['مفعّلة · بانتظار أول مزامنة','On · waiting for first sync'],syErrS:['مفعّلة · تعذرت آخر مزامنة: {0}','On · last sync failed: {0}'],syDemoS:['غير متاحة في وضع التجربة','Not available in demo mode'],
+syncG:['المزامنة المشفرة','Encrypted sync'],futTag:['فترة الراتب الجاية','next pay period'],sgRow:['كيف أفعّل المزامنة؟','How do I set up sync?'],sgRowS:['شرح بالخطوات والصور، 5 دقايق','Step-by-step with pictures, 5 minutes'],sgTitle:['تفعيل المزامنة المشفرة','Set up encrypted sync'],sgStep:['الخطوة {0} من {1}','Step {0} of {1}'],sgPrev:['السابق','Back'],sgNext:['التالي','Next'],sgDone:['تم','Done'],sgF1:['جوالك','Your phone'],sgF2:['تشفير بكلمة سرك','Encrypted with your password'],sgF3:['مستودعك الخاص','Your private repo'],sgNow:['قبل لحظات','just now'],syncT:['المزامنة المشفرة','Encrypted sync'],syOffS:['مطفية · بياناتك في جوالك فقط','Off · your data stays on this phone'],syOkS:['مفعّلة · آخر مزامنة {0}','On · last synced {0}'],syWaitS:['مفعّلة · بانتظار أول مزامنة','On · waiting for first sync'],syErrS:['مفعّلة · تعذرت آخر مزامنة: {0}','On · last sync failed: {0}'],syDemoS:['غير متاحة في وضع التجربة','Not available in demo mode'],
 syRepo:['المستودع الخاص (owner/repo)','Private repository (owner/repo)'],syTok:['مفتاح GitHub (token)','GitHub token'],syPw:['كلمة سر التشفير (8 أحرف أو أكثر)','Encryption password (8+ characters)'],syPw2:['أعد كلمة السر','Repeat the password'],
 syOn:['تفعيل المزامنة','Turn on sync'],syNow:['زامن الحين','Sync now'],syRest:['استرجاع من المزامنة','Restore from sync'],syRest2:['استرجع النسخة المختارة','Restore selected copy'],syOff:['إيقاف المزامنة','Turn off sync'],
 syLatest:['آخر نسخة','Latest copy'],syPwChg:['تغيير كلمة السر','Change password'],syPwCur:['كلمة السر الحالية','Current password'],syPwNew:['كلمة السر الجديدة (8 أحرف أو أكثر)','New password (8+ characters)'],syPwSave:['حفظ كلمة السر الجديدة','Save new password'],
@@ -786,7 +808,7 @@ copied:['تم النسخ','Copied'],copyFail:['تعذر النسخ','Could not c
 bkSaved:['اختر "حفظ في الملفات" أو iCloud','Choose "Save to Files" or iCloud'],bkFail:['تعذر الحفظ','Could not save'],bkConfirm:['استرجاع النسخة ({0} عملية) سيستبدل البيانات الحالية. متأكد؟','Restoring this backup ({0} transactions) will replace your current data. Continue?'],restored:['تم الاسترجاع ✓','Restored ✓'],badFile:['الملف غير صالح','Invalid file'],
 remWeekly:['ميزانيتي: سجّل عمليات الأسبوع','My Budget: add this week\'s transactions'],remWeeklyD:['افتح ميزانيتي وسجّل كل مصروفاتك وتحويلاتك للأسبوع وشوف التزامك بالخطة.','Open My Budget, add this week\'s expenses and transfers and check your plan.'],
 remPay:['ميزانيتي: نزل الراتب - وزّعه حسب الخطة','My Budget: payday - split your salary'],remPayD:['حوّل مبالغ الادخار والاستثمار أول شي وسجّلها في ميزانيتي.','Move your savings and investments first and log them in My Budget.'],
-csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 27 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 27 · © 2026 ixYSH-apps · All rights reserved']
+csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 28 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 28 · © 2026 ixYSH-apps · All rights reserved']
 };
 const NM={'الالتزامات الثابتة':'Fixed commitments','المصروف الشهري':'Monthly spending','الادخار':'Savings','الاستثمار':'Investing','العائلة والعطاء':'Family & giving','الاحتياجات':'Needs','الرغبات':'Wants','الادخار والاستثمار':'Saving & investing','قسم جديد':'New category',
 'إيجار':'Rent','أقساط':'Installments','فواتير':'Bills','اشتراكات':'Subscriptions','جوال وإنترنت':'Phone & internet','مطاعم':'Restaurants','بنزين':'Fuel','ترفيه':'Entertainment','بقالة':'Groceries','تسوق':'Shopping','قهوة':'Coffee','سفر':'Travel',
@@ -1707,10 +1729,50 @@ $('syPwBtn').onclick=()=>{const x=$('syChg');x.hidden=!x.hidden;['syCur','syNew'
 $('syPwSave').onclick=async()=>{const c=syCfg();if(!c?.on)return;if($('syCur').value!==c.pw)return toast(t('syWrongCur'));const n=$('syNew').value;
   if(n.length<8)return toast(t('syShortPw'));if(n!==$('syNew2').value)return toast(t('syPwMis'));
   localStorage.setItem('mz.sync',JSON.stringify({...c,pw:n}));['syCur','syNew','syNew2'].forEach(i=>$(i).value='');$('syChg').hidden=true;await syRun();const e=syCfg().err;toast(e?t('syErrS',e):t('syPwDone'))};
+/* sync setup guide */
+const mkU=u=>`<div class="ub">🔒 ${u}</div>`;
+const SG=[
+ {ill:()=>`<div class="sgflow"><div><b>📱</b>${t('sgF1')}</div><i>←</i><div><b>🔒</b>${t('sgF2')}</div><i>←</i><div><b>☁️</b>${t('sgF3')}</div></div>`},
+ {a:'https://github.com/signup',ill:()=>`<div class="mk">${mkU('github.com/signup')}<div class="bd"><div class="tt">Create your free account</div><div class="lb">Email</div><div class="in">you@example.com</div><div class="lb">Password</div><div class="in">••••••••••</div><div class="lb">Username</div><div class="in">your-name</div><div class="gb hl">Continue</div></div></div>`},
+ {a:'https://github.com/new?name=mybudget-data&visibility=private',ill:()=>`<div class="mk">${mkU('github.com/new')}<div class="bd"><div class="tt">Create a new repository</div><div class="lb">Repository name</div><div class="in">mybudget-data</div><div class="rd"><i></i>Public</div><div class="rd on hl"><i></i><b>Private</b></div><div class="gb hl">Create repository</div></div></div>`},
+ {a:'https://github.com/settings/personal-access-tokens/new',ill:()=>`<div class="mk">${mkU('github.com/settings/personal-access-tokens/new')}<div class="bd"><div class="tt">New fine-grained personal access token</div><div class="lb">Token name</div><div class="in">budget-sync</div><div class="lb">Expiration</div><div class="in hl">366 days ▾</div><div class="lb">Repository access</div><div class="rd"><i></i>All repositories</div><div class="rd on hl"><i></i>Only select repositories</div><div><span class="ch">🔒 mybudget-data</span></div></div></div>`},
+ {ill:()=>`<div class="mk">${mkU('github.com/settings/personal-access-tokens/new')}<div class="bd"><div class="pr" style="border:0;padding:0"><b class="tt">Permissions</b><span class="in hl" style="padding:1px 9px;font-size:15px">+</span></div><div class="pr hl"><b>Contents</b><span>Read and write ▾</span></div><div class="pr"><b>Metadata</b><span style="color:#57606a">Read-only</span></div><div class="gb">Generate token</div></div></div>`},
+ {ill:()=>`<div class="mk">${mkU('github.com/settings/personal-access-tokens')}<div class="bd"><div class="wn">Make sure to copy your token now. You won’t be able to see it again!</div><div class="tk hl"><span>github_pat_11A…xY9</span><span>⧉</span></div></div></div>`},
+ {a:'form',ill:()=>`<div class="mk app"><div class="bd"><div class="lb">${t('syRepo')}</div><div class="in" dir="ltr" style="text-align:left">your-name/mybudget-data</div><div class="lb">${t('syTok')}</div><div class="in">••••••••••••</div><div class="lb">${t('syPw')}</div><div class="in">••••••••</div><div class="gb hl">${t('syOn')}</div></div></div>`},
+ {ill:()=>`<div class="mk app"><div class="bd" style="gap:4px"><b style="font-size:15px">${t('syncT')}</b><span style="color:var(--em);font-size:13px">${t('syOkS',t('sgNow'))}</span></div></div>`}];
+const SGT={ar:[
+ ['وش هي المزامنة؟','تحفظ نسخة <b>مشفرة</b> من بياناتك في مستودع GitHub <b>خاص فيك</b>، وتتحدث تلقائيًا بعد كل تعديل، وتسترجعها لو غيرت جوالك أو انحذف التطبيق. تحتاج حساب GitHub مجاني و5 دقايق. سوّ الخطوات من <b>Safari</b>، مو من تطبيق GitHub.'],
+ ['حساب GitHub','إذا ما عندك حساب سوّ واحد مجاني بإيميلك. وإذا عندك حساب، تخطّ هالخطوة.','افتح صفحة التسجيل ↗'],
+ ['سوّ مستودع خاص','المستودع هو المكان اللي تنحفظ فيه نسختك. سمّه <code>mybudget-data</code> واختر <b>Private</b> (خاص)، وهذي أهم نقطة: التطبيق يرفض المستودع العام. بعدها اضغط <b>Create repository</b>.','افتح صفحة المستودع الجديد ↗'],
+ ['سوّ مفتاح وصول','المفتاح يخلي التطبيق يكتب في مستودعك بس. اكتب أي اسم، واختر مدة مثل سنة، وفي <b>Repository access</b> اختر <b>Only select repositories</b> وحدد <code>mybudget-data</code> بس.','افتح صفحة المفتاح ↗'],
+ ['الصلاحية','في نفس الصفحة، تحت <b>Permissions</b>، اضغط <b>+</b> واختر <b>Contents</b>، وغيّرها إلى <b>Read and write</b>. لو انضافت <b>Metadata</b> لحالها خلها. لا تضيف أي صلاحية ثانية.'],
+ ['انسخ المفتاح','اضغط <b>Generate token</b>، وانسخ المفتاح على طول لأنه ما يطلع لك مرة ثانية. لا ترسله لأي أحد.'],
+ ['ارجع للتطبيق','في «المزامنة المشفرة» اكتب المستودع بهالشكل: <code>your-name/mybudget-data</code>، وبدل <code>your-name</code> اكتب اسم حسابك في GitHub. والصق المفتاح، واختر كلمة سر تشفير جديدة ما تستخدمها في أي مكان ثاني. واضغط <b>«تفعيل المزامنة»</b>.','افتح خانات المزامنة'],
+ ['خلاص! 🎉','إذا طلع لك «تفعّلت المزامنة المشفرة ✓» فكل تعديل بيرتفع تلقائيًا. احفظ كلمة سر التشفير في مكان آمن، لأنها لو ضاعت ما أحد يقدر يفك نسختك. ولما ينتهي المفتاح سوّ واحد جديد بنفس الخطوات، وفعّل المزامنة فيه بنفس كلمة السر.']],
+ en:[
+ ['What is sync?','It keeps an <b>encrypted</b> copy of your data in <b>your own private</b> GitHub repository, updated after every change, so you can restore it if you change phones or delete the app. You need a free GitHub account and 5 minutes. Do these steps in <b>Safari</b>, not the GitHub app.'],
+ ['GitHub account','If you don’t have an account, create a free one with your email. If you do, skip this step.','Open sign-up page ↗'],
+ ['Create a private repository','The repository is where your copy is stored. Name it <code>mybudget-data</code> and choose <b>Private</b>. This matters most: the app refuses public repositories. Then tap <b>Create repository</b>.','Open new repository page ↗'],
+ ['Create an access token','The token lets the app write to your repository only. Enter any name, pick an expiration such as one year, and under <b>Repository access</b> choose <b>Only select repositories</b> and select <code>mybudget-data</code> only.','Open token page ↗'],
+ ['Permission','On the same page, under <b>Permissions</b>, tap <b>+</b>, choose <b>Contents</b> and set it to <b>Read and write</b>. If <b>Metadata</b> is added on its own, keep it. Don’t add anything else.'],
+ ['Copy the token','Tap <b>Generate token</b> and copy it right away: it won’t be shown again. Don’t send it to anyone.'],
+ ['Back to the app','In “Encrypted sync”, enter the repository as <code>your-name/mybudget-data</code>, paste the token and choose a new encryption password you don’t use anywhere else. Then tap <b>“Turn on sync”</b>.','Open the sync fields'],
+ ['Done! 🎉','When you see “Encrypted sync is on ✓”, every change uploads automatically. Keep your encryption password somewhere safe: if it’s lost, nobody can decrypt your copy. When the token expires, create a new one the same way and turn sync on with it, using the same password.']]};
+let SGI=0;
+function sgGo(i){SGI=Math.max(0,Math.min(SG.length-1,i));const L=SGT[LANG==='en'?'en':'ar'][SGI],s=SG[SGI],a=$('sgAct');
+  $('sgStep').textContent=t('sgStep',SGI+1,SG.length);$('sgIll').innerHTML=s.ill();$('sgH').textContent=L[0];$('sgP').innerHTML=L[1];
+  a.hidden=!s.a;if(s.a){a.textContent=L[2];if(s.a==='form'){a.removeAttribute('href');a.dataset.form='1'}else{a.href=s.a;delete a.dataset.form}}
+  $('sgBar').style.width=((SGI+1)/SG.length*100)+'%';$('sgPrev').disabled=!SGI;$('sgNext').textContent=SGI===SG.length-1?t('sgDone'):t('sgNext')}
+$('syHelp').onclick=()=>{sgGo(0);$('sgDlg').showModal()};
+$('sgX').onclick=()=>closeSheet($('sgDlg'));
+$('sgPrev').onclick=()=>sgGo(SGI-1);
+$('sgNext').onclick=()=>SGI===SG.length-1?closeSheet($('sgDlg')):sgGo(SGI+1);
+$('sgAct').onclick=e=>{if(!e.currentTarget.dataset.form)return;e.preventDefault();closeSheet($('sgDlg'));if(DEMO)return toast(t('syDemoS'));
+  const f=$('syncForm');f.hidden=false;syShow();setTimeout(()=>{$('syncGrp').scrollIntoView({block:'start',behavior:'smooth'});if(!syCfg()?.on)$('syRepo').focus({preventScroll:true})},300)};
 $('syOff').onclick=()=>{if(!confirm(t('syOffQ')))return;localStorage.removeItem('mz.sync');localStorage.removeItem('mz.syncDirty');syShow();toast(t('syOffT'))};
 
 /* sheet gestures */
-for(const d of [$('dlg'),$('gdlg'),$('hdlg')]){
+for(const d of [$('dlg'),$('gdlg'),$('hdlg'),$('sgDlg')]){
   d.addEventListener('click',e=>{if(e.target===d)closeSheet(d)});
   d.addEventListener('cancel',e=>{e.preventDefault();closeSheet(d)});
   const sh=d.querySelector('.sheet');let y0=null,dy=0;
@@ -1800,7 +1862,7 @@ const TT={ar:[['هلا فيك 👋','هذي جولة سريعة تشرح لك ا
  ['تحليل الأهداف','شغّل هذا الزر ويقارن التطبيق بين اللي تحتاجه أهدافك شهريًا واللي مخصص للادخار في خطتك، ويقولك إذا فيه نقص أو مبلغ غير مخصص.'],
  ['وضع التجربة','من هنا تدخل وضع التجربة وتجرّب التطبيق ببيانات وهمية بدون ما تأثر على بياناتك، وتعيد هالجولة متى ما بغيت.'],
  ['النسخ الاحتياطي','بياناتك محفوظة على جوالك بس. خذ نسخة احتياطية كل فترة واحفظها في «الملفات»، وتقدر ترجعها أو تستورد خطة كاملة.'],
- ['المزامنة المشفرة','اختيارية: تحفظ نسخة مشفرة من بياناتك تلقائيًا في مستودع GitHub خاص فيك، وتسترجعها لو غيرت جوالك أو انحذف التطبيق. تنشفر بكلمة سرك قبل ما تطلع من جوالك، وتقدر تغير كلمة السر من نفس المكان. ومطفية في وضع التجربة.'],
+ ['المزامنة المشفرة','اختيارية: تحفظ نسخة مشفرة من بياناتك تلقائيًا في مستودع GitHub خاص فيك، وتسترجعها لو غيرت جوالك أو انحذف التطبيق. تنشفر بكلمة سرك قبل ما تطلع من جوالك، وتقدر تغير كلمة السر من نفس المكان. ولو تبي تفعّلها، اضغط «كيف أفعّل المزامنة؟» ويشرح لك خطوة بخطوة بالصور. ومطفية في وضع التجربة.'],
  ['جاهز! 🎉','جرّب الحين تسجل عملية من زر +، وتنقل بين الصفحات براحتك. ولما تخلص روح للإعدادات واضغط «إنهاء وضع التجربة».']],
  en:[['Welcome 👋','A quick tour of the app, one part at a time. The numbers are sample data, so try anything. Tap Next.'],
  ['Months','Each month is one salary period, from payday to the day before the next one. Tap a month to see its numbers.'],
@@ -1823,7 +1885,7 @@ const TT={ar:[['هلا فيك 👋','هذي جولة سريعة تشرح لك ا
  ['Goal check','Turn this on and the app compares what your goals need each month with what your plan sets aside for saving, and tells you if you’re short or have money unassigned.'],
  ['Demo mode','Try the app with sample data without touching your own, and replay this tour anytime.'],
  ['Backup','Your data lives only on your phone. Save a backup to Files now and then; you can restore it or import a full plan.'],
- ['Encrypted sync','Optional: keep an encrypted copy of your data in your own private GitHub repository, updated automatically, and restore it if you change phones or delete the app. It’s encrypted with your password before it leaves your phone, you can change the password here too, and it’s off in demo mode.'],
+ ['Encrypted sync','Optional: keep an encrypted copy of your data in your own private GitHub repository, updated automatically, and restore it if you change phones or delete the app. It’s encrypted with your password before it leaves your phone, you can change the password here too. To set it up, tap “How do I set up sync?” for a step-by-step guide with pictures. It’s off in demo mode.'],
  ['All set! 🎉','Try logging a transaction with the + button and explore. When you’re done, go to Settings and tap “Exit demo mode”.']]};
 let TI=-1,TD=1;
 function tourStart(){TI=-1;TD=1;$('tour').hidden=false;tourGo(0)}
