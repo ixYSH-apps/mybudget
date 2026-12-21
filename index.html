@@ -79,6 +79,13 @@ section.v{display:none}section.v.on{display:block}
 .payb{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border-radius:14px;padding:12px 14px;margin:12px 16px 0}
 .payb small{display:block;font-size:13px;color:var(--mute)}
 .payb .num{font-size:21px}
+.qadd{margin:14px 16px 0}.qadd h2{margin:0 0 8px;font-size:15px}
+.qadd .row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 4px}.qadd .row::-webkit-scrollbar{display:none}
+.qadd .row button{flex:none;width:92px;min-height:96px;border:0;background:var(--card);color:var(--ink);border-radius:14px;padding:10px 4px;display:grid;justify-items:center;align-content:center;gap:6px;font:inherit;font-size:13px;line-height:1.25;transition:transform .15s}
+.qadd .row button:active{transform:scale(.94)}
+.qadd .row button span{max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-align:center;overflow-wrap:anywhere;padding:0 4px}
+.qadd .row i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:18px;font-weight:700}
+.qadd .row .nw{background:var(--em);color:#fff;font-weight:700}.qadd .row .nw i{background:rgba(255,255,255,.2)}.qadd .row .nw svg{width:20px;height:20px}
 .payb .pd{text-align:end}.payb .pd b{font-size:15px;font-weight:600}
 .pad{padding:16px}
 .week{background:var(--card);color:var(--ink);padding:16px;margin:12px 16px 0;border-radius:16px;display:grid;gap:6px}
@@ -451,6 +458,7 @@ svg .pt{transform-box:fill-box;transform-origin:center;animation:pop .3s .8s bot
         <div><small data-t="toPay">باقي على الراتب</small><span class="num" id="hDays">0</span></div>
         <div class="pd"><small data-t="nextPay">الراتب الجاي</small><b id="hPayD"></b></div>
       </div>
+      <div class="qadd" id="qAdd"><h2 data-t="qaQuick">سجّل بضغطة</h2><div class="row" id="qRow"></div></div>
     <div id="banners"></div>
     <div class="incbox" id="incBox" hidden></div>
     <div class="pad">
@@ -793,7 +801,7 @@ searchPh:['ابحث في العمليات (مطاعم، بنزين، ادخار�
 salPlan:['الراتب والخطة','Salary & plan'],salary:['الراتب الشهري (ر.س)','Monthly salary (SAR)'],salPh:['مثال 8000','e.g. 8000'],payday:['يوم نزول الراتب','Payday (day of month)'],
 prMine:['خطتي المقترحة','Suggested plan'],pr503020:['قاعدة 50/30/20','50/30/20 rule'],prAggr:['ادخار مرتفع','High savings'],
 amtOrPct:['اكتب المبلغ أو النسبة لكل قسم، والثاني يتحسب تلقائيًا.','Enter an amount or a percentage for each category; the other is calculated automatically.'],
-addCat:['+ قسم جديد','+ New category'],qaAdd:['تسجيل عملية','Add transaction'],qaCat:['إضافة قسم للخطة','Add plan category'],qaGoal:['هدف جديد','New goal'],qaOpen:['إضافة','Add'],savePlan:['حفظ الخطة','Save plan'],newCat:['قسم جديد','New category'],
+addCat:['+ قسم جديد','+ New category'],qaAdd:['تسجيل عملية','Add transaction'],qaQuick:['سجّل بضغطة','Quick add'],qaNew:['عملية جديدة','New'],qaCat:['إضافة قسم للخطة','Add plan category'],qaGoal:['هدف جديد','New goal'],qaOpen:['إضافة','Add'],savePlan:['حفظ الخطة','Save plan'],newCat:['قسم جديد','New category'],
 alloc:['الموزع {0} من {1} ر.س ({2}%)','Allocated {0} of {1} SAR ({2}%)'],allocP:['الموزع {0}%','Allocated {0}%'],allOk:['كل ريال له مكان ✓','Every riyal has a job ✓'],remain:['باقي {0} ر.س ({1}%)','{0} SAR unallocated ({1}%)'],excess:['زيادة {0} ر.س ({1}%)','{0} SAR over ({1}%)'],
 amtSar:['المبلغ (ر.س)','Amount (SAR)'],pct:['النسبة %','Percent %'],salFirst:['أدخل الراتب أولًا','Enter salary first'],catType:['نوع القسم','Category type'],catName:['اسم القسم','Category name'],
 typeSpend:['حد صرف (لا تتجاوزه)','Spending limit (don\'t exceed)'],typeSave:['هدف تحويل (ادخار/استثمار)','Transfer target (save/invest)'],subsL:['التصنيفات (افصل بفاصلة)','Subcategories (comma separated)'],delCat:['حذف القسم','Delete category'],
@@ -847,7 +855,7 @@ copied:['تم النسخ','Copied'],copyFail:['تعذر النسخ','Could not c
 bkSaved:['اختر "حفظ في الملفات" أو iCloud','Choose "Save to Files" or iCloud'],bkFail:['تعذر الحفظ','Could not save'],bkConfirm:['استرجاع النسخة ({0} عملية) سيستبدل البيانات الحالية. متأكد؟','Restoring this backup ({0} transactions) will replace your current data. Continue?'],restored:['تم الاسترجاع ✓','Restored ✓'],badFile:['الملف غير صالح','Invalid file'],
 remWeekly:['ميزانيتي: سجّل عمليات الأسبوع','My Budget: add this week\'s transactions'],remWeeklyD:['افتح ميزانيتي وسجّل كل مصروفاتك وتحويلاتك للأسبوع وشوف التزامك بالخطة.','Open My Budget, add this week\'s expenses and transfers and check your plan.'],
 remPay:['ميزانيتي: نزل الراتب - وزّعه حسب الخطة','My Budget: payday - split your salary'],remPayD:['حوّل مبالغ الادخار والاستثمار أول شي وسجّلها في ميزانيتي.','Move your savings and investments first and log them in My Budget.'],
-csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 32 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 32 · © 2026 ixYSH-apps · All rights reserved']
+csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 33 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 33 · © 2026 ixYSH-apps · All rights reserved']
 };
 const NM={'الالتزامات الثابتة':'Fixed commitments','المصروف الشهري':'Monthly spending','الادخار':'Savings','الاستثمار':'Investing','العائلة والعطاء':'Family & giving','الاحتياجات':'Needs','الرغبات':'Wants','الادخار والاستثمار':'Saving & investing','قسم جديد':'New category',
 'إيجار':'Rent','أقساط':'Installments','فواتير':'Bills','اشتراكات':'Subscriptions','جوال وإنترنت':'Phone & internet','مطاعم':'Restaurants','بنزين':'Fuel','ترفيه':'Entertainment','بقالة':'Groceries','تسوق':'Shopping','قهوة':'Coffee','سفر':'Travel',
@@ -971,6 +979,7 @@ function render(){
   $('hSpentP').textContent=t('spentP',Math.round(spentP*100));
   $('hTimeP').textContent=t('timeP',Math.round(C.tp*100));
   $('hDays').textContent=t('days',Math.max(0,C.daysLeft));
+  renderQAdd();
   $('hPayD').textContent=dLbl(period(S.off+1).s,{weekday:'short',day:'numeric',month:'long'});
 
   const b=[],now=new Date(),since=S.lastTs?Math.floor((now-S.lastTs)/864e5):null;
@@ -1504,14 +1513,24 @@ function autoGoal(){
   const gs=(S.set.goals||[]).filter(g=>g.link&&g.link.cat===F.cat);
   return (gs.find(g=>g.link.sub&&g.link.sub===F.sub)||gs.find(g=>!g.link.sub))?.id||'';
 }
-function openAdd(e,kind){
+const QEMO=[[/بقال|سوبر|تموين|grocer/i,'🛒'],[/قهو|كوفي|coffee/i,'☕'],[/بنزين|وقود|fuel|gas/i,'⛽'],[/مطعم|مطاعم|أكل|اكل|وجب|food|restaur|dining/i,'🍽️'],[/توصيل|deliver/i,'🛵'],[/جوال|اتصال|انترنت|إنترنت|phone|mobile|internet/i,'📱'],[/ترفي|سينما|entertain/i,'🎬'],[/ملابس|لبس|cloth/i,'👕'],[/صح|صيدل|دواء|علاج|health|pharm/i,'💊'],[/سيار|صيان|car|maint/i,'🚗'],[/فاتور|كهرب|ماء|bill|electric|util/i,'🧾'],[/هدي|gift/i,'🎁'],[/سفر|رحل|travel|trip/i,'✈️'],[/سكن|إيجار|ايجار|rent|hous/i,'🏠'],[/اشتراك|subscr/i,'🔁'],[/تعليم|دورة|كتب|educ|course|book/i,'📚'],[/استثمار|invest/i,'📈'],[/ادخار|طوارئ|saving|emerg/i,'💰'],[/عائل|أهل|اهل|family/i,'👪'],[/تسوق|shop/i,'🛍️'],[/رياض|نادي|gym|sport/i,'🏋️']];
+function renderQAdd(){const w=$('qAdd');w.hidden=S.off!==0||!S.set.cats.length;if(w.hidden)return;
+  const since=ymd(new Date(Date.now()-120*864e5)),cnt={};
+  for(const e of local.all()){if(e.kind==='inc'||!e.sub||e.date<since||!catOf(e.cat))continue;const k=e.cat+'|'+e.sub;cnt[k]=(cnt[k]||0)+1}
+  let L=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+  for(const c of S.set.cats.filter(c=>c.type==='spend'))for(const sb of c.subs||[])if(L.length<6&&!L.includes(c.id+'|'+sb))L.push(c.id+'|'+sb);
+  L=L.slice(0,8);
+  $('qRow').innerHTML=`<button type="button" class="nw" data-go="add"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg></i><span>${t('qaNew')}</span></button>`+L.map(k=>{const [cid,sb]=[k.slice(0,k.indexOf('|')),k.slice(k.indexOf('|')+1)],c=catOf(cid),em=QEMO.find(([r])=>r.test(sb))?.[1],col=c.color||'var(--em)';
+    return `<button type="button" data-qk="${esc(k)}"><i style="background:color-mix(in srgb,${col} 16%,transparent);color:${col}">${em||esc([...tn(sb)][0]||'?')}</i><span>${esc(tn(sb))}</span></button>`}).join('');
+}
+function openAdd(e,kind,pre){
   S.editId=e?.id||null;
   $('fDelW').hidden=!e;$('fMore').hidden=!!e;
   $('fAmt').value=e?e.amt:'';$('fNote').value=e?.note||'';$('fDate').value=e?.date||ymd(new Date());$('fErr').textContent='';
   F.kind=e?(e.kind==='inc'?'inc':'tx'):(kind||'tx');
-  F.cat=(e&&e.kind!=='inc'?e.cat:null)||F.cat||S.set.cats.find(c=>c.type==='spend'&&/شهري|رغبات/.test(c.name))?.id||S.set.cats[0]?.id;
+  F.cat=(e&&e.kind!=='inc'?e.cat:null)||pre?.cat||F.cat||S.set.cats.find(c=>c.type==='spend'&&/شهري|رغبات/.test(c.name))?.id||S.set.cats[0]?.id;
   if(!catOf(F.cat))F.cat=S.set.cats[0]?.id;
-  F.sub=e?.sub||'';F.src=e?.src||'';F.goal=e?e.goal||'':autoGoal();
+  F.sub=e?.sub||pre?.sub||'';F.src=e?.src||'';F.goal=e?e.goal||'':autoGoal();
   $('fKindSel').hidden=!!e;
   drawF();$('dlg').showModal();setTimeout(()=>$('fAmt').focus(),60);
 }
@@ -1665,6 +1684,7 @@ document.addEventListener('click',ev=>{
   else if(d.fc){F.cat=d.fc;F.sub='';F.goal=autoGoal();drawF()}
   else if(d.fs){F.sub=F.sub===d.fs?'':d.fs;F.goal=autoGoal();drawF()}
   else if(d.fg!==undefined){F.goal=d.fg;drawF()}
+  else if(d.qk){const i=d.qk.indexOf('|');openAdd(null,'tx',{cat:d.qk.slice(0,i),sub:d.qk.slice(i+1)})}
   else if(d.gv){setGV(d.gv)}
   else if(d.gd){openGD(d.gd)}
   else if(d.eg){if($('gdDlg').open)closeSheet($('gdDlg'));openGoal((S.set.goals||[]).find(g=>g.id===d.eg));if(d.gmv)setTimeout(()=>{$('gsM').open=true;$('gMv').scrollIntoView({block:'center'});$('gMv').focus()},350);if(d.gfocus)setTimeout(()=>{$('gsL').open=true;$('gMonthly').scrollIntoView({block:'center'});$('gMonthly').focus()},350)}
@@ -1966,13 +1986,14 @@ $('demoBtn').onclick=async()=>{
   localStorage.setItem('mzd.settings',JSON.stringify(d.settings));localStorage.setItem('mzd.exp',JSON.stringify(d.exp));localStorage.setItem('mzd.ga','true');
   localStorage.setItem('mz.demo','true');if(!ls.get('mz.tourSeen',false))localStorage.setItem('mz.tourGo','true');location.reload()};
 $('dbExit').onclick=()=>$('demoBtn').click();
-const TOUR=[['home',null],['home','#mons'],['home','.segw'],['home','.hero'],['home','#payBox'],['home','#catList'],['home','#goalMini'],['home','#fab'],['home','#eyeBtn'],['home','#setBtn'],
+const TOUR=[['home',null],['home','#mons'],['home','.segw'],['home','.hero'],['home','#payBox'],['home','#qAdd'],['home','#catList'],['home','#goalMini'],['home','#fab'],['home','#eyeBtn'],['home','#setBtn'],
   ['home','#rMode','dash'],['home','#dK','dash'],['log','#logList'],['plan','#v-plan .gsec.open'],['plan','.alloc'],['plan','#pList'],['goals','#gHero'],['goals','#goalList .gc'],['goals','#gSeg'],['goals','#gvRep .ghc','rep'],['goals','#gvRep .gtl','rep'],['set','#prvGrp'],['set','#dataGrp'],['set','#syncGrp'],['home',null]];
 const TT={ar:[['هلا فيك 👋','هذي جولة سريعة تشرح لك التطبيق خانة خانة. الأرقام اللي بتشوفها وهمية للتعلّم، فجرّب براحتك. اضغط «التالي».'],
  ['الشهور','كل شهر هنا يمثل فترة راتب: من يوم نزول الراتب لين اليوم اللي قبل الراتب الجاي. اضغط على أي شهر وتشوف أرقامه.'],
  ['الملخص والتقرير','«الملخص» يعطيك وضعك الحين بنظرة وحدة، و«التقرير» يعطيك التفاصيل والرسوم أسبوعي وشهري وسنوي. وتقدر تسحب يمين ويسار للتنقل بينهم.'],
  ['المتبقي والمصروف','«المتبقي» هو اللي باقي لك تصرفه من حد الصرف هالشهر، و«المصروف» اللي صرفته. الشريط يبين كم استهلكت، والعلامة الصفراء وين وصلنا من الشهر: إذا الشريط ما وصل للعلامة فأنت أبطأ من خطتك، وهذا ممتاز.'],
  ['باقي على الراتب','كم يوم باقي لين ينزل راتبك، وتاريخ الراتب الجاي. ولو تبي تفاصيل صرفك روح للتقرير.'],
+ ['سجّل بضغطة','هنا أكثر التصنيفات اللي تسجل فيها. اضغط أي واحد وتفتح لك شاشة التسجيل وهو مختار، وتكتب المبلغ بس. أو اضغط «عملية جديدة» وتختار بنفسك. القائمة تتحدث لحالها حسب تسجيلاتك.'],
  ['الأقسام مقابل الخطة','راتبك مقسوم على أقسام: صرف، وادخار، وصندوق سنوي. لكل قسم شريط يبين كم استخدمت منه. اضغط على القسم وتطلع لك تصنيفاته وميزانية كل تصنيف، ويجيك تنبيه إذا تعديت ميزانية القسم.'],
  ['أهدافي','كل هدف له دائرة تبين نسبة الإنجاز، وجنبها كم جمعت وكم تحتاج شهريًا، وهل أنت على المسار أو متأخر.'],
  ['زر الإضافة','اضغطه ويطلع لك ثلاث خيارات: «تسجيل عملية» (مصروف، أو تحويل لادخار واستثمار وينضاف للهدف المرتبط تلقائيًا، أو دخل إضافي)، و«إضافة قسم للخطة»، و«هدف جديد». وكل خيار يوديك لشاشته على طول.'],
@@ -1998,6 +2019,7 @@ const TT={ar:[['هلا فيك 👋','هذي جولة سريعة تشرح لك ا
  ['Summary & report','Summary shows where you stand at a glance; Report gives details and charts by week, month or year. Swipe left or right to switch.'],
  ['Left & spent','"Left" is what you can still spend this period, "Spent" is what you have spent. The bar shows how much you used, and the yellow mark shows how far into the period you are: if the bar hasn’t reached it, you’re under plan. Great.'],
  ['Until payday','How many days until your salary comes in, and the date of your next payday. For spending details, open the Report.'],
+ ['Quick add','Your most-used subcategories. Tap one and the add screen opens with it picked, so you just type the amount. Or tap New to choose yourself. The list updates itself as you log.'],
  ['Categories vs plan','Your salary is split into categories: spending, saving and an annual fund. Each bar shows how much you used. Tap a category to see its subcategories and budgets; you’ll get an alert if you go over a category’s budget.'],
  ['My goals','Each goal has a ring with its progress, how much you saved, the monthly amount needed and whether you’re on track.'],
  ['Add button','Tap it for three options: Add transaction (an expense, a transfer to saving or investing that’s added to its goal automatically, or extra income), Add plan category, and New goal. Each one takes you straight to its screen.'],
