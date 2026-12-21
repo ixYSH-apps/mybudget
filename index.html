@@ -315,7 +315,7 @@ details.gsec.pedit[open]{border-color:var(--line)}
 .gm .gx .t1 b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gm .gx .t2{font-size:13px;color:var(--mute)}
 .gm .track{margin-top:0;font-size:13px}
-.sform{padding:12px 14px 14px;display:grid;gap:10px;border-top:1px solid var(--line)}.sform #syIn{display:grid;gap:10px}.sform label{display:grid;gap:4px;font-size:13px;color:var(--mute)}.sform input,.sform select{background:var(--bg)}.sform .btn{width:100%}
+.sform{padding:12px 14px 14px;display:grid;gap:10px;border-top:1px solid var(--line)}.sform #syIn,.sform #syChg{display:grid;gap:10px}.sform [hidden]{display:none!important}.sform label{display:grid;gap:4px;font-size:13px;color:var(--mute)}.sform input,.sform select{background:var(--bg)}.sform .btn{width:100%}
 #syncSt.err{color:var(--bad)}#syncSt.ok{color:var(--em)}
 .gnote{font-size:13px;color:var(--mute);margin:6px 4px 0}
 .rbar{display:grid;gap:10px;margin-bottom:12px}
@@ -533,6 +533,11 @@ svg .pt{transform-box:fill-box;transform-origin:center;animation:pop .3s .8s bot
           <button class="btn em" id="syNow" data-t="syNow"></button>
           <select id="syPick" hidden></select>
           <button class="btn ghost" id="syRest" data-t="syRest"></button>
+          <button class="btn ghost" id="syPwBtn" data-t="syPwChg"></button>
+          <div id="syChg" hidden><label><span data-t="syPwCur"></span><input id="syCur" type="password" autocomplete="current-password"></label>
+          <label><span data-t="syPwNew"></span><input id="syNew" type="password" autocomplete="new-password"></label>
+          <label><span data-t="syPw2"></span><input id="syNew2" type="password" autocomplete="new-password"></label>
+          <button class="btn em" id="syPwSave" data-t="syPwSave"></button></div>
           <button class="btn ghost" id="syOff" data-t="syOff" style="color:var(--bad)"></button>
         </div>
       </div>
@@ -746,7 +751,8 @@ copy:['نسخ','Copy'],myData:['بياناتي','My data'],dataLocal:['بيان�
 syncG:['المزامنة المشفرة','Encrypted sync'],syncT:['المزامنة المشفرة','Encrypted sync'],syOffS:['مطفية · بياناتك في جوالك فقط','Off · your data stays on this phone'],syOkS:['مفعّلة · آخر مزامنة {0}','On · last synced {0}'],syWaitS:['مفعّلة · بانتظار أول مزامنة','On · waiting for first sync'],syErrS:['مفعّلة · تعذرت آخر مزامنة: {0}','On · last sync failed: {0}'],syDemoS:['غير متاحة في وضع التجربة','Not available in demo mode'],
 syRepo:['المستودع الخاص (owner/repo)','Private repository (owner/repo)'],syTok:['مفتاح GitHub (token)','GitHub token'],syPw:['كلمة سر التشفير (8 أحرف أو أكثر)','Encryption password (8+ characters)'],syPw2:['أعد كلمة السر','Repeat the password'],
 syOn:['تفعيل المزامنة','Turn on sync'],syNow:['زامن الحين','Sync now'],syRest:['استرجاع من المزامنة','Restore from sync'],syRest2:['استرجع النسخة المختارة','Restore selected copy'],syOff:['إيقاف المزامنة','Turn off sync'],
-syLatest:['آخر نسخة','Latest copy'],sySnap:['نسخة أسبوعية {0}','Weekly copy {0}'],
+syLatest:['آخر نسخة','Latest copy'],syPwChg:['تغيير كلمة السر','Change password'],syPwCur:['كلمة السر الحالية','Current password'],syPwNew:['كلمة السر الجديدة (8 أحرف أو أكثر)','New password (8+ characters)'],syPwSave:['حفظ كلمة السر الجديدة','Save new password'],
+syWrongCur:['كلمة السر الحالية غلط','Current password is incorrect'],syPwDone:['تغيرت كلمة السر ✓ النسخ الأسبوعية القديمة تبقى بكلمة السر القديمة','Password changed ✓ Older weekly copies keep the old password'],syAskPw:['هالنسخة مشفرة بكلمة سر ثانية (غالبًا القديمة). اكتبها:','This copy uses a different password (probably the old one). Enter it:'],sySnap:['نسخة أسبوعية {0}','Weekly copy {0}'],
 syBadRepo:['اكتب المستودع بهالشكل: owner/repo','Enter the repository as owner/repo'],syNoTok:['اكتب مفتاح GitHub','Enter your GitHub token'],syShortPw:['كلمة السر لازم تكون 8 أحرف أو أكثر','Password must be at least 8 characters'],syPwMis:['كلمتين السر مو متطابقة','Passwords don’t match'],
 syNotPriv:['المستودع لازم يكون خاص (Private)، ما راح أرفع بياناتك لمستودع عام','The repository must be private; your data won’t be uploaded to a public one'],syWrongPw:['كلمة السر ما تطابق النسخة المحفوظة','The password doesn’t match the saved copy'],
 syFound:['لقيت نسخة محفوظة فيها {0} عملية. تسترجعها الحين؟','Found a saved copy with {0} transactions. Restore it now?'],syOver:['فيه نسخة محفوظة من قبل وبتنكتب فوقها ببياناتك الحالية (النسخ الأسبوعية تبقى). تكمل؟','A saved copy already exists and will be replaced with your current data (weekly copies stay). Continue?'],
@@ -779,7 +785,7 @@ copied:['تم النسخ','Copied'],copyFail:['تعذر النسخ','Could not c
 bkSaved:['اختر "حفظ في الملفات" أو iCloud','Choose "Save to Files" or iCloud'],bkFail:['تعذر الحفظ','Could not save'],bkConfirm:['استرجاع النسخة ({0} عملية) سيستبدل البيانات الحالية. متأكد؟','Restoring this backup ({0} transactions) will replace your current data. Continue?'],restored:['تم الاسترجاع ✓','Restored ✓'],badFile:['الملف غير صالح','Invalid file'],
 remWeekly:['ميزانيتي: سجّل عمليات الأسبوع','My Budget: add this week\'s transactions'],remWeeklyD:['افتح ميزانيتي وسجّل كل مصروفاتك وتحويلاتك للأسبوع وشوف التزامك بالخطة.','Open My Budget, add this week\'s expenses and transfers and check your plan.'],
 remPay:['ميزانيتي: نزل الراتب - وزّعه حسب الخطة','My Budget: payday - split your salary'],remPayD:['حوّل مبالغ الادخار والاستثمار أول شي وسجّلها في ميزانيتي.','Move your savings and investments first and log them in My Budget.'],
-csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 25 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 25 · © 2026 ixYSH-apps · All rights reserved']
+csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 26 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 26 · © 2026 ixYSH-apps · All rights reserved']
 };
 const NM={'الالتزامات الثابتة':'Fixed commitments','المصروف الشهري':'Monthly spending','الادخار':'Savings','الاستثمار':'Investing','العائلة والعطاء':'Family & giving','الاحتياجات':'Needs','الرغبات':'Wants','الادخار والاستثمار':'Saving & investing','قسم جديد':'New category',
 'إيجار':'Rent','أقساط':'Installments','فواتير':'Bills','اشتراكات':'Subscriptions','جوال وإنترنت':'Phone & internet','مطاعم':'Restaurants','بنزين':'Fuel','ترفيه':'Entertainment','بقالة':'Groceries','تسوق':'Shopping','قهوة':'Coffee','سفر':'Travel',
@@ -1677,7 +1683,7 @@ function syShow(){const c=syCfg(),st=$('syncSt');st.className='';
   else if(c.err){st.textContent=t('syErrS',c.err);st.className='err'}
   else if(c.at){st.textContent=t('syOkS',new Date(c.at).toLocaleString(LANG==='en'?'en-GB':'ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}));st.className='ok'}
   else st.textContent=t('syWaitS');
-  const on=!!c?.on;$('syIn').hidden=on;$('syNow').hidden=!on;$('syOff').hidden=!on}
+  const on=!!c?.on;$('syIn').hidden=on;$('syNow').hidden=!on;$('syOff').hidden=!on;$('syPwBtn').hidden=!on;if(!on)$('syChg').hidden=true}
 function syForm(){const c=syCfg();if(c?.on)return c;const repo=$('syRepo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$|\/$/g,''),tok=$('syTok').value.trim(),pw=$('syPw').value;
   if(!/^[\w.-]+\/[\w.-]+$/.test(repo))throw t('syBadRepo');if(!tok)throw t('syNoTok');if(pw.length<8)throw t('syShortPw');return {repo,tok,pw}}
 $('syncRow').onclick=()=>{if(DEMO)return toast(t('syDemoS'));const f=$('syncForm');f.hidden=!f.hidden;$('syPick').hidden=true;$('syRest').textContent=t('syRest');syShow()};
@@ -1693,9 +1699,13 @@ $('syRest').onclick=async()=>{let c;try{c=syForm()}catch(m){return toast(m)}cons
   try{if(P.hidden){const r=await gh(c,'snapshots');let snaps=[];if(r.ok)snaps=(await r.json()).filter(x=>/\.enc\.json$/.test(x.name)).map(x=>x.path).sort().reverse();else if(r.status!==404)throw r.status;
       if(!(await gh(c,SYF)).ok&&!snaps.length)return toast(t('syNone'));
       P.innerHTML=`<option value="${SYF}">${t('syLatest')}</option>`+snaps.map(x=>`<option value="${esc(x)}">${esc(t('sySnap',x.replace(/^.*\/|\.enc\.json$/g,'')))}</option>`).join('');P.hidden=false;b.textContent=t('syRest2');return}
-    const f=await syGet(c,P.value);if(!f)return toast(t('syNone'));let d;try{d=await syDec(f,c.pw)}catch{return toast(t('syWrongPw'))}
+    const f=await syGet(c,P.value);if(!f)return toast(t('syNone'));let d;try{d=await syDec(f,c.pw)}catch{const o=prompt(t('syAskPw'));if(!o)return;try{d=await syDec(f,o)}catch{return toast(t('syWrongPw'))}}
     if(!d.settings||!Array.isArray(d.exp))return toast(t('badFile'));if(!confirm(t('bkConfirm',d.exp.length)))return;applyData(d);P.hidden=true;b.textContent=t('syRest');toast(t('restored'))}
   catch(e){toast(syErr(e))}finally{b.disabled=false}};
+$('syPwBtn').onclick=()=>{const x=$('syChg');x.hidden=!x.hidden;['syCur','syNew','syNew2'].forEach(i=>$(i).value='')};
+$('syPwSave').onclick=async()=>{const c=syCfg();if(!c?.on)return;if($('syCur').value!==c.pw)return toast(t('syWrongCur'));const n=$('syNew').value;
+  if(n.length<8)return toast(t('syShortPw'));if(n!==$('syNew2').value)return toast(t('syPwMis'));
+  localStorage.setItem('mz.sync',JSON.stringify({...c,pw:n}));['syCur','syNew','syNew2'].forEach(i=>$(i).value='');$('syChg').hidden=true;await syRun();const e=syCfg().err;toast(e?t('syErrS',e):t('syPwDone'))};
 $('syOff').onclick=()=>{if(!confirm(t('syOffQ')))return;localStorage.removeItem('mz.sync');localStorage.removeItem('mz.syncDirty');syShow();toast(t('syOffT'))};
 
 /* sheet gestures */
@@ -1789,7 +1799,7 @@ const TT={ar:[['هلا فيك 👋','هذي جولة سريعة تشرح لك ا
  ['تحليل الأهداف','شغّل هذا الزر ويقارن التطبيق بين اللي تحتاجه أهدافك شهريًا واللي مخصص للادخار في خطتك، ويقولك إذا فيه نقص أو مبلغ غير مخصص.'],
  ['وضع التجربة','من هنا تدخل وضع التجربة وتجرّب التطبيق ببيانات وهمية بدون ما تأثر على بياناتك، وتعيد هالجولة متى ما بغيت.'],
  ['النسخ الاحتياطي','بياناتك محفوظة على جوالك بس. خذ نسخة احتياطية كل فترة واحفظها في «الملفات»، وتقدر ترجعها أو تستورد خطة كاملة.'],
- ['المزامنة المشفرة','اختيارية: تحفظ نسخة مشفرة من بياناتك تلقائيًا في مستودع GitHub خاص فيك، وتسترجعها لو غيرت جوالك أو انحذف التطبيق. تنشفر بكلمة سرك قبل ما تطلع من جوالك، ومطفية في وضع التجربة.'],
+ ['المزامنة المشفرة','اختيارية: تحفظ نسخة مشفرة من بياناتك تلقائيًا في مستودع GitHub خاص فيك، وتسترجعها لو غيرت جوالك أو انحذف التطبيق. تنشفر بكلمة سرك قبل ما تطلع من جوالك، وتقدر تغير كلمة السر من نفس المكان. ومطفية في وضع التجربة.'],
  ['جاهز! 🎉','جرّب الحين تسجل عملية من زر +، وتنقل بين الصفحات براحتك. ولما تخلص روح للإعدادات واضغط «إنهاء وضع التجربة».']],
  en:[['Welcome 👋','A quick tour of the app, one part at a time. The numbers are sample data, so try anything. Tap Next.'],
  ['Months','Each month is one salary period, from payday to the day before the next one. Tap a month to see its numbers.'],
@@ -1812,7 +1822,7 @@ const TT={ar:[['هلا فيك 👋','هذي جولة سريعة تشرح لك ا
  ['Goal check','Turn this on and the app compares what your goals need each month with what your plan sets aside for saving, and tells you if you’re short or have money unassigned.'],
  ['Demo mode','Try the app with sample data without touching your own, and replay this tour anytime.'],
  ['Backup','Your data lives only on your phone. Save a backup to Files now and then; you can restore it or import a full plan.'],
- ['Encrypted sync','Optional: keep an encrypted copy of your data in your own private GitHub repository, updated automatically, and restore it if you change phones or delete the app. It’s encrypted with your password before it leaves your phone, and it’s off in demo mode.'],
+ ['Encrypted sync','Optional: keep an encrypted copy of your data in your own private GitHub repository, updated automatically, and restore it if you change phones or delete the app. It’s encrypted with your password before it leaves your phone, you can change the password here too, and it’s off in demo mode.'],
  ['All set! 🎉','Try logging a transaction with the + button and explore. When you’re done, go to Settings and tap “Exit demo mode”.']]};
 let TI=-1,TD=1;
 function tourStart(){TI=-1;TD=1;$('tour').hidden=false;tourGo(0)}
