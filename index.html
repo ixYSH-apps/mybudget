@@ -47,7 +47,7 @@ body::before{content:'';position:fixed;top:0;inset-inline:0;height:env(safe-area
 .mons button{flex:none;border:0;border-radius:999px;padding:8px 15px;font-size:14px;background:var(--card);color:var(--mute);min-height:38px;transition:background .2s,color .2s}
 .mons button.on{background:var(--em);color:#fff;font-weight:700}.mons button:disabled{opacity:.4}
 .hbtns{display:flex;gap:8px}
-html.priv input[inputmode=decimal]:not(:focus){filter:blur(6px)}html.priv #addGoal,html.priv #v-goals .gat,html.priv #v-goals .gaHint{display:none}
+html.priv input[inputmode=decimal]:not(:focus){filter:blur(6px)}html.priv #addGoal{display:none}
 .lockc{display:grid;justify-items:center;gap:4px;text-align:center;padding:22px 14px}.lockc svg{width:30px;height:30px;color:var(--mute)}.lockc small{color:var(--mute)}.lockc .btn{margin-top:8px}
 .demobar{display:flex;align-items:center;gap:8px;margin:0 16px 10px;padding:8px 8px 8px 12px;border-radius:14px;background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--ink);font-size:13px;font-weight:500}
 .demobar span{flex:1}.demobar button{border:0;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;background:var(--bg);color:var(--ink)}.demobar button.x{background:var(--warn);color:#fff}
@@ -76,10 +76,10 @@ section.v{display:none}section.v.on{display:block}
 .pace b{position:absolute;top:-5px;bottom:-5px;width:3px;background:#f2a600;border-radius:2px}
 .pace.over i{background:#ffc9c9}
 .legend{display:flex;justify-content:space-between;font-size:13px;opacity:.9}
-.stat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 16px 0}
-.stat3 div{background:var(--card);border-radius:14px;padding:10px 12px}
-.stat3 small{display:block;font-size:13px;color:var(--mute)}
-.stat3 .num{font-size:19px}
+.payb{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border-radius:14px;padding:12px 14px;margin:12px 16px 0}
+.payb small{display:block;font-size:13px;color:var(--mute)}
+.payb .num{font-size:21px}
+.payb .pd{text-align:end}.payb .pd b{font-size:15px;font-weight:600}
 .pad{padding:16px}
 .week{background:var(--card);color:var(--ink);padding:16px;margin:12px 16px 0;border-radius:16px;display:grid;gap:6px}
 .week h2{margin:0;font-size:18px}
@@ -431,13 +431,11 @@ svg .pt{transform-box:fill-box;transform-origin:center;animation:pop .3s .8s bot
       <div class="sub" id="hSub"></div>
       <span id="hSpentP" hidden></span><span id="hTimeP" hidden></span>
     </div>
-      <div class="stat3">
-        <div><small data-t="daily">المسموح يوميًا</small><span class="num" id="hDaily">0</span></div>
-        <div><small data-t="score">نسبة الالتزام</small><span class="num" id="hScore">0%</span></div>
+      <div class="payb" id="payBox">
         <div><small data-t="toPay">باقي على الراتب</small><span class="num" id="hDays">0</span></div>
+        <div class="pd"><small data-t="nextPay">الراتب الجاي</small><b id="hPayD"></b></div>
       </div>
     <div id="banners"></div>
-    <div class="week" id="weekBox"></div>
     <div class="incbox" id="incBox" hidden></div>
     <div class="pad">
       <div class="sh"><h2 class="t" data-t="catsVsPlan">الأقسام مقابل الخطة</h2><button type="button" data-go="plan" data-t="shEdit">تعديل</button></div>
@@ -486,7 +484,6 @@ svg .pt{transform-box:fill-box;transform-origin:center;animation:pop .3s .8s bot
         <div class="meta" style="margin:0"><span id="aTxt"></span><span id="aLeft"></span></div>
         <div class="stack" id="aStack"></div>
       </div>
-      <div class="tr" id="pGaRow" hidden><span class="note" style="margin:0" data-t="goalsInPlan">أهدافك</span><button type="button" class="gat" data-gat role="switch" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span data-t="gaToggle">تحليل الأهداف</span><i class="sw"></i></button></div>
       <div class="pgoal" id="pGoals" hidden></div>
       <div class="gh" data-t="pCatsH">أقسام الخطة · اضغط على أي قسم لتعديله</div>
       <div id="pList"></div>
@@ -505,10 +502,9 @@ svg .pt{transform-box:fill-box;transform-origin:center;animation:pop .3s .8s bot
 
   <section class="v" id="v-goals">
     <div class="pad">
-      <div class="tr"><h2 class="t" data-t="finGoals">أهدافي المالية</h2><button type="button" class="gat" data-gat role="switch" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span data-t="gaToggle">تحليل الأهداف</span><i class="sw"></i></button></div>
+      <h2 class="t" data-t="finGoals">أهدافي المالية</h2>
       <div class="seg lt" id="gSeg" role="tablist"><span class="ind"></span><button type="button" data-gv="list" class="on" role="tab" data-t="gvList"></button><button type="button" data-gv="rep" role="tab" data-t="gvRep"></button></div>
       <div id="gvList">
-      <p class="gaHint" data-t="gaHint">شغّل التحليل عشان تعرف إذا خطتك تكفي أهدافك بمواعيدها.</p>
       <div id="gHero"></div>
       <div id="gSum"></div>
       <div id="goalList"></div>
@@ -760,7 +756,7 @@ leftLbl:['المتبقي','Left'],spentS:['المصروف','Spent'],ofPlan:['م�
 startHint:['ابدأ بإدخال راتبك وتوزيعه من تبويب الخطة','Start by entering your salary in the Plan tab'],
 spentOf:['صرفت {0} من {1} ر.س','Spent {0} of {1} SAR'],ended:['فترة منتهية','Period ended'],faster:['أسرع من خطتك بـ {0}%','{0}% ahead of plan'],slower:['أبطأ من خطتك بـ {0}%، ممتاز','{0}% under plan, great'],onPlan:['ماشي على الخطة','On track'],
 spentP:['صرفت {0}%','Spent {0}%'],timeP:['مر {0}% من الفترة','{0}% of period passed'],days:['{0} يوم','{0} days'],
-daily:['المسموح يوميًا','Daily allowance'],score:['نسبة الالتزام','Commitment'],toPay:['باقي على الراتب','Until payday'],
+daily:['المسموح يوميًا','Daily allowance'],score:['نسبة الالتزام','Commitment'],toPay:['باقي على الراتب','Until payday'],nextPay:['الراتب الجاي','Next payday'],
 welcome:['أهلًا! أدخل راتبك ووزّعه على الأقسام لتبدأ المتابعة.','Welcome! Enter your salary and split it into categories to start.'],openPlan:['افتح الخطة','Open plan'],
 noLog:['مرت {0} أيام بدون تسجيل. سجّل عمليات الأسبوع الآن.','{0} days without logging. Add this week\'s transactions now.'],log1:['سجّل','Log'],
 reviewDay:['اليوم يوم المراجعة الأسبوعية: تأكد إن كل عمليات الأسبوع مسجلة.','Weekly review day: make sure all this week\'s transactions are logged.'],
@@ -834,7 +830,7 @@ copied:['تم النسخ','Copied'],copyFail:['تعذر النسخ','Could not c
 bkSaved:['اختر "حفظ في الملفات" أو iCloud','Choose "Save to Files" or iCloud'],bkFail:['تعذر الحفظ','Could not save'],bkConfirm:['استرجاع النسخة ({0} عملية) سيستبدل البيانات الحالية. متأكد؟','Restoring this backup ({0} transactions) will replace your current data. Continue?'],restored:['تم الاسترجاع ✓','Restored ✓'],badFile:['الملف غير صالح','Invalid file'],
 remWeekly:['ميزانيتي: سجّل عمليات الأسبوع','My Budget: add this week\'s transactions'],remWeeklyD:['افتح ميزانيتي وسجّل كل مصروفاتك وتحويلاتك للأسبوع وشوف التزامك بالخطة.','Open My Budget, add this week\'s expenses and transfers and check your plan.'],
 remPay:['ميزانيتي: نزل الراتب - وزّعه حسب الخطة','My Budget: payday - split your salary'],remPayD:['حوّل مبالغ الادخار والاستثمار أول شي وسجّلها في ميزانيتي.','Move your savings and investments first and log them in My Budget.'],
-csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 29 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 29 · © 2026 ixYSH-apps · All rights reserved']
+csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 30 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 30 · © 2026 ixYSH-apps · All rights reserved']
 };
 const NM={'الالتزامات الثابتة':'Fixed commitments','المصروف الشهري':'Monthly spending','الادخار':'Savings','الاستثمار':'Investing','العائلة والعطاء':'Family & giving','الاحتياجات':'Needs','الرغبات':'Wants','الادخار والاستثمار':'Saving & investing','قسم جديد':'New category',
 'إيجار':'Rent','أقساط':'Installments','فواتير':'Bills','اشتراكات':'Subscriptions','جوال وإنترنت':'Phone & internet','مطاعم':'Restaurants','بنزين':'Fuel','ترفيه':'Entertainment','بقالة':'Groceries','تسوق':'Shopping','قهوة':'Coffee','سفر':'Travel',
@@ -848,7 +844,7 @@ let LANG=ls.get('mz.lang','ar')==='en'?'en':'ar';
 const t=(k,...a)=>{let s=(STR[k]||[k,k])[LANG==='en'?1:0];a.forEach((v,i)=>s=s.split('{'+i+'}').join(v));return s};
 const tn=s=>LANG==='en'?(NM[s]||s):s;
 const isRTL=()=>LANG!=='en';
-function applyGA(){const on=ls.get('mz.ga',false);document.documentElement.classList.toggle('noga',!on);document.querySelectorAll('[data-gat]').forEach(b=>b.setAttribute('aria-checked',on))}
+function applyGA(){document.documentElement.classList.remove('noga')}
 function applyLang(){
   const r=document.documentElement;r.lang=LANG;r.dir=isRTL()?'rtl':'ltr';document.title=t('app');
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
@@ -957,9 +953,8 @@ function render(){
   pace.querySelector('b').style.insetInlineStart='calc('+(C.tp*100)+'% - 1px)';
   $('hSpentP').textContent=t('spentP',Math.round(spentP*100));
   $('hTimeP').textContent=t('timeP',Math.round(C.tp*100));
-  if(C.daysLeft>0)anim($('hDaily'),Math.max(0,left)/C.daysLeft);else{$('hDaily').textContent='—';$('hDaily')._v=0}
-  anim($('hScore'),Math.round(C.score*100),Math.round,'%');
-  $('hDays').textContent=t('days',C.daysLeft);
+  $('hDays').textContent=t('days',Math.max(0,C.daysLeft));
+  $('hPayD').textContent=dLbl(period(S.off+1).s,{weekday:'short',day:'numeric',month:'long'});
 
   const b=[],now=new Date(),since=S.lastTs?Math.floor((now-S.lastTs)/864e5):null;
   if(S.first)b.push(['alert',t('welcome'),'plan',t('openPlan')]);
@@ -974,21 +969,9 @@ function render(){
     for(const c of C.cats){if(c.type==='spend'&&c.plan){const q=c.spent/c.plan;if(q>=.8&&q<=1)w80.push(tn(c.name)+' '+Math.round(q*100)+'%')}
       if(c.type!=='save'&&c.budgets)for(const sb in c.budgets){const B=+c.budgets[sb];if(!B)continue;const v=c.type==='fund'?sumBy(S.allE.filter(e=>e.cat===c.id&&e.sub===sb&&e.date>=yS),e=>e.amt):(c.subSp[sb]||0);if(v>=.8*B)w80.push(tn(sb)+' '+Math.round(v/B*100)+'%')}}}
   if(S.off===0)for(const g of S.set.goals||[]){if(!goalSteps(g).some(x=>x.from<=ymd(now)))continue;const sh=shareAt(g,now),lc=g.link&&catOf(g.link.cat);if(lc&&lc.type==='save'&&C.sal*(+lc.pct||0)/100+.5<sh)b.push(['',t('stepDue',g.name,fmt(sh)),'plan',t('openPlan')])}
-  if(w80.length)b.push(['',t('warn80',w80.join(LANG==='en'?', ':'، ')),'','']);
   const ov=C.sp.filter(c=>c.plan&&c.spent>c.plan);
   if(ov.length)b.push(['alert',t('overIn',ov.map(cName).join(LANG==='en'?', ':'، ')),'','']);
   $('banners').innerHTML=b.map(([k,x,a,l])=>`<div class="banner ${k}"><span>${esc(x)}</span>${a?`<button class="btn sm ${k?'':'em'}" data-go="${a}">${esc(l)}</button>`:''}</div>`).join('');
-
-  const ws=new Date(now.getFullYear(),now.getMonth(),now.getDate()-now.getDay()),wsS=ymd(ws);
-  const wk=S.exp.filter(e=>e.date>=wsS&&isSpend(e));
-  const wSum=wk.reduce((a,e)=>a+e.amt,0),mLeft=C.spPlan-C.spSpent;
-  const bySub={};for(const e of wk){const k=e.sub||'أخرى';bySub[k]=(bySub[k]||0)+e.amt}
-  const top=Object.entries(bySub).sort((a,c)=>c[1]-a[1]).slice(0,3);
-  $('weekBox').style.display=S.off===0?'grid':'none';
-  $('weekBox').innerHTML=`<div class="row"><h2>${t('thisWeek')}</h2><span>${since===null?t('noEntries'):since===0?t('lastToday'):t('lastAgo',since)}</span></div>
-   <div class="row"><span><span class="num">${fmt(wSum)}</span> ${t('sarU')}</span><span>${C.spPlan?(mLeft>=0?t('wkMonthLeft',fmt(mLeft)):t('wkMonthOver',fmt(-mLeft))):''}</span></div>
-   ${top.length?`<div>${top.map(([k,v])=>esc(tn(k))+' '+fmt(v)).join(' · ')}</div>`:''}
-   <div class="row"><button class="btn" data-go="add">${t('logExp')}</button></div>`;
 
   const incT=sumBy(S.inc,e=>e.amt);$('incBox').hidden=!S.inc.length;
   if(S.inc.length)$('incBox').innerHTML=`<div class="row2"><b>${t('incTotal')}</b><span><span class="num plus">+${fmt(incT)}</span> ${t('sarU')}</span></div>
@@ -1443,7 +1426,7 @@ function updAlloc(){
   $('aTxt').textContent=sal?t('alloc',fmt(amt),fmt(sal),pf(tt)):t('allocP',pf(tt));
   $('aLeft').innerHTML=Math.abs(tt-100)<0.05?`<span class="ok">${t('allOk')}</span>`:tt<100?`<span class="wn">${t('remain',fmt(sal-amt),pf(100-tt))}</span>`:`<span class="over">${t('excess',fmt(amt-sal),pf(tt-100))}</span>`;
   $('aStack').innerHTML=draftCats.map(c=>`<i style="width:${Math.min(100,+c.pct||0)}%;background:${c.color}"></i>`).join('');
-  const A=analyzeGoals(draftCats,sal,draftGoals),pg=$('pGoals');updGA(A);$('pGaRow').hidden=!draftGoals.length;pg.hidden=!(A.dated&&sal);
+  const A=analyzeGoals(draftCats,sal,draftGoals),pg=$('pGoals');updGA(A);pg.hidden=!(A.dated&&sal);
   if(!pg.hidden){const ok=A.needT<=A.svPlan*1.001;pg.innerHTML=`<span>${t('pgNeed',fmt(A.needT),fmt(A.svPlan))} · <b class="${ok?'ok':'over'}">${ok?t('pgOk'):t('pgShort',fmt(A.needT-A.svPlan))}</b></span><button class="btn sm ghost" data-go="goals" type="button">${t('pgSee')}</button>`}
 }
 function renderPlan(){
@@ -1567,7 +1550,7 @@ function openGoal(g){
 function gSecSum(){
   const set=(id,txt,on)=>{const e=$(id);e.textContent=txt;e.classList.toggle('set',!!on)};
   const lo=$('gLink').selectedOptions[0],lv=$('gLink').value,mv=$('gMonthly').value;
-  set('gsLS',lv?(lo?.textContent||'')+(mv&&ls.get('mz.ga',false)?' · '+t('sShare',fmt(+mv)):''):t('sNoLink'),lv);
+  set('gsLS',lv?(lo?.textContent||'')+(mv?' · '+t('sShare',fmt(+mv)):''):t('sNoLink'),lv);
   const st=$('gStgOn').checked?readStg():[];set('gsSS',st.length?t('sStg',st.length,fmt(st[st.length-1].amt)):t('sNoStg'),st.length);
   set('gsAS',$('gAfter').value?t('sAfter',$('gAfter').selectedOptions[0]?.textContent||''):t('sNow'),$('gAfter').value);
   set('gsMS',$('gMv').value!==''?t('sMv',fmt(+$('gMv').value)):t('sNoMv'),$('gMv').value!=='');
@@ -1672,7 +1655,6 @@ document.addEventListener('click',ev=>{
   else if(d.preset){draftCats=mkCats(d.preset);renderPlan();$('pTpl').open=false;flash()}
   else if(d.th)setTheme(d.th);
   else if(d.lang&&d.lang!==LANG)setLang(d.lang);
-  else if(d.gat!==undefined){const on=!ls.get('mz.ga',false);ls.set('mz.ga',on);applyGA();toast(t(on?'gaOn':'gaOff'));if(on&&S.view==='plan')updAlloc()}
   else if(d.fk){F.kind=d.fk;F.goal=autoGoal();drawF()}
   else if(d.fsrc){F.src=F.src===d.fsrc?'':d.fsrc;drawF()}
   else if(d.rmode){if(S.rmode!==d.rmode){S.rmode=d.rmode;S.roff=0;renderDash()}}
@@ -1962,15 +1944,14 @@ $('demoBtn').onclick=async()=>{
   localStorage.setItem('mzd.settings',JSON.stringify(d.settings));localStorage.setItem('mzd.exp',JSON.stringify(d.exp));localStorage.setItem('mzd.ga','true');
   localStorage.setItem('mz.demo','true');if(!ls.get('mz.tourSeen',false))localStorage.setItem('mz.tourGo','true');location.reload()};
 $('dbExit').onclick=()=>$('demoBtn').click();
-const TOUR=[['home',null],['home','#mons'],['home','.segw'],['home','.hero'],['home','.stat3'],['home','#weekBox'],['home','#catList'],['home','#goalMini'],['home','#fab'],['home','#eyeBtn'],
-  ['home','#rMode','dash'],['home','#dK','dash'],['log','#logList'],['plan','#v-plan .gsec.open'],['plan','.alloc'],['plan','#pList'],['goals','#gHero'],['goals','#goalList .gc'],['goals','#v-goals .gat'],['goals','#gSeg'],['goals','#gvRep .ghc','rep'],['goals','#gvRep .gtl','rep'],['set','#prvGrp'],['set','#dataGrp'],['set','#syncGrp'],['home',null]];
+const TOUR=[['home',null],['home','#mons'],['home','.segw'],['home','.hero'],['home','#payBox'],['home','#catList'],['home','#goalMini'],['home','#fab'],['home','#eyeBtn'],
+  ['home','#rMode','dash'],['home','#dK','dash'],['log','#logList'],['plan','#v-plan .gsec.open'],['plan','.alloc'],['plan','#pList'],['goals','#gHero'],['goals','#goalList .gc'],['goals','#gSeg'],['goals','#gvRep .ghc','rep'],['goals','#gvRep .gtl','rep'],['set','#prvGrp'],['set','#dataGrp'],['set','#syncGrp'],['home',null]];
 const TT={ar:[['هلا فيك 👋','هذي جولة سريعة تشرح لك التطبيق خانة خانة. الأرقام اللي بتشوفها وهمية للتعلّم، فجرّب براحتك. اضغط «التالي».'],
  ['الشهور','كل شهر هنا يمثل فترة راتب: من يوم نزول الراتب لين اليوم اللي قبل الراتب الجاي. اضغط على أي شهر وتشوف أرقامه.'],
  ['الملخص والتقرير','«الملخص» يعطيك وضعك الحين بنظرة وحدة، و«التقرير» يعطيك التفاصيل والرسوم أسبوعي وشهري وسنوي. وتقدر تسحب يمين ويسار للتنقل بينهم.'],
  ['المتبقي والمصروف','«المتبقي» هو اللي باقي لك تصرفه من حد الصرف هالشهر، و«المصروف» اللي صرفته. الشريط يبين كم استهلكت، والعلامة الصفراء وين وصلنا من الشهر: إذا الشريط ما وصل للعلامة فأنت أبطأ من خطتك، وهذا ممتاز.'],
- ['ثلاث أرقام مهمة','«المسموح يوميًا»: كم تقدر تصرف كل يوم لين الراتب بدون ما تتعدى. «نسبة الالتزام»: كم أنت ماشي على خطتك. «باقي على الراتب»: عدد الأيام.'],
- ['هذا الأسبوع','كم صرفت هالأسبوع وعلى إيش، وكم باقي لك للشهر كله. ومنه تسجل عملية بسرعة.'],
- ['الأقسام مقابل الخطة','راتبك مقسوم على أقسام: صرف، وادخار، وصندوق سنوي. لكل قسم شريط يبين كم استخدمت منه. اضغط على القسم وتطلع لك تصنيفاته وميزانية كل تصنيف، ويجيك تنبيه إذا قربت تخلص ميزانية.'],
+ ['باقي على الراتب','كم يوم باقي لين ينزل راتبك، وتاريخ الراتب الجاي. ولو تبي تفاصيل صرفك روح للتقرير.'],
+ ['الأقسام مقابل الخطة','راتبك مقسوم على أقسام: صرف، وادخار، وصندوق سنوي. لكل قسم شريط يبين كم استخدمت منه. اضغط على القسم وتطلع لك تصنيفاته وميزانية كل تصنيف، ويجيك تنبيه إذا تعديت ميزانية القسم.'],
  ['أهدافي','كل هدف له دائرة تبين نسبة الإنجاز، وجنبها كم جمعت وكم تحتاج شهريًا، وهل أنت على المسار أو متأخر.'],
  ['زر الإضافة','من هنا تسجل أي عملية: مصروف، أو تحويل لادخار واستثمار (وينضاف للهدف المرتبط تلقائيًا)، أو دخل إضافي. تكتب المبلغ وتختار القسم والتصنيف، وخلاص.'],
  ['زر الإخفاء','تبي تعرض التطبيق قدام أحد بدون ما تبان أرقامك؟ اضغط العين وتختفي كل المبالغ والأهداف، واضغطها مرة ثانية وترجع.'],
@@ -1980,9 +1961,8 @@ const TT={ar:[['هلا فيك 👋','هذي جولة سريعة تشرح لك ا
  ['الراتب ويوم نزوله','أول خطوة في الخطة: تكتب راتبك ويوم نزوله، وعلى أساسها تنحسب الفترات والمبالغ كلها.'],
  ['توزيع الراتب','هذا الشريط يبين كيف راتبك موزع على الأقسام، وكم باقي ما وزعته. الهدف إن كل ريال يكون له مكان.'],
  ['أقسام الخطة','كل قسم تحدده بمبلغ أو نسبة وتختار نوعه: «حد صرف» للمصاريف، و«ادخار» للأهداف والاستثمار، و«صندوق سنوي» للمصاريف اللي تجي مرة بالسنة مثل السفر والتأمين، ويتجمع لها شهريًا. اضغط على أي قسم لتعديله.'],
- ['ملخص الأهداف','هنا مجموع اللي جمعته لكل أهدافك من المبلغ المستهدف، والدائرة تبين النسبة. وتحتها كم هدف عندك وكم تحتاج تحط لها شهريًا، وإذا شغّلت التحليل يقولك هل خطتك تكفي.'],
+ ['ملخص الأهداف','هنا مجموع اللي جمعته لكل أهدافك من المبلغ المستهدف، والدائرة تبين النسبة. وتحتها كم هدف عندك وكم تحتاج تحط لها شهريًا، وهل خطتك تكفيها.'],
  ['بطاقة الهدف','كل هدف له دائرة بلونه تبين نسبة الإنجاز، وجنب اسمه حالة: متقدم أو متأخر عن المسار وبكم. وتحت: الباقي، وكم تحتاج شهريًا، والموعد، والمرحلة الحالية إذا قسمته مراحل. واضغط «التفاصيل والتعديل» تفتح صفحة الهدف: رسم تقدمه مقابل المسار، وإيداعاتك الشهرية، ومتى بتوصل، ومنها تعدله.'],
- ['تحليل الأهداف','شغّل هذا الزر ويقارن التطبيق بين اللي تحتاجه أهدافك شهريًا واللي مخصص للادخار في خطتك، ويقولك إذا فيه نقص أو مبلغ غير مخصص.'],
  ['أهدافي والتقرير','فوق تتنقل بين «أهدافي» و«التقرير». التقرير يعطيك صورة كاملة عن أهدافك بالرسوم.'],
  ['صحة أهدافك','رقم من 100 يلخص وضع أهدافك: هل هي ماشية على المسار، وهل خطتك تكفيها. وتحته «هل خطتك تكفي؟» يقارن اللي تحتاجه أهدافك شهريًا باللي مخصص للادخار في خطتك.'],
  ['متى توصل لكل هدف؟','كل هدف شريط لين موعده، والدائرة متى بتوصل بحصتك الشهرية الحالية. إذا الدائرة بعد نهاية الشريط يعني بتتأخر، ويطلع الجزء المتأخر بخط أحمر. وتحته توزيع ادخارك الشهري على الأهداف.'],
@@ -1994,9 +1974,8 @@ const TT={ar:[['هلا فيك 👋','هذي جولة سريعة تشرح لك ا
  ['Months','Each month is one salary period, from payday to the day before the next one. Tap a month to see its numbers.'],
  ['Summary & report','Summary shows where you stand at a glance; Report gives details and charts by week, month or year. Swipe left or right to switch.'],
  ['Left & spent','"Left" is what you can still spend this period, "Spent" is what you have spent. The bar shows how much you used, and the yellow mark shows how far into the period you are: if the bar hasn’t reached it, you’re under plan. Great.'],
- ['Three key numbers','Daily allowance: what you can spend each day until payday. Commitment: how well you follow the plan. Until payday: days left.'],
- ['This week','What you spent this week and on what, plus what’s left for the month. Log a transaction from here too.'],
- ['Categories vs plan','Your salary is split into categories: spending, saving and an annual fund. Each bar shows how much you used. Tap a category to see its subcategories and budgets; you’ll get a heads-up when a budget is nearly used.'],
+ ['Until payday','How many days until your salary comes in, and the date of your next payday. For spending details, open the Report.'],
+ ['Categories vs plan','Your salary is split into categories: spending, saving and an annual fund. Each bar shows how much you used. Tap a category to see its subcategories and budgets; you’ll get an alert if you go over a category’s budget.'],
  ['My goals','Each goal has a ring with its progress, how much you saved, the monthly amount needed and whether you’re on track.'],
  ['Add button','Log anything here: an expense, a transfer to saving or investing (added to its goal automatically) or extra income. Enter the amount, pick the category, done.'],
  ['Hide button','Want to show the app without revealing your numbers? Tap the eye to hide all amounts and goals, and tap again to show them.'],
@@ -2006,9 +1985,8 @@ const TT={ar:[['هلا فيك 👋','هذي جولة سريعة تشرح لك ا
  ['Salary & payday','First step of the plan: enter your salary and payday; periods and amounts are based on them.'],
  ['Salary split','This bar shows how your salary is split and what’s still unassigned. Give every riyal a job.'],
  ['Plan categories','Set each category by amount or percent and pick its type: Spending limit, Saving for goals and investing, or Annual fund for yearly costs like travel and insurance, which builds up monthly. Tap a category to edit it.'],
- ['Goals summary','Total saved across all goals out of the total target, with the ring showing progress. Below it: how many goals you have and the monthly amount they need, and with the check on, whether your plan covers them.'],
+ ['Goals summary','Total saved across all goals out of the total target, with the ring showing progress. Below it: how many goals you have and the monthly amount they need, and whether your plan covers them.'],
  ['Goal card','Each goal has a ring in its own color and a status next to its name: ahead or behind pace, and by how much. Below: what’s left, the monthly amount needed, the due date and the current stage if it has stages. Tap “Details & edit” to open the goal’s page: progress vs the required path, your monthly deposits and when you’ll get there, with editing from there.'],
- ['Goal check','Turn this on and the app compares what your goals need each month with what your plan sets aside for saving, and tells you if you’re short or have money unassigned.'],
  ['Goals & report','Switch between “My goals” and “Report” at the top. The report gives you the full picture of your goals in charts.'],
  ['Goal health','A score out of 100 that sums up your goals: are they on pace, and does your plan cover them. Below it, “Does your plan cover it?” compares what your goals need each month with what your plan sets aside for saving.'],
  ['When will you reach each goal?','Each goal is a bar to its due date, and the circle shows when you’ll get there at your current monthly share. If the circle is past the bar, you’ll be late, and the late part shows as a red dashed line. Below it: how your monthly saving is split across goals.'],
