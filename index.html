@@ -271,7 +271,9 @@ nav.tabs button svg{transition:transform .15s}
 html:not(.noga) .gaHint{display:none}
 .ga,.galloc,#gSum .gsum,#pGoals{animation:vin .3s ease both}
 .sbud{margin-top:8px;display:grid;gap:6px}
-.sbud .sbr{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px;align-items:center;font-size:14px}
+.sbud .sbi{width:38px;height:38px;flex:none;border-radius:11px;border:1.5px dashed var(--line);background:var(--bg);font-size:19px;display:grid;place-items:center;padding:0;color:var(--mute)}.sbi.has{border-style:solid}
+#icDlg .icg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}#icDlg .icg button{aspect-ratio:1;border:0;border-radius:12px;background:var(--card);font-size:24px;padding:0}#icDlg .icg button.on{outline:2.5px solid var(--em)}#icAuto{width:100%;margin-top:12px}
+.sbr{display:grid;grid-template-columns:38px minmax(0,1fr) 110px;gap:10px;align-items:center;font-size:14px}
 .sbud input{min-height:40px;padding:6px 10px;text-align:center;direction:ltr;font-weight:700}
 .sbud .sbf{font-size:13px}
 details.cat>summary{list-style:none;cursor:pointer}details.cat>summary::-webkit-details-marker{display:none}
@@ -719,6 +721,11 @@ svg .pt{transform-box:fill-box;transform-origin:center;animation:pop .3s .8s bot
   <div class="mgrid" id="mGrid"></div>
   <button type="button" class="btn ghost" id="mNow" data-t="mNow">رجوع للشهر الحالي</button>
 </div></dialog>
+<dialog id="icDlg"><div class="sheet"><div class="grab" aria-hidden="true"></div>
+  <h3><span id="icT"></span><button type="button" class="x" id="icX" data-ta="close">×</button></h3>
+  <div class="icg" id="icG"></div>
+  <button type="button" class="btn ghost" id="icAuto" data-t="icAuto">تلقائي حسب الاسم</button>
+</div></dialog>
 <dialog id="gdDlg"><div class="sheet"><div class="grab" aria-hidden="true"></div>
   <h3><span id="gdT"></span><button type="button" class="x" id="gdX" data-ta="close">×</button></h3>
   <div id="gdBody"></div>
@@ -822,7 +829,7 @@ overIn:['تجاوزت الخطة في: {0}','Over plan in: {0}'],
 thisWeek:['هذا الأسبوع','This week'],noEntries:['لا توجد عمليات بعد','No transactions yet'],lastToday:['آخر عملية اليوم','Last transaction today'],lastAgo:['آخر عملية قبل {0} يوم','Last transaction {0} days ago'],
 wkMonthLeft:['باقي لك هذا الشهر {0} ر.س','{0} SAR left this month'],wkMonthOver:['متجاوز حد الشهر بـ {0} ر.س','{0} SAR over this month\'s limit'],logExp:['+ تسجيل عملية','+ Add transaction'],other:['أخرى','Other'],
 done:['تم ✓','Done ✓'],left:['باقي {0}','{0} left'],over:['متجاوز {0}','Over by {0}'],tSave:['هدف تحويل','Transfer target'],tSpend:['حد صرف','Spending limit'],deletedCats:['عمليات في أقسام محذوفة: {0}','Transactions in deleted categories: {0}'],
-catsVsPlan:['المصاريف','Spending'],hAll:['الكل','All'],noCats:['ما فيه أقسام بعد. ابدأ من الخطة.','No categories yet. Start in the Plan.'],ofN:['من {0}','of {0}'],hTot:['المصروف والمدخر من راتبك هالشهر','Spent & saved from your salary this month'],hBal:['الرصيد','Balance'],hYr:['صُرف هالسنة {0} من {1}','Spent this year {0} of {1}'],hSpent:['صرفت','Spent'],hMoved:['حوّلت','Moved'],hNoSubs:['ما فيه تصنيفات في هالقسم. تقدر تضيفها من الخطة.','No subcategories here yet. Add them in the Plan.'],hOn:['على المسار','On track'],hLate:['متأخر','Behind'],myGoals:['أهدافي','My goals'],
+catsVsPlan:['المصاريف','Spending'],hAll:['الكل','All'],icPick:['اختر أيقونة','Pick an icon'],icFor:['أيقونة «{0}»','Icon for “{0}”'],icAuto:['تلقائي حسب الاسم','Automatic from name'],tourAutoEnd:['اضغط «ابدأ» ونرجعك لتطبيقك عشان تبدأ خطتك من الصفر. وتقدر ترجع لهالجولة ووضع التجربة من الإعدادات متى ما بغيت.','Tap “Start” and we’ll take you to your own empty app so you can build your plan. You can come back to this tour and demo mode from Settings anytime.'],noCats:['ما فيه أقسام بعد. ابدأ من الخطة.','No categories yet. Start in the Plan.'],ofN:['من {0}','of {0}'],hTot:['المصروف والمدخر من راتبك هالشهر','Spent & saved from your salary this month'],hBal:['الرصيد','Balance'],hYr:['صُرف هالسنة {0} من {1}','Spent this year {0} of {1}'],hSpent:['صرفت','Spent'],hMoved:['حوّلت','Moved'],hNoSubs:['ما فيه تصنيفات في هالقسم. تقدر تضيفها من الخطة.','No subcategories here yet. Add them in the Plan.'],hOn:['على المسار','On track'],hLate:['متأخر','Behind'],myGoals:['أهدافي','My goals'],
 ofT:['{0} من {1}','{0} of {1}'],needMonthly:['تحتاج {0} شهريًا','Need {0}/month'],noGoals:['ما أضفت أهداف بعد.','No goals yet.'],addGoalS:['أضف هدف','Add goal'],
 edit:['تعديل','Edit'],linkedTo:['مربوط تلقائيًا: {0}','Auto-linked: {0}'],goalLeft:['{0}% · باقي {1}','{0}% · {1} left'],ghT:['مجموع المدخر للأهداف','Total saved for goals'],ghOf:['من أصل {0} ر.س','of {0} SAR'],ghCnt:['{0} · {1} شهريًا','{0} · {1}/month'],ghOk:['✓ خطتك تكفي أهدافك','✓ Your plan covers your goals'],ghShort:['! ينقصك {0} شهريًا','! {0}/month short'],
 gRem:['الباقي','Left'],gNeedM:['تحتاج شهريًا','Monthly'],gDueT:['الموعد','Due'],gLink2:['مربوط بـ {0}','Linked to {0}'],gNoLink:['غير مربوط بقسم','Not linked'],gDet:['التفاصيل والتعديل ‹','Details & edit ›'],
@@ -887,13 +894,14 @@ copied:['تم النسخ','Copied'],copyFail:['تعذر النسخ','Could not c
 bkSaved:['اختر "حفظ في الملفات" أو iCloud','Choose "Save to Files" or iCloud'],bkFail:['تعذر الحفظ','Could not save'],bkConfirm:['استرجاع النسخة ({0} عملية) سيستبدل البيانات الحالية. متأكد؟','Restoring this backup ({0} transactions) will replace your current data. Continue?'],restored:['تم الاسترجاع ✓','Restored ✓'],badFile:['الملف غير صالح','Invalid file'],
 remWeekly:['ميزانيتي: سجّل عمليات الأسبوع','My Budget: add this week\'s transactions'],remWeeklyD:['افتح ميزانيتي وسجّل كل مصروفاتك وتحويلاتك للأسبوع وشوف التزامك بالخطة.','Open My Budget, add this week\'s expenses and transfers and check your plan.'],
 remPay:['ميزانيتي: نزل الراتب - وزّعه حسب الخطة','My Budget: payday - split your salary'],remPayD:['حوّل مبالغ الادخار والاستثمار أول شي وسجّلها في ميزانيتي.','Move your savings and investments first and log them in My Budget.'],
-csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 36 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 36 · © 2026 ixYSH-apps · All rights reserved']
+csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 37 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 37 · © 2026 ixYSH-apps · All rights reserved']
 };
 const NM={'الالتزامات الثابتة':'Fixed commitments','المصروف الشهري':'Monthly spending','الادخار':'Savings','الاستثمار':'Investing','العائلة والعطاء':'Family & giving','الاحتياجات':'Needs','الرغبات':'Wants','الادخار والاستثمار':'Saving & investing','قسم جديد':'New category',
 'إيجار':'Rent','أقساط':'Installments','فواتير':'Bills','اشتراكات':'Subscriptions','جوال وإنترنت':'Phone & internet','مطاعم':'Restaurants','بنزين':'Fuel','ترفيه':'Entertainment','بقالة':'Groceries','تسوق':'Shopping','قهوة':'Coffee','سفر':'Travel',
 'صندوق الطوارئ':'Emergency fund','ادخار أهداف':'Goal savings','أسهم':'Stocks','صناديق':'Funds','ذهب':'Gold','الأهل':'Family','صدقة':'Charity','هدايا':'Gifts','ادخار':'Saving','استثمار':'Investing','أخرى':'Other','جوال':'Mobile','أكل ومطاعم':'Food & dining','مصاريف غير متوقعة':'Unexpected','تأمين السيارة':'Car insurance','العيد':'Eid','المعيشة':'Living','صندوق المصاريف السنوية':'Annual expenses fund','الزواج':'Wedding','البيت':'House','مكافأة سنوية':'Annual bonus','هدية':'Gift','إعانة من العائلة':'Family support','عمل جانبي':'Side work','بيع':'Sale','استرداد':'Refund'};
 const SRCS=['مكافأة سنوية','هدية','إعانة من العائلة','عمل جانبي','بيع','استرداد','أخرى'];
 const DAYS={ar:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']};
+const FIRST_RUN=!localStorage.getItem('mz.settings')&&!localStorage.getItem('mz.exp')&&localStorage.getItem('mz.tourSeen')!=='true'&&localStorage.getItem('mz.demo')!=='true';
 const DEMO=(()=>{try{return JSON.parse(localStorage.getItem('mz.demo'))===true}catch{return false}})(),DK=['mz.settings','mz.exp','mz.lastBk','mz.ga'],lk=k=>DEMO&&DK.includes(k)?'mzd.'+k.slice(3):k;
 const ls={get(k,f){try{const v=localStorage.getItem(lk(k));return v?JSON.parse(v):f}catch{return f}},set(k,v){try{localStorage.setItem(lk(k),JSON.stringify(v))}catch{}}};
 let PRIV=ls.get('mz.priv',false)===true;
@@ -1179,7 +1187,7 @@ function renderCats(){const C=S.C,el=$('catList');if(!C)return;if(!C.cats.length
     const vals=keys.map(k=>[k,isF?fundYr(c,k):(c.subSp[k]||0),+bud[k]||0]),tot=isF?fundYr(c):c.spent;
     if(c.type==='save'&&!keys.length)for(const g of (S.set.goals||[]).filter(g=>g.link?.cat===c.id))vals.push(['',sumBy(S.exp.filter(e=>e.cat===c.id&&e.goal===g.id),e=>e.amt),shareAt(g,period(S.off).s),g.name]);
     const rest=tot-sumBy(vals,x=>x[1]);if(rest>.5)vals.push(['',rest,0]);
-    const tiles=vals.map(([k,v,B,gn])=>{const nm=gn||(k?tn(k):t('other')),ge=gn&&(gn.match(/\p{Extended_Pictographic}/u)||[])[0],em=ge||((k||gn)&&QEMO.find(([r])=>r.test(k||gn))?.[1]);
+    const tiles=vals.map(([k,v,B,gn])=>{const nm=gn||(k?tn(k):t('other')),ge=gn&&(gn.match(/\p{Extended_Pictographic}/u)||[])[0],em=ge||(k?subIcon(c,k):gn&&QEMO.find(([r])=>r.test(gn))?.[1]);
       return `<button type="button" class="ht" data-qk="${esc(c.id+'|'+k)}">${hRing(B?v/B:(tot?v/tot:0),B?stC(v,B):c.color,68,6,em||`<span style="color:${c.color};font-size:20px">${esc([...nm][0]||'?')}</span>`)}<b>${esc(nm)}</b><span>${B?amt(v,B):`<b class="num">${fmt(v)}</b>`}</span></button>`}).join('');
     body=`<div class="hsum">${head}</div>${tiles?`<div class="hgr">${tiles}</div>`:`<p class="hnote">${t('hNoSubs')}</p>`}`}
   el.innerHTML=tabs+`<div class="hbox">${body}</div>`+(C.other?`<div class="meta">${t('deletedCats',fmt(C.other))}</div>`:'');
@@ -1524,7 +1532,7 @@ const tLbl=ty=>t(ty==='fund'?'tFundL':ty==='save'?'tSaveL':'tSpendL');
 function updCatSum(box){const c=draftCats[+box.dataset.i];if(!c)return;const sal=+$('sSalary').value||0;box.querySelector('[data-cn]').textContent=tn(c.name)||'—';box.querySelector('[data-cs]').textContent=t('pcSum',tLbl(c.type),fmt(sal*(+c.pct||0)/100),pf(c.pct))}
 function sbHTML(c){
   if(!c.subs.length)return '';const b=c.budgets||{};
-  return `<div class="note" style="margin:0">${t(c.type==='fund'?'sbTY':'sbT')}</div>${c.subs.map(sb=>`<div class="sbr"><span>${esc(tn(sb))}</span><input data-k="sb" data-sub="${esc(sb)}" type="number" inputmode="decimal" min="0" value="${+b[sb]||''}" placeholder="—"></div>`).join('')}<div class="sbf"></div>`;
+  return `<div class="note" style="margin:0">${t(c.type==='fund'?'sbTY':'sbT')}</div>${c.subs.map(sb=>`<div class="sbr"><button type="button" class="sbi ${c.icons?.[sb]?'has':''}" data-sbi="${esc(sb)}" aria-label="${esc(t('icPick'))}">${subIcon(c,sb)||'＋'}</button><span>${esc(tn(sb))}</span><input data-k="sb" data-sub="${esc(sb)}" type="number" inputmode="decimal" min="0" value="${+b[sb]||''}" placeholder="—"></div>`).join('')}<div class="sbf"></div>`;
 }
 function updSB(box){
   const c=draftCats[+box.dataset.i],f=box.querySelector('.sbf');if(!f)return;const sal=+$('sSalary').value||0,plan=sal*(+c.pct||0)/100,b=c.budgets||{},sum=sumBy(c.subs,k=>+b[k]||0);
@@ -1559,13 +1567,20 @@ function autoGoal(){
   return (gs.find(g=>g.link.sub&&g.link.sub===F.sub)||gs.find(g=>!g.link.sub))?.id||'';
 }
 const QEMO=[[/بقال|سوبر|تموين|grocer/i,'🛒'],[/قهو|كوفي|coffee/i,'☕'],[/بنزين|وقود|fuel|gas/i,'⛽'],[/مطعم|مطاعم|أكل|اكل|وجب|food|restaur|dining/i,'🍽️'],[/توصيل|deliver/i,'🛵'],[/جوال|اتصال|انترنت|إنترنت|phone|mobile|internet/i,'📱'],[/ترفي|سينما|entertain/i,'🎬'],[/ملابس|لبس|cloth/i,'👕'],[/صح|صيدل|دواء|علاج|health|pharm/i,'💊'],[/سيار|صيان|car|maint/i,'🚗'],[/فاتور|كهرب|ماء|bill|electric|util/i,'🧾'],[/هدي|gift/i,'🎁'],[/سفر|رحل|travel|trip/i,'✈️'],[/سكن|إيجار|ايجار|rent|hous/i,'🏠'],[/اشتراك|subscr/i,'🔁'],[/تعليم|دورة|كتب|educ|course|book/i,'📚'],[/استثمار|invest/i,'📈'],[/ادخار|طوارئ|saving|emerg/i,'💰'],[/عائل|أهل|اهل|family/i,'👪'],[/تسوق|shop/i,'🛍️'],[/رياض|نادي|gym|sport/i,'🏋️']];
+const subIcon=(c,sb)=>c?.icons?.[sb]||(sb&&QEMO.find(([r])=>r.test(sb))?.[1])||'';
+const ICONS='🛒 🍽️ ☕ 🍔 🍕 🥤 🛵 ⛽ 🚗 🔧 🚕 🚌 ✈️ 🏨 🧳 🏠 💡 💧 📶 📱 💻 🎬 🎮 🎵 📚 🎓 🏋️ ⚽ 💊 🩺 💇 👕 👟 💍 🎁 🎉 👶 🧸 🐾 🌱 🧾 💳 🏦 💰 📈 🪙 🛡️ 🕌 🤲 ❤️ 🧴 🧹 🛍️ 📦 🎨 📸 🍼 💼 📅 ⭐'.split(' ');
+let IC=null;
+function openIc(box,sb){const c=draftCats[+box.dataset.i];if(!c)return;IC={box,sb};$('icT').textContent=t('icFor',tn(sb));
+  $('icG').innerHTML=ICONS.map(x=>`<button type="button" data-ic="${x}" class="${c.icons?.[sb]===x?'on':''}">${x}</button>`).join('');$('icDlg').showModal()}
+function setIc(x){if(!IC)return;const c=draftCats[+IC.box.dataset.i],ic={...(c.icons||{})};if(x)ic[IC.sb]=x;else delete ic[IC.sb];c.icons=ic;
+  IC.box.querySelector('[data-sbw]').innerHTML=sbHTML(c);updSB(IC.box);closeSheet($('icDlg'));IC=null}
 function renderQAdd(){const w=$('qAdd');w.hidden=S.off!==0||!S.set.cats.length;if(w.hidden)return;
   const since=ymd(new Date(Date.now()-120*864e5)),cnt={};
   for(const e of local.all()){if(e.kind==='inc'||!e.sub||e.date<since||!catOf(e.cat))continue;const k=e.cat+'|'+e.sub;cnt[k]=(cnt[k]||0)+1}
   let L=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
   for(const c of S.set.cats.filter(c=>c.type==='spend'))for(const sb of c.subs||[])if(L.length<6&&!L.includes(c.id+'|'+sb))L.push(c.id+'|'+sb);
   L=L.slice(0,8);
-  $('qRow').innerHTML=`<button type="button" class="nw" data-go="add"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg></i><span>${t('qaNew')}</span></button>`+L.map(k=>{const [cid,sb]=[k.slice(0,k.indexOf('|')),k.slice(k.indexOf('|')+1)],c=catOf(cid),em=QEMO.find(([r])=>r.test(sb))?.[1],col=c.color||'var(--em)';
+  $('qRow').innerHTML=`<button type="button" class="nw" data-go="add"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg></i><span>${t('qaNew')}</span></button>`+L.map(k=>{const [cid,sb]=[k.slice(0,k.indexOf('|')),k.slice(k.indexOf('|')+1)],c=catOf(cid),em=subIcon(c,sb),col=c.color||'var(--em)';
     return `<button type="button" data-qk="${esc(k)}"><i style="background:color-mix(in srgb,${col} 16%,transparent);color:${col}">${em||esc([...tn(sb)][0]||'?')}</i><span>${esc(tn(sb))}</span></button>`}).join('');
 }
 function openAdd(e,kind,pre){
@@ -1731,6 +1746,7 @@ document.addEventListener('click',ev=>{
   else if(d.fg!==undefined){F.goal=d.fg;drawF()}
   else if(d.qk){const i=d.qk.indexOf('|');openAdd(null,'tx',{cat:d.qk.slice(0,i),sub:d.qk.slice(i+1)})}
   else if(d.ct){S.ct=d.ct;renderCats()}
+  else if(d.sbi!==undefined&&b.closest('.pedit')){openIc(b.closest('.pedit'),d.sbi)}
   else if(d.gv){setGV(d.gv)}
   else if(d.gd){openGD(d.gd)}
   else if(d.eg){if($('gdDlg').open)closeSheet($('gdDlg'));openGoal((S.set.goals||[]).find(g=>g.id===d.eg));if(d.gmv)setTimeout(()=>{$('gsM').open=true;$('gMv').scrollIntoView({block:'center'});$('gMv').focus()},350);if(d.gfocus)setTimeout(()=>{$('gsL').open=true;$('gMonthly').scrollIntoView({block:'center'});$('gMonthly').focus()},350)}
@@ -1756,6 +1772,8 @@ $('fDel').onclick=async()=>{const e=local.all().find(x=>x.id===S.editId);if(!e)r
 $('tBtn').onclick=async()=>{const u=undo;undo=null;$('toast').classList.remove('on');u&&await u()};
 $('mons').onclick=()=>{MY=pMid(S.off).getFullYear();drawMGrid();$('mDlg').showModal()};
 $('mX').onclick=()=>closeSheet($('mDlg'));
+$('icX').onclick=()=>closeSheet($('icDlg'));$('icAuto').onclick=()=>setIc('');
+$('icG').onclick=e=>{const b=e.target.closest('[data-ic]');if(b)setIc(b.dataset.ic)};
 $('mYP').onclick=()=>{MY--;drawMGrid()};$('mYN').onclick=()=>{MY++;drawMGrid()};
 $('mGrid').onclick=e=>{const b=e.target.closest('[data-mo]');if(!b)return;const o=+b.dataset.mo;closeSheet($('mDlg'));if(o!==S.off){S.off=o;load();flash()}};
 $('mNow').onclick=()=>{closeSheet($('mDlg'));if(S.off!==0){S.off=0;load();flash()}};
@@ -2036,6 +2054,9 @@ $('demoBtn').onclick=async()=>{
   localStorage.setItem('mzd.settings',JSON.stringify(d.settings));localStorage.setItem('mzd.exp',JSON.stringify(d.exp));localStorage.setItem('mzd.ga','true');
   localStorage.setItem('mz.demo','true');if(!ls.get('mz.tourSeen',false))localStorage.setItem('mz.tourGo','true');location.reload()};
 $('dbExit').onclick=()=>$('demoBtn').click();
+function demoOff(){for(const k of DK)localStorage.removeItem('mzd.'+k.slice(3));localStorage.setItem('mz.demo','false');location.reload()}
+if(FIRST_RUN){const d=makeDemo();localStorage.setItem('mzd.settings',JSON.stringify(d.settings));localStorage.setItem('mzd.exp',JSON.stringify(d.exp));localStorage.setItem('mzd.ga','true');
+  localStorage.setItem('mz.demo','true');localStorage.setItem('mz.tourGo','true');localStorage.setItem('mz.autoTour','true');location.reload()}
 const TOUR=[['home',null],['home','#mons'],['home','.segw'],['home','.hero'],['home','#payBox'],['home','#qAdd'],['home','#catList'],['home','#goalMini'],['home','#fab'],['home','#eyeBtn'],['home','#setBtn'],
   ['home','#rMode','dash'],['home','#dK','dash'],['log','#logList'],['plan','#v-plan .gsec.open'],['plan','.alloc'],['plan','#pList'],['goals','#gHero'],['goals','#goalList .gc'],['goals','#gSeg'],['goals','#gvRep .ghc','rep'],['goals','#gvRep .gtl','rep'],['set','#prvGrp'],['set','#dataGrp'],['set','#syncGrp'],['home',null]];
 const TT={ar:[['هلا فيك 👋','هذي جولة سريعة تشرح لك التطبيق خانة خانة. الأرقام اللي بتشوفها وهمية للتعلّم، فجرّب براحتك. اضغط «التالي».'],
@@ -2054,7 +2075,7 @@ const TT={ar:[['هلا فيك 👋','هذي جولة سريعة تشرح لك ا
  ['السجل','كل عملياتك مرتبة بالأيام. اضغط على أي عملية لتعديلها، واسحبها يمين أو يسار لحذفها، وتقدر تبحث وتفلتر بالقسم من فوق. ولو سجلت عملية بتاريخ بعد الراتب الجاي، تطلع فوق بعلامة «فترة الراتب الجاية» وتقدر تعدلها أو تحذفها.'],
  ['الراتب ويوم نزوله','أول خطوة في الخطة: تكتب راتبك ويوم نزوله، وعلى أساسها تنحسب الفترات والمبالغ كلها.'],
  ['توزيع الراتب','هذا الشريط يبين كيف راتبك موزع على الأقسام، وكم باقي ما وزعته. الهدف إن كل ريال يكون له مكان.'],
- ['أقسام الخطة','كل قسم تحدده بمبلغ أو نسبة وتختار نوعه: «حد صرف» للمصاريف، و«ادخار» للأهداف والاستثمار، و«صندوق سنوي» للمصاريف اللي تجي مرة بالسنة مثل السفر والتأمين، ويتجمع لها شهريًا. اضغط على أي قسم لتعديله.'],
+ ['أقسام الخطة','كل قسم تحدده بمبلغ أو نسبة وتختار نوعه: «حد صرف» للمصاريف، و«ادخار» للأهداف والاستثمار، و«صندوق سنوي» للمصاريف اللي تجي مرة بالسنة مثل السفر والتأمين، ويتجمع لها شهريًا. اضغط على أي قسم لتعديله، وجنب كل تصنيف مربع تختار منه أيقونته.'],
  ['ملخص الأهداف','هنا مجموع اللي جمعته لكل أهدافك من المبلغ المستهدف، والدائرة تبين النسبة. وتحتها كم هدف عندك وكم تحتاج تحط لها شهريًا، وهل خطتك تكفيها.'],
  ['بطاقة الهدف','كل هدف له دائرة بلونه تبين نسبة الإنجاز، وجنب اسمه حالة: متقدم أو متأخر عن المسار وبكم. وتحت: الباقي، وكم تحتاج شهريًا، والموعد، والمرحلة الحالية إذا قسمته مراحل. واضغط «التفاصيل والتعديل» تفتح صفحة الهدف: رسم تقدمه مقابل المسار، وإيداعاتك الشهرية، ومتى بتوصل، ومنها تعدله.'],
  ['أهدافي والتقرير','فوق تتنقل بين «أهدافي» و«التقرير». التقرير يعطيك صورة كاملة عن أهدافك بالرسوم.'],
@@ -2080,7 +2101,7 @@ const TT={ar:[['هلا فيك 👋','هذي جولة سريعة تشرح لك ا
  ['History','All transactions by day. Tap one to edit, swipe it to delete, and search or filter by category at the top. Anything dated after your next payday shows at the top, marked “next pay period”, so you can edit or delete it.'],
  ['Salary & payday','First step of the plan: enter your salary and payday; periods and amounts are based on them.'],
  ['Salary split','This bar shows how your salary is split and what’s still unassigned. Give every riyal a job.'],
- ['Plan categories','Set each category by amount or percent and pick its type: Spending limit, Saving for goals and investing, or Annual fund for yearly costs like travel and insurance, which builds up monthly. Tap a category to edit it.'],
+ ['Plan categories','Set each category by amount or percent and pick its type: Spending limit, Saving for goals and investing, or Annual fund for yearly costs like travel and insurance, which builds up monthly. Tap a category to edit it; the box next to each subcategory lets you pick its icon.'],
  ['Goals summary','Total saved across all goals out of the total target, with the ring showing progress. Below it: how many goals you have and the monthly amount they need, and whether your plan covers them.'],
  ['Goal card','Each goal has a ring in its own color and a status next to its name: ahead or behind pace, and by how much. Below: what’s left, the monthly amount needed, the due date and the current stage if it has stages. Tap “Details & edit” to open the goal’s page: progress vs the required path, your monthly deposits and when you’ll get there, with editing from there.'],
  ['Goals & report','Switch between “My goals” and “Report” at the top. The report gives you the full picture of your goals in charts.'],
@@ -2092,7 +2113,7 @@ const TT={ar:[['هلا فيك 👋','هذي جولة سريعة تشرح لك ا
  ['All set! 🎉','Try logging a transaction with the + button and explore. When you’re done, go to Settings and tap “Exit demo mode”.']]};
 let TI=-1,TD=1;
 function tourStart(){TI=-1;TD=1;$('tour').hidden=false;tourGo(0)}
-function tourEnd(){$('tour').hidden=true;TI=-1;ls.set('mz.tourSeen',true);setGV('list');markHV('sum');go('home')}
+function tourEnd(){$('tour').hidden=true;TI=-1;ls.set('mz.tourSeen',true);if(DEMO&&localStorage.getItem('mz.autoTour')==='true'){localStorage.removeItem('mz.autoTour');demoOff();return}setGV('list');markHV('sum');go('home')}
 async function tourGo(i){
   if(i<0)i=0;if(i>=TOUR.length)return tourEnd();TD=i>=TI?1:-1;TI=i;
   const [v,sel,hv]=TOUR[i];if(S.view!==v)go(v);
@@ -2110,7 +2131,7 @@ async function tourGo(i){
     cd.style.top=cd.style.bottom='';if(H-bot>250)cd.style.top=(bot+12)+'px';else if(top>250)cd.style.bottom=(H-top+12)+'px';else cd.style.bottom='96px'}
   else{Object.assign(hl.style,{top:H/2+'px',left:W/2+'px',width:'0px',height:'0px'});hl.classList.add('none');cd.style.bottom='';cd.style.top=Math.max(80,H/2-130)+'px'}
   const T=TT[LANG]||TT.ar,last=i===TOUR.length-1,tx=T[i];
-  $('tStep').textContent=t('tOf',i+1,TOUR.length);$('tH').textContent=tx[0];$('tP').textContent=last&&!DEMO?tx[1].split(LANG==='en'?' When':' ولما')[0]:tx[1];
+  $('tStep').textContent=t('tOf',i+1,TOUR.length);$('tH').textContent=tx[0];$('tP').textContent=last&&DEMO&&localStorage.getItem('mz.autoTour')==='true'?t('tourAutoEnd'):last&&!DEMO?tx[1].split(LANG==='en'?' When':' ولما')[0]:tx[1];
   $('tBar').style.width=((i+1)/TOUR.length*100)+'%';$('tPrev').hidden=i===0;$('tNext').textContent=t(last?'tDone':'tNext');$('tSkip').hidden=last;
 }
 $('tNext').onclick=()=>tourGo(TI+1);$('tPrev').onclick=()=>tourGo(TI-1);$('tSkip').onclick=tourEnd;
