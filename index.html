@@ -43,9 +43,6 @@ button{cursor:pointer}
 header{background:var(--bg);color:var(--ink);padding:calc(10px + env(safe-area-inset-top)) 0 4px}
 body::before{content:'';position:fixed;top:0;inset-inline:0;height:env(safe-area-inset-top);background:light-dark(#0f6b55,var(--bg));z-index:60;pointer-events:none}
 .hrow{padding:0 16px}.logo{width:40px;height:40px;border-radius:12px;background:var(--em);color:#fff;display:grid;place-items:center;flex:none}.logo svg{width:21px;height:21px}
-.mons{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:14px 16px 2px;max-width:760px;margin:auto;scroll-padding:16px}.mons::-webkit-scrollbar{display:none}
-.mons button{flex:none;border:0;border-radius:999px;padding:8px 15px;font-size:14px;background:var(--card);color:var(--mute);min-height:38px;transition:background .2s,color .2s}
-.mons button.on{background:var(--em);color:#fff;font-weight:700}.mons button:disabled{opacity:.4}
 .hbtns{display:flex;gap:8px}
 html.priv input[inputmode=decimal]:not(:focus){filter:blur(6px)}html.priv #addGoal{display:none}
 .lockc{display:grid;justify-items:center;gap:4px;text-align:center;padding:22px 14px}.lockc svg{width:30px;height:30px;color:var(--mute)}.lockc small{color:var(--mute)}.lockc .btn{margin-top:8px}
@@ -58,7 +55,21 @@ html.priv input[inputmode=decimal]:not(:focus){filter:blur(6px)}html.priv #addGo
 .tstep{font-size:12px;color:var(--em);font-weight:700}.tcard h4{margin:4px 0 6px;font-size:18px}.tcard p{margin:0;font-size:15px;line-height:1.75}
 .tbar{height:4px;background:var(--line);border-radius:4px;margin-top:14px;overflow:hidden}.tbar i{display:block;height:100%;background:var(--em);transition:width .3s}
 .tacts{display:flex;gap:8px;align-items:center;margin-top:12px}.tacts span{flex:1}#tSkip{background:none;border:0;color:var(--mute);font-size:14px;padding:8px 4px}
-.perl{font-size:12.5px;color:var(--mute);padding:8px 20px 0;max-width:760px;margin:auto}
+.mpk{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px 0;max-width:760px;margin:auto}
+.mpick{display:flex;align-items:center;gap:8px;border:0;background:var(--card);color:var(--ink);border-radius:999px;padding:9px 12px;font:inherit;font-weight:700;font-size:16px;min-height:42px;transition:transform .15s}
+.mpick:active{transform:scale(.96)}.mpick i{display:grid;color:var(--em)}.mpick svg{width:18px;height:18px}
+.perl{font-size:13px;color:var(--mute);text-align:end}
+#mDlg .yr{display:flex;align-items:center;justify-content:space-between;margin:4px 0 12px}#mDlg .yr b{font-size:18px}
+#mDlg .yr button{width:38px;height:38px;border-radius:50%;border:0;background:var(--card);color:var(--ink);display:grid;place-items:center}#mDlg .yr button:disabled{opacity:.3}#mDlg .yr svg{width:20px;height:20px}
+:root[dir=ltr] #mDlg .yr svg{transform:scaleX(-1)}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mgrid button{border:0;background:var(--card);color:var(--ink);border-radius:14px;padding:10px 12px;display:grid;gap:3px;text-align:start;font:inherit;font-size:15px;min-height:62px;transition:transform .15s,background .2s}
+.mgrid button:active{transform:scale(.95)}.mgrid button b{display:flex;align-items:center;gap:6px}
+.mgrid button small{font-size:12px;color:var(--mute)}.mgrid .d{width:8px;height:8px;border-radius:50%;flex:none}
+.mgrid button.on{background:var(--em);color:#fff}.mgrid button.on small{color:#fffc}.mgrid button.on .d{background:#fff!important}
+.mgrid button:disabled{opacity:.35}
+#mNow{width:100%;margin-top:12px}
+html.priv .mgrid small{filter:blur(5px)}
 .hrow{display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:760px;margin:auto}
 header h1{margin:0;font-size:24px;font-weight:700}
 .thm{background:var(--card);border:0;color:var(--ink);width:40px;height:40px;border-radius:50%;display:grid;place-items:center}.thm svg{width:20px;height:20px}
@@ -439,8 +450,7 @@ svg .pt{transform-box:fill-box;transform-origin:center;animation:pop .3s .8s bot
     <div class="hl"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M16 13h2M3 10h18M7 6V4h10v2"/></svg></span><h1 data-t="app">ميزانيتي</h1></div>
     <div class="hbtns"><button class="thm" id="eyeBtn" data-ta="privT"></button><button class="thm" id="thm" data-ta="theme"></button><button class="thm" id="setBtn" data-v="set" data-ta="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
   </div>
-  <div class="mons" id="mons" role="tablist"></div>
-  <div class="perl" id="pLbl"></div>
+  <div class="mpk"><button type="button" class="mpick" id="mons" aria-haspopup="dialog"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><b id="mLbl"></b><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></i></button><span class="perl" id="pLbl"></span></div>
 </header>
 
 <main>
@@ -687,6 +697,12 @@ svg .pt{transform-box:fill-box;transform-origin:center;animation:pop .3s .8s bot
   <div class="acts" id="gDelW" hidden><button type="button" class="btn bad" id="gDel" data-t="delGoal">حذف الهدف</button></div>
 </form></dialog>
 
+<dialog id="mDlg"><div class="sheet"><div class="grab" aria-hidden="true"></div>
+  <h3><span data-t="mPickT">اختر الشهر</span><button type="button" class="x" id="mX" data-ta="close">×</button></h3>
+  <div class="yr"><button type="button" id="mYP" data-ta="prevY"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button><b id="mY"></b><button type="button" id="mYN" data-ta="nextY"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button></div>
+  <div class="mgrid" id="mGrid"></div>
+  <button type="button" class="btn ghost" id="mNow" data-t="mNow">رجوع للشهر الحالي</button>
+</div></dialog>
 <dialog id="gdDlg"><div class="sheet"><div class="grab" aria-hidden="true"></div>
   <h3><span id="gdT"></span><button type="button" class="x" id="gdX" data-ta="close">×</button></h3>
   <div id="gdBody"></div>
@@ -777,7 +793,7 @@ tourT:['الجولة التعليمية','Guided tour'],tourS:['شرح كل خا
 demoBar:['🎓 وضع التجربة · بيانات وهمية','🎓 Demo mode · sample data'],
 demoEnterQ:['بيتحول التطبيق لبيانات وهمية تجرّب فيها كل شي، مع جولة تعليمية.\n\nبياناتك الحقيقية تبقى محفوظة وما تتغير، وترجع لها من «إنهاء وضع التجربة».\n\nتبدأ؟','The app will switch to sample data with a guided tour.\n\nYour real data stays safe and unchanged; return to it with "Exit demo mode".\n\nStart?'],
 tNext:['التالي','Next'],tPrev:['السابق','Back'],tSkip:['تخطي','Skip'],tDone:['ابدأ','Start'],tOf:['الخطوة {0} من {1}','Step {0} of {1}'],
-leftLbl:['المتبقي','Left'],spentS:['المصروف','Spent'],ofPlan:['من {0} ر.س','of {0} SAR'],perL:['الفترة: {0}','Period: {0}'],overLbl:['متجاوز بـ','Over by'],
+leftLbl:['المتبقي','Left'],spentS:['المصروف','Spent'],ofPlan:['من {0} ر.س','of {0} SAR'],perL:['الفترة: {0}','Period: {0}'],mPickT:['اختر الشهر','Pick a month'],mNow:['رجوع للشهر الحالي','Back to this month'],mNone:['لا عمليات','No entries'],mSpentP:['صرفت {0}%','Spent {0}%'],prevY:['السنة السابقة','Previous year'],nextY:['السنة التالية','Next year'],overLbl:['متجاوز بـ','Over by'],
 startHint:['ابدأ بإدخال راتبك وتوزيعه من تبويب الخطة','Start by entering your salary in the Plan tab'],
 spentOf:['صرفت {0} من {1} ر.س','Spent {0} of {1} SAR'],ended:['فترة منتهية','Period ended'],faster:['أسرع من خطتك بـ {0}%','{0}% ahead of plan'],slower:['أبطأ من خطتك بـ {0}%، ممتاز','{0}% under plan, great'],onPlan:['ماشي على الخطة','On track'],
 spentP:['صرفت {0}%','Spent {0}%'],timeP:['مر {0}% من الفترة','{0}% of period passed'],days:['{0} يوم','{0} days'],
@@ -855,7 +871,7 @@ copied:['تم النسخ','Copied'],copyFail:['تعذر النسخ','Could not c
 bkSaved:['اختر "حفظ في الملفات" أو iCloud','Choose "Save to Files" or iCloud'],bkFail:['تعذر الحفظ','Could not save'],bkConfirm:['استرجاع النسخة ({0} عملية) سيستبدل البيانات الحالية. متأكد؟','Restoring this backup ({0} transactions) will replace your current data. Continue?'],restored:['تم الاسترجاع ✓','Restored ✓'],badFile:['الملف غير صالح','Invalid file'],
 remWeekly:['ميزانيتي: سجّل عمليات الأسبوع','My Budget: add this week\'s transactions'],remWeeklyD:['افتح ميزانيتي وسجّل كل مصروفاتك وتحويلاتك للأسبوع وشوف التزامك بالخطة.','Open My Budget, add this week\'s expenses and transfers and check your plan.'],
 remPay:['ميزانيتي: نزل الراتب - وزّعه حسب الخطة','My Budget: payday - split your salary'],remPayD:['حوّل مبالغ الادخار والاستثمار أول شي وسجّلها في ميزانيتي.','Move your savings and investments first and log them in My Budget.'],
-csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 33 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 33 · © 2026 ixYSH-apps · All rights reserved']
+csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 34 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 34 · © 2026 ixYSH-apps · All rights reserved']
 };
 const NM={'الالتزامات الثابتة':'Fixed commitments','المصروف الشهري':'Monthly spending','الادخار':'Savings','الاستثمار':'Investing','العائلة والعطاء':'Family & giving','الاحتياجات':'Needs','الرغبات':'Wants','الادخار والاستثمار':'Saving & investing','قسم جديد':'New category',
 'إيجار':'Rent','أقساط':'Installments','فواتير':'Bills','اشتراكات':'Subscriptions','جوال وإنترنت':'Phone & internet','مطاعم':'Restaurants','بنزين':'Fuel','ترفيه':'Entertainment','بقالة':'Groceries','تسوق':'Shopping','قهوة':'Coffee','سفر':'Travel',
@@ -917,14 +933,19 @@ function periodsSince(d){let n=0;for(let o=0;o>-600;o--){if(period(o).s<d)break;
 function fundBal(c,sal=+S.set.salary||0){const st=c.fundStart||period(0).s;return (+c.fundBal||0)+sal*(+c.pct||0)/100*periodsSince(st)-sumBy(local.all().filter(e=>e.kind!=='inc'&&e.cat===c.id&&e.date>=st),e=>e.amt)}
 const cName=c=>c?tn(c.name):t('deletedCat');
 
-function drawMons(){
-  const el=$('mons'),cy=new Date().getFullYear(),fe=local.all().reduce((a,e)=>e.date<a?e.date:a,ymd(new Date()));
-  const n=Math.min(36,Math.max(5,periodsSince(fe)-1,-S.off));
-  if(el._k!==n+'|'+S.off+'|'+LANG+'|'+S.set.payday){el._k=n+'|'+S.off+'|'+LANG+'|'+S.set.payday;
-    let h='';for(let o=-n;o<=1;o++){const q=period(o),m=new Date((q.sd.getTime()+q.ed.getTime())/2);
-      h+=`<button type="button" role="tab" data-poff="${o}" class="${o===S.off?'on':''}" ${o>0?'disabled':''}>${m.toLocaleDateString(LANG==='en'?'en-GB':'ar-SA-u-ca-gregory-nu-latn',m.getFullYear()===cy?{month:'long'}:{month:'long',year:'numeric'})}</button>`}
-    el.innerHTML=h;const b=el.querySelector('.on');if(b)el.scrollLeft+=b.getBoundingClientRect().left-el.getBoundingClientRect().left-(el.clientWidth-b.offsetWidth)/2}
-}
+const pMid=o=>{const q=period(o);return new Date((q.sd.getTime()+q.ed.getTime())/2)},LOC=()=>LANG==='en'?'en-GB':'ar-SA-u-ca-gregory-nu-latn';
+function drawMons(){$('mLbl').textContent=pMid(S.off).toLocaleDateString(LOC(),{month:'long',year:'numeric'})}
+let MY=0;
+function drawMGrid(){const cy=pMid(0).getFullYear(),fe=local.all().reduce((a,e)=>e.date<a?e.date:a,ymd(new Date())),fy=Math.min(cy,parse(fe).getFullYear());
+  $('mY').textContent=MY;$('mYP').disabled=MY<=fy;$('mYN').disabled=MY>=cy;
+  const map={};for(let o=1;o>-600;o--){const m=pMid(o);if(m.getFullYear()<MY)break;if(m.getFullYear()===MY)map[m.getMonth()]=o}
+  const sal=+S.set.salary||0,plan=sal*sumBy(S.set.cats.filter(c=>c.type==='spend'),c=>+c.pct||0)/100,all=local.all();
+  let h='';for(let i=0;i<12;i++){const o=map[i],nm=new Date(MY,i,15).toLocaleDateString(LOC(),{month:'long'});
+    if(o===undefined||o>0){h+=`<button type="button" disabled><b>${nm}</b><small>—</small></button>`;continue}
+    const q=period(o),ents=all.filter(e=>e.date>=q.s&&e.date<=q.e),sp=sumBy(ents.filter(e=>e.kind!=='inc'&&isSpend(e)),e=>e.amt);
+    const pc=plan?Math.round(sp/plan*100):null,dot=!ents.length?'var(--line)':pc!==null&&pc>100?'var(--bad)':'var(--em)';
+    h+=`<button type="button" data-mo="${o}" class="${o===S.off?'on':''}"><b>${nm}<span class="d" style="background:${dot}"></span></b><small>${!ents.length?t('mNone'):pc!==null?t('mSpentP',pc):fmt(sp)+' '+t('sarU')}</small></button>`}
+  $('mGrid').innerHTML=h;$('mNow').hidden=S.off===0}
 function period(off){
   const P=Math.min(28,Math.max(1,+S.set.payday||27)),n=new Date();
   let s=n.getDate()>=P?new Date(n.getFullYear(),n.getMonth(),P):new Date(n.getFullYear(),n.getMonth()-1,P);
@@ -966,7 +987,7 @@ function anim(e,to,f=fmt,suf=''){
 }
 function render(){
   const C=calc(),{p}=C;
-  $('pLbl').textContent=t('perL',dLbl(p.s)+' – '+dLbl(p.e));drawMons();
+  $('pLbl').textContent=dLbl(p.s)+' – '+dLbl(p.e);drawMons();
   const left=C.spPlan-C.spSpent,spentP=C.spPlan?C.spSpent/C.spPlan:0;
   $('hLbl').textContent=t(left<0?'overLbl':'leftLbl');
   anim($('hLeft'),Math.abs(left));anim($('hSpent'),C.spSpent);
@@ -1708,7 +1729,11 @@ $('fSave').onclick=()=>saveF(false);$('fMore').onclick=()=>saveF(true);
 $('fAdd').onsubmit=e=>{e.preventDefault();saveF(false)};
 $('fDel').onclick=async()=>{const e=local.all().find(x=>x.id===S.editId);if(!e)return;await delExp(e.id);closeSheet($('dlg'));toast(t('deletedT',fmt(e.amt)),()=>putExp(e))};
 $('tBtn').onclick=async()=>{const u=undo;undo=null;$('toast').classList.remove('on');u&&await u()};
-$('mons').onclick=e=>{const b=e.target.closest('[data-poff]');if(!b||b.disabled)return;const o=+b.dataset.poff;if(o!==S.off&&o<=0){S.off=o;load();flash()}};
+$('mons').onclick=()=>{MY=pMid(S.off).getFullYear();drawMGrid();$('mDlg').showModal()};
+$('mX').onclick=()=>closeSheet($('mDlg'));
+$('mYP').onclick=()=>{MY--;drawMGrid()};$('mYN').onclick=()=>{MY++;drawMGrid()};
+$('mGrid').onclick=e=>{const b=e.target.closest('[data-mo]');if(!b)return;const o=+b.dataset.mo;closeSheet($('mDlg'));if(o!==S.off){S.off=o;load();flash()}};
+$('mNow').onclick=()=>{closeSheet($('mDlg'));if(S.off!==0){S.off=0;load();flash()}};
 $('rPrev').onclick=()=>{S.roff--;renderDash();flash()};
 $('rNext').onclick=()=>{if(S.roff<0){S.roff++;renderDash();flash()}};
 $('q').oninput=renderLog;
@@ -1989,7 +2014,7 @@ $('dbExit').onclick=()=>$('demoBtn').click();
 const TOUR=[['home',null],['home','#mons'],['home','.segw'],['home','.hero'],['home','#payBox'],['home','#qAdd'],['home','#catList'],['home','#goalMini'],['home','#fab'],['home','#eyeBtn'],['home','#setBtn'],
   ['home','#rMode','dash'],['home','#dK','dash'],['log','#logList'],['plan','#v-plan .gsec.open'],['plan','.alloc'],['plan','#pList'],['goals','#gHero'],['goals','#goalList .gc'],['goals','#gSeg'],['goals','#gvRep .ghc','rep'],['goals','#gvRep .gtl','rep'],['set','#prvGrp'],['set','#dataGrp'],['set','#syncGrp'],['home',null]];
 const TT={ar:[['هلا فيك 👋','هذي جولة سريعة تشرح لك التطبيق خانة خانة. الأرقام اللي بتشوفها وهمية للتعلّم، فجرّب براحتك. اضغط «التالي».'],
- ['الشهور','كل شهر هنا يمثل فترة راتب: من يوم نزول الراتب لين اليوم اللي قبل الراتب الجاي. اضغط على أي شهر وتشوف أرقامه.'],
+ ['الشهر','هنا الشهر اللي تشوفه، وجنبه فترته: من يوم نزول الراتب لين اليوم اللي قبل الراتب الجاي. اضغط عليه وتطلع لك شهور السنة كلها، كل شهر بكم صرفت من حدك ونقطة خضرا أو حمرا، واختار أي شهر تبي تشوف أرقامه.'],
  ['الملخص والتقرير','«الملخص» يعطيك وضعك الحين بنظرة وحدة، و«التقرير» يعطيك التفاصيل والرسوم أسبوعي وشهري وسنوي. وتقدر تسحب يمين ويسار للتنقل بينهم.'],
  ['المتبقي والمصروف','«المتبقي» هو اللي باقي لك تصرفه من حد الصرف هالشهر، و«المصروف» اللي صرفته. الشريط يبين كم استهلكت، والعلامة الصفراء وين وصلنا من الشهر: إذا الشريط ما وصل للعلامة فأنت أبطأ من خطتك، وهذا ممتاز.'],
  ['باقي على الراتب','كم يوم باقي لين ينزل راتبك، وتاريخ الراتب الجاي. ولو تبي تفاصيل صرفك روح للتقرير.'],
@@ -2015,7 +2040,7 @@ const TT={ar:[['هلا فيك 👋','هذي جولة سريعة تشرح لك ا
  ['المزامنة المشفرة','اختيارية: تحفظ نسخة مشفرة من بياناتك تلقائيًا في مستودع GitHub خاص فيك، وتسترجعها لو غيرت جوالك أو انحذف التطبيق. تنشفر بكلمة سرك قبل ما تطلع من جوالك، وتقدر تغير كلمة السر من نفس المكان. ولو تبي تفعّلها، اضغط «كيف أفعّل المزامنة؟» ويشرح لك خطوة بخطوة بالصور. ومطفية في وضع التجربة.'],
  ['جاهز! 🎉','جرّب الحين تسجل عملية من زر +، وتنقل بين الصفحات براحتك. ولما تخلص روح للإعدادات واضغط «إنهاء وضع التجربة».']],
  en:[['Welcome 👋','A quick tour of the app, one part at a time. The numbers are sample data, so try anything. Tap Next.'],
- ['Months','Each month is one salary period, from payday to the day before the next one. Tap a month to see its numbers.'],
+ ['Month','The month you’re viewing, with its period next to it: payday to the day before the next one. Tap it to see the whole year, each month with how much of your limit you spent and a green or red dot, then pick any month.'],
  ['Summary & report','Summary shows where you stand at a glance; Report gives details and charts by week, month or year. Swipe left or right to switch.'],
  ['Left & spent','"Left" is what you can still spend this period, "Spent" is what you have spent. The bar shows how much you used, and the yellow mark shows how far into the period you are: if the bar hasn’t reached it, you’re under plan. Great.'],
  ['Until payday','How many days until your salary comes in, and the date of your next payday. For spending details, open the Report.'],
