@@ -330,6 +330,22 @@ details.gsec.pedit[open]{border-color:var(--line)}
 .sh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:24px 0 10px}.sh h2.t{margin:0}
 .sh button{border:0;background:none;color:var(--em);font-weight:700;font-size:14px;padding:6px 2px}
 .hcard{background:var(--card);border-radius:18px;padding:2px 14px}
+.ctabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 12px;padding:0 16px}.ctabs::-webkit-scrollbar{display:none}
+.ctabs button{flex:none;border:0;border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;background:var(--card);color:var(--mute);min-height:40px;transition:background .2s,color .2s}
+.ctabs button.on{background:var(--em);color:#fff;font-weight:700}
+.hbox{background:var(--card);border-radius:20px;padding:16px;animation:vin .3s ease both}
+.hsum{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}.hsum small{display:block;font-size:13px;color:var(--mute)}.hsum b.num{font-size:22px}.hsum .of{color:var(--mute);font-size:14px}
+.hpl{font-size:13px;font-weight:700;padding:4px 11px;border-radius:999px;white-space:nowrap;color:var(--em);background:color-mix(in srgb,var(--em) 16%,transparent)}.hpl.bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,transparent)}.hpl.mid{color:var(--mute);background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.hgr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 8px}.hgr.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ht{border:0;background:none;color:var(--ink);font:inherit;display:grid;justify-items:center;align-content:start;gap:6px;text-align:center;padding:0;transition:transform .15s}.ht:active{transform:scale(.94)}
+.ht>b{font-size:14px;line-height:1.3}.ht>span{font-size:13px;line-height:1.3}.ht .of{color:var(--mute)}
+.hr{position:relative;display:grid;place-items:center}.hr svg.rg{transform:rotate(-90deg)}.hr .hc{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;font-style:normal;font-weight:700}.hr .hc svg{width:24px;height:24px}
+.hr .rg .fg{transition:stroke-dasharray .6s cubic-bezier(.2,.8,.2,1)}
+.hnote{color:var(--mute);font-size:14px;text-align:center;margin:4px 0}
+.hgs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 4px}.hgs::-webkit-scrollbar{display:none}
+.hg{flex:none;width:200px;border:0;font:inherit;color:var(--ink);text-align:start;background:var(--card);border-radius:20px;padding:16px;display:grid;gap:10px;transition:transform .15s}.hg:active{transform:scale(.96)}
+.hg .nm{font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hg .ln{display:flex;align-items:center;justify-content:space-between;gap:6px}.hg .pc{font-size:24px;font-weight:800}
+.hg .bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.hg .bar i{display:block;height:100%;border-radius:9px}.hg .am{font-size:13px}.hg .am .of{color:var(--mute)}
 .hcard>.cat,.hcard>details.cat{border-bottom:1px solid var(--line)}.hcard>.cat:last-child,.hcard>details.cat:last-child{border-bottom:0}
 .hcard .bar{background:var(--bg)}
 .hcard .empty{padding:14px 0;margin:0}
@@ -473,9 +489,9 @@ svg .pt{transform-box:fill-box;transform-origin:center;animation:pop .3s .8s bot
     <div class="incbox" id="incBox" hidden></div>
     <div class="pad">
       <div class="sh"><h2 class="t" data-t="catsVsPlan">الأقسام مقابل الخطة</h2><button type="button" data-go="plan" data-t="shEdit">تعديل</button></div>
-      <div class="hcard" id="catList"></div>
+      <div id="catList"></div>
       <div class="sh"><h2 class="t" data-t="myGoals">أهدافي</h2><button type="button" data-go="goals" data-t="shAll">التفاصيل</button></div>
-      <div class="hcard" id="goalMini"></div>
+      <div id="goalMini"></div>
     </div>
     </div>
     <div id="homeDash" class="pg pad dash">
@@ -806,7 +822,7 @@ overIn:['تجاوزت الخطة في: {0}','Over plan in: {0}'],
 thisWeek:['هذا الأسبوع','This week'],noEntries:['لا توجد عمليات بعد','No transactions yet'],lastToday:['آخر عملية اليوم','Last transaction today'],lastAgo:['آخر عملية قبل {0} يوم','Last transaction {0} days ago'],
 wkMonthLeft:['باقي لك هذا الشهر {0} ر.س','{0} SAR left this month'],wkMonthOver:['متجاوز حد الشهر بـ {0} ر.س','{0} SAR over this month\'s limit'],logExp:['+ تسجيل عملية','+ Add transaction'],other:['أخرى','Other'],
 done:['تم ✓','Done ✓'],left:['باقي {0}','{0} left'],over:['متجاوز {0}','Over by {0}'],tSave:['هدف تحويل','Transfer target'],tSpend:['حد صرف','Spending limit'],deletedCats:['عمليات في أقسام محذوفة: {0}','Transactions in deleted categories: {0}'],
-catsVsPlan:['الأقسام مقابل الخطة','Categories vs plan'],myGoals:['أهدافي','My goals'],
+catsVsPlan:['المصاريف','Spending'],hAll:['الكل','All'],noCats:['ما فيه أقسام بعد. ابدأ من الخطة.','No categories yet. Start in the Plan.'],ofN:['من {0}','of {0}'],hTot:['المصروف والمدخر هالشهر','Spent & saved this month'],hBal:['الرصيد','Balance'],hYr:['صُرف هالسنة {0} من {1}','Spent this year {0} of {1}'],hSpent:['صرفت','Spent'],hMoved:['حوّلت','Moved'],hNoSubs:['ما فيه تصنيفات في هالقسم. تقدر تضيفها من الخطة.','No subcategories here yet. Add them in the Plan.'],hOn:['على المسار','On track'],hLate:['متأخر','Behind'],myGoals:['أهدافي','My goals'],
 ofT:['{0} من {1}','{0} of {1}'],needMonthly:['تحتاج {0} شهريًا','Need {0}/month'],noGoals:['ما أضفت أهداف بعد.','No goals yet.'],addGoalS:['أضف هدف','Add goal'],
 edit:['تعديل','Edit'],linkedTo:['مربوط تلقائيًا: {0}','Auto-linked: {0}'],goalLeft:['{0}% · باقي {1}','{0}% · {1} left'],ghT:['مجموع المدخر للأهداف','Total saved for goals'],ghOf:['من أصل {0} ر.س','of {0} SAR'],ghCnt:['{0} · {1} شهريًا','{0} · {1}/month'],ghOk:['✓ خطتك تكفي أهدافك','✓ Your plan covers your goals'],ghShort:['! ينقصك {0} شهريًا','! {0}/month short'],
 gRem:['الباقي','Left'],gNeedM:['تحتاج شهريًا','Monthly'],gDueT:['الموعد','Due'],gLink2:['مربوط بـ {0}','Linked to {0}'],gNoLink:['غير مربوط بقسم','Not linked'],gDet:['التفاصيل والتعديل ‹','Details & edit ›'],
@@ -871,7 +887,7 @@ copied:['تم النسخ','Copied'],copyFail:['تعذر النسخ','Could not c
 bkSaved:['اختر "حفظ في الملفات" أو iCloud','Choose "Save to Files" or iCloud'],bkFail:['تعذر الحفظ','Could not save'],bkConfirm:['استرجاع النسخة ({0} عملية) سيستبدل البيانات الحالية. متأكد؟','Restoring this backup ({0} transactions) will replace your current data. Continue?'],restored:['تم الاسترجاع ✓','Restored ✓'],badFile:['الملف غير صالح','Invalid file'],
 remWeekly:['ميزانيتي: سجّل عمليات الأسبوع','My Budget: add this week\'s transactions'],remWeeklyD:['افتح ميزانيتي وسجّل كل مصروفاتك وتحويلاتك للأسبوع وشوف التزامك بالخطة.','Open My Budget, add this week\'s expenses and transfers and check your plan.'],
 remPay:['ميزانيتي: نزل الراتب - وزّعه حسب الخطة','My Budget: payday - split your salary'],remPayD:['حوّل مبالغ الادخار والاستثمار أول شي وسجّلها في ميزانيتي.','Move your savings and investments first and log them in My Budget.'],
-csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 34 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 34 · © 2026 ixYSH-apps · All rights reserved']
+csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 35 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 35 · © 2026 ixYSH-apps · All rights reserved']
 };
 const NM={'الالتزامات الثابتة':'Fixed commitments','المصروف الشهري':'Monthly spending','الادخار':'Savings','الاستثمار':'Investing','العائلة والعطاء':'Family & giving','الاحتياجات':'Needs','الرغبات':'Wants','الادخار والاستثمار':'Saving & investing','قسم جديد':'New category',
 'إيجار':'Rent','أقساط':'Installments','فواتير':'Bills','اشتراكات':'Subscriptions','جوال وإنترنت':'Phone & internet','مطاعم':'Restaurants','بنزين':'Fuel','ترفيه':'Entertainment','بقالة':'Groceries','تسوق':'Shopping','قهوة':'Coffee','سفر':'Travel',
@@ -919,7 +935,7 @@ const dLbl=(s,o={day:'numeric',month:'short'})=>parse(s).toLocaleDateString(LANG
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const S={hv:'sum',view:'home',rmode:'month',roff:0,inc:[],set:fixCols({...defaults(),...(ls.get('mz.settings',null)||{})}),first:false,exp:[],off:0,lastTs:0,goalSums:{},logCat:'',editId:null};
+const S={hv:'sum',ct:'all',view:'home',rmode:'month',roff:0,inc:[],set:fixCols({...defaults(),...(ls.get('mz.settings',null)||{})}),first:false,exp:[],off:0,lastTs:0,goalSums:{},logCat:'',editId:null};
 const local={all(){return ls.get('mz.exp',[])},save(a){ls.set('mz.exp',a)}};
 const catOf=id=>S.set.cats.find(c=>c.id===id);
 const ctype=e=>catOf(e.cat)?.type||'spend';
@@ -1025,25 +1041,7 @@ function render(){
     <div class="note">${S.inc.map(e=>esc(tn(e.src||'أخرى'))+' '+fmt(e.amt)+(e.goal?' ← '+esc((S.set.goals||[]).find(g=>g.id===e.goal)?.name||''):'')).join(' · ')}</div>
     <div class="row2"><span class="${unAs?'wn':'ok'}">${unAs?t('incUn',fmt(unAs)):t('incAllIn')}</span>${unAs&&(S.set.goals||[]).length?`<button class="btn sm em" data-go="inc-as">${t('incAssign')}</button>`:''}</div>`;
   const yS=parse(p.s).getFullYear()+'-01-01';
-  $('catList').innerHTML=C.cats.map(c=>{
-    const isS=c.type==='save',isF=c.type==='fund',bud=c.budgets||{},bk=Object.keys(bud).filter(k=>+bud[k]>0);
-    let top,barW,barC,metaL,metaR,cls='';
-    const r=c.plan?c.spent/c.plan:0;
-    if(isF){const bal=fundBal(c,C.sal),yr=sumBy(S.allE.filter(e=>e.kind!=='inc'&&e.cat===c.id&&e.date>=yS),e=>e.amt),yb=sumBy(bk,k=>+bud[k]);
-      top=`<span class="num ${bal<0?'over':''}">${t('fdBal',fmt(bal))}</span>`;barW=yb?Math.min(100,yr/yb*100):0;barC=yb&&yr>yb?'var(--bad)':c.color;
-      metaL=yb?t('fdYear',fmt(yr),fmt(yb)):'';metaR=t('fdMon',fmt(c.plan))}
-    else{let st;
-      if(isS){st=r>=1?t('done'):t('left',fmt(c.plan-c.spent));cls=r>=1?'ok':''}
-      else{st=r>1?t('over',fmt(c.spent-c.plan)):t('left',fmt(c.plan-c.spent));cls=r>1?'over':r>=.8||r>C.tp+.1?'wn':'ok'}
-      if(!c.plan){st=t('offPlan');cls=''}
-      top=`<span class="num">${fmt(c.spent)} / ${fmt(c.plan)}</span>`;barW=Math.min(100,r*100);barC=r>1&&!isS?'var(--bad)':c.color;metaL=Math.round(r*100)+'%';metaR=st}
-    const subRows=bk.map(k=>{const B=+bud[k],v=isF?sumBy(S.allE.filter(e=>e.kind!=='inc'&&e.cat===c.id&&e.sub===k&&e.date>=yS),e=>e.amt):(c.subSp[k]||0),q=B?v/B:0;
-      return `<div class="sr"><span>${esc(tn(k))}</span><span class="num ${q>1?'over':q>=.8?'wn':''}">${fmt(v)} / ${fmt(B)}</span><div class="bar"><i style="width:${Math.min(100,q*100)}%;background:${q>1?'var(--bad)':q>=.8?'var(--warn)':c.color}"></i></div></div>`}).join('');
-    const n80=bk.filter(k=>{const B=+bud[k],v=isF?0:(c.subSp[k]||0);return !isF&&v>=.8*B}).length;
-    const head=`<div class="top2"><span class="nm2"><span class="ci" style="background:color-mix(in srgb,${c.color} 18%,transparent);color:${c.color}">${ico(c.type)}</span><span class="tx"><b>${esc(tn(c.name))}</b><small>${tLbl(c.type)} · ${pf(c.pct)}%</small></span></span><span class="nm2"><span class="camt">${top}</span>${bk.length?`<span class="gcv">${CHEV}</span>`:''}</span></div>
-     <div class="bar"><i style="width:${barW}%;background:${barC}"></i>${isS||isF?'':`<b style="inset-inline-start:${C.tp*100}%"></b>`}</div>
-     <div class="meta"><span>${metaL}${n80?` · <span class="wn">⚠ ${t('sub80',n80)}</span>`:''}</span><span class="${cls}">${metaR}</span></div>`;
-    return bk.length?`<details class="cat"><summary>${head}</summary><div class="subs2">${subRows}</div></details>`:`<div class="cat">${head}</div>`}).join('')+(C.other?`<div class="meta">${t('deletedCats',fmt(C.other))}</div>`:'');
+  S.C=C;S.yS=yS;renderCats();
 
   renderGoals();renderLog();
   if(S.hv==='dash')renderDash();else S.dashDirty=true;
@@ -1160,12 +1158,38 @@ function gaBlock(r,sal){
   const btn=r.st!=='done'&&r.st!=='wait'&&!r.mine?`<div><button class="btn sm ghost" data-eg="${esc(r.g.id)}" data-gfocus="1">${t('gaSetShare')}</button></div>`:'';
   return `<div class="ga ${stCls[r.st]}"><b>${t(stKey[r.st])}</b>${L.map(x=>`<span>${esc(x)}</span>`).join('')}${fix}${btn}</div>`;
 }
+const hRing=(v,col,sz,w,c)=>{const r=(sz-w)/2,C=2*Math.PI*r;return `<span class="hr"><svg class="rg" width="${sz}" height="${sz}"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="var(--line)" stroke-width="${w}"/>${v>0.005?`<circle class="fg" cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${C*Math.min(1,v)} ${C}"/>`:''}</svg><i class="hc">${c}</i></span>`};
+const stC=(v,B)=>v>B?'var(--bad)':v>=.8*B?'var(--warn)':'var(--em)';
+function fundYr(c,sub){return sumBy(S.allE.filter(e=>e.kind!=='inc'&&e.cat===c.id&&(sub===undefined||e.sub===sub)&&e.date>=S.yS),e=>e.amt)}
+function renderCats(){const C=S.C,el=$('catList');if(!C)return;if(!C.cats.length){el.innerHTML=`<p class="empty">${t('noCats')}</p>`;return}
+  if(S.ct!=='all'&&!C.cats.some(c=>c.id===S.ct))S.ct='all';
+  const tabs=`<div class="ctabs" role="tablist"><button type="button" role="tab" data-ct="all" class="${S.ct==='all'?'on':''}">${t('hAll')}</button>${C.cats.map(c=>`<button type="button" role="tab" data-ct="${esc(c.id)}" class="${S.ct===c.id?'on':''}">${esc(tn(c.name))}</button>`).join('')}</div>`;
+  const amt=(v,B)=>`<b class="num">${fmt(v)}</b> <span class="of">${t('ofN',fmt(B))}</span>`;
+  let body;
+  if(S.ct==='all'){const ss=C.cats.filter(c=>c.type!=='fund'),tv=sumBy(ss,c=>c.spent),tp=sumBy(ss,c=>c.plan);
+    body=`<div class="hsum"><div><small>${t('hTot')}</small>${amt(tv,tp)}</div></div><div class="hgr two">${C.cats.map(c=>{let v,cap,col=c.color;
+      if(c.type==='fund'){const bk=Object.keys(c.budgets||{}).filter(k=>+c.budgets[k]>0),yb=sumBy(bk,k=>+c.budgets[k]),yr=fundYr(c);v=yb?yr/yb:0;if(yb&&yr>yb)col='var(--bad)';cap=`<span class="of">${t('hBal')}</span> <b class="num">${fmt(fundBal(c,C.sal))}</b>`}
+      else{v=c.plan?c.spent/c.plan:0;if(c.type==='spend'&&c.plan)col=stC(c.spent,c.plan);cap=amt(c.spent,c.plan)}
+      return `<button type="button" class="ht" data-ct="${esc(c.id)}">${hRing(v,col,84,8,`<span style="color:${c.color};display:grid">${ico(c.type)}</span>`)}<b>${esc(tn(c.name))}</b><span>${cap}</span></button>`}).join('')}</div>`}
+  else{const c=C.cats.find(x=>x.id===S.ct),isF=c.type==='fund',bud=c.budgets||{};
+    let head;
+    if(isF){const bk=Object.keys(bud).filter(k=>+bud[k]>0),yb=sumBy(bk,k=>+bud[k]),yr=fundYr(c);head=`<div><small>${t('hBal')}</small><b class="num">${fmt(fundBal(c,C.sal))}</b></div>${yb?`<span class="hpl ${yr>yb?'bad':'mid'}">${t('hYr',fmt(yr),fmt(yb))}</span>`:''}`}
+    else{const over=c.spent>c.plan;head=`<div><small>${t(c.type==='save'?'hMoved':'hSpent')}</small>${amt(c.spent,c.plan)}</div>${c.plan?`<span class="hpl ${over&&c.type==='spend'?'bad':''}">${c.type==='save'&&c.spent>=c.plan?t('done'):over?t('over',fmt(c.spent-c.plan)):t('left',fmt(c.plan-c.spent))}</span>`:''}`}
+    const keys=[...new Set([...(c.subs||[]),...Object.keys(bud).filter(k=>+bud[k]>0),...Object.keys(c.subSp||{})])].filter(Boolean);
+    const vals=keys.map(k=>[k,isF?fundYr(c,k):(c.subSp[k]||0),+bud[k]||0]),tot=isF?fundYr(c):c.spent;
+    if(c.type==='save'&&!keys.length)for(const g of (S.set.goals||[]).filter(g=>g.link?.cat===c.id))vals.push(['',sumBy(S.exp.filter(e=>e.cat===c.id&&e.goal===g.id),e=>e.amt),shareAt(g,period(S.off).s),g.name]);
+    const rest=tot-sumBy(vals,x=>x[1]);if(rest>.5)vals.push(['',rest,0]);
+    const tiles=vals.map(([k,v,B,gn])=>{const nm=gn||(k?tn(k):t('other')),ge=gn&&(gn.match(/\p{Extended_Pictographic}/u)||[])[0],em=ge||((k||gn)&&QEMO.find(([r])=>r.test(k||gn))?.[1]);
+      return `<button type="button" class="ht" data-qk="${esc(c.id+'|'+k)}">${hRing(B?v/B:(tot?v/tot:0),B?stC(v,B):c.color,68,6,em||`<span style="color:${c.color};font-size:20px">${esc([...nm][0]||'?')}</span>`)}<b>${esc(nm)}</b><span>${B?amt(v,B):`<b class="num">${fmt(v)}</b>`}</span></button>`}).join('');
+    body=`<div class="hsum">${head}</div>${tiles?`<div class="hgr">${tiles}</div>`:`<p class="hnote">${t('hNoSubs')}</p>`}`}
+  el.innerHTML=tabs+`<div class="hbox">${body}</div>`+(C.other?`<div class="meta">${t('deletedCats',fmt(C.other))}</div>`:'');
+  const on=el.querySelector('.ctabs .on');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function hStat(g,i){const T=+g.target||0,tol=Math.max(1,T*.01);if(i.saved>=T&&T>0)return `<span class="hpl">${t('gsDone')}</span>`;if(i.wait)return `<span class="hpl mid">${t('gsWait')}</span>`;if(!i.path)return '';return i.path.diff>=-tol?`<span class="hpl">${t('hOn')}</span>`:`<span class="hpl bad">${t('hLate')}</span>`}
 function renderGoals(){
   const gs=S.set.goals||[],A=analyzeGoals(),sal=+S.set.salary||0;S.lastA=A;
-  $('goalMini').innerHTML=gs.length?gs.map(g=>{const i=goalInfo(g),r=A.res[g.id],pc=Math.min(1,i.r),C2=2*Math.PI*21,done=i.saved>=(+g.target||0);
-    const sub=done?`<span class="ok">${t('stDone')}</span>`:i.wait?'':(i.monthly!==null?t('needMonthly',fmt(i.monthly)):'');
-    return `<div class="gm"><span class="ring"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="21" fill="none" stroke="var(--bg)" stroke-width="6"/><circle class="fg" cx="26" cy="26" r="21" fill="none" stroke="${done?'var(--em)':'var(--s1)'}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C2}" stroke-dashoffset="${C2*(1-pc)}"/></svg><b>${Math.round(i.r*100)}%</b></span>
-      <span class="gx"><span class="t1"><b>${esc(g.name)}</b><span class="gpill ${stCls[r.st]}">${t(stKey[r.st])}</span></span><span class="t2"><span class="num">${fmt(i.saved)}</span> / ${fmt(g.target)} ${t('sarU')}${sub?' · '+sub:''}</span>${trackHTML(g,i)}</span></div>`}).join(''):`<p class="empty">${t('noGoals')} <button class="btn sm em" data-go="goals">${t('addGoalS')}</button></p>`;
+  $('goalMini').innerHTML=gs.length?`<div class="hgs">${gs.map((g,k)=>{const i=goalInfo(g),T=+g.target||0,col=COLORS[k%COLORS.length];
+    return `<button type="button" class="hg" data-gd="${esc(g.id)}"><span class="nm">${esc(g.name)}</span><span class="ln"><b class="pc" style="color:${col}">${Math.round((T?i.saved/T:0)*100)}%</b>${hStat(g,i)}</span><span class="bar"><i style="width:${Math.min(100,T?i.saved/T*100:0)}%;background:${col}"></i></span><span class="am"><b class="num">${fmt(i.saved)}</b> <span class="of">${t('ofN',fmt(T))}</span></span></button>`}).join('')}</div>`:`<p class="empty">${t('noGoals')} <button class="btn sm em" data-go="goals">${t('addGoalS')}</button></p>`;
   if(gs.length){
     const mx=Math.max(A.svPlan,A.needT,A.sharesT)||1,ok=A.needT<=A.svPlan*1.001;
     $('gSum').innerHTML=`<div class="gsum"><h3>${t('gaTitle')}</h3>${A.dated?`<div class="cmp">
@@ -1706,6 +1730,7 @@ document.addEventListener('click',ev=>{
   else if(d.fs){F.sub=F.sub===d.fs?'':d.fs;F.goal=autoGoal();drawF()}
   else if(d.fg!==undefined){F.goal=d.fg;drawF()}
   else if(d.qk){const i=d.qk.indexOf('|');openAdd(null,'tx',{cat:d.qk.slice(0,i),sub:d.qk.slice(i+1)})}
+  else if(d.ct){S.ct=d.ct;renderCats()}
   else if(d.gv){setGV(d.gv)}
   else if(d.gd){openGD(d.gd)}
   else if(d.eg){if($('gdDlg').open)closeSheet($('gdDlg'));openGoal((S.set.goals||[]).find(g=>g.id===d.eg));if(d.gmv)setTimeout(()=>{$('gsM').open=true;$('gMv').scrollIntoView({block:'center'});$('gMv').focus()},350);if(d.gfocus)setTimeout(()=>{$('gsL').open=true;$('gMonthly').scrollIntoView({block:'center'});$('gMonthly').focus()},350)}
@@ -2019,8 +2044,8 @@ const TT={ar:[['هلا فيك 👋','هذي جولة سريعة تشرح لك ا
  ['المتبقي والمصروف','«المتبقي» هو اللي باقي لك تصرفه من حد الصرف هالشهر، و«المصروف» اللي صرفته. الشريط يبين كم استهلكت، والعلامة الصفراء وين وصلنا من الشهر: إذا الشريط ما وصل للعلامة فأنت أبطأ من خطتك، وهذا ممتاز.'],
  ['باقي على الراتب','كم يوم باقي لين ينزل راتبك، وتاريخ الراتب الجاي. ولو تبي تفاصيل صرفك روح للتقرير.'],
  ['سجّل بضغطة','هنا أكثر التصنيفات اللي تسجل فيها. اضغط أي واحد وتفتح لك شاشة التسجيل وهو مختار، وتكتب المبلغ بس. أو اضغط «عملية جديدة» وتختار بنفسك. القائمة تتحدث لحالها حسب تسجيلاتك.'],
- ['الأقسام مقابل الخطة','راتبك مقسوم على أقسام: صرف، وادخار، وصندوق سنوي. لكل قسم شريط يبين كم استخدمت منه. اضغط على القسم وتطلع لك تصنيفاته وميزانية كل تصنيف، ويجيك تنبيه إذا تعديت ميزانية القسم.'],
- ['أهدافي','كل هدف له دائرة تبين نسبة الإنجاز، وجنبها كم جمعت وكم تحتاج شهريًا، وهل أنت على المسار أو متأخر.'],
+ ['المصاريف','فوق أزرار: «الكل» يعرض أقسامك كلها، كل قسم بدايرة تبين كم وصلت من حده. اضغط أي قسم وتطلع لك تصنيفاته (بقالة، مطاعم…) وكم صرفت من حد كل تصنيف. الأخضر تمام، والبرتقالي قربت توصل للحد، والأحمر تعديته. واضغط أي تصنيف وتسجل فيه على طول.'],
+ ['أهدافي','كل هدف بطاقة فيها نسبة الإنجاز، وكم جمعت من المبلغ المستهدف، وهل أنت على المسار أو متأخر. اسحب يمين ويسار، واضغط أي هدف وتشوف تفاصيله.'],
  ['زر الإضافة','اضغطه ويطلع لك ثلاث خيارات: «تسجيل عملية» (مصروف، أو تحويل لادخار واستثمار وينضاف للهدف المرتبط تلقائيًا، أو دخل إضافي)، و«إضافة قسم للخطة»، و«هدف جديد». وكل خيار يوديك لشاشته على طول.'],
  ['زر الإخفاء','تبي تعرض التطبيق قدام أحد بدون ما تبان أرقامك؟ اضغط العين وتختفي كل المبالغ والأهداف، واضغطها مرة ثانية وترجع.'],
  ['الإعدادات','الإعدادات صارت هنا فوق: اللغة، والمظهر، والنسخ الاحتياطي، والمزامنة، ووضع التجربة.'],
@@ -2045,8 +2070,8 @@ const TT={ar:[['هلا فيك 👋','هذي جولة سريعة تشرح لك ا
  ['Left & spent','"Left" is what you can still spend this period, "Spent" is what you have spent. The bar shows how much you used, and the yellow mark shows how far into the period you are: if the bar hasn’t reached it, you’re under plan. Great.'],
  ['Until payday','How many days until your salary comes in, and the date of your next payday. For spending details, open the Report.'],
  ['Quick add','Your most-used subcategories. Tap one and the add screen opens with it picked, so you just type the amount. Or tap New to choose yourself. The list updates itself as you log.'],
- ['Categories vs plan','Your salary is split into categories: spending, saving and an annual fund. Each bar shows how much you used. Tap a category to see its subcategories and budgets; you’ll get an alert if you go over a category’s budget.'],
- ['My goals','Each goal has a ring with its progress, how much you saved, the monthly amount needed and whether you’re on track.'],
+ ['Spending','Tabs on top: All shows every category as a ring of how much of its limit you used. Tap a category to see its subcategories (groceries, dining…) and how much of each limit you spent. Green is fine, orange is close to the limit, red is over. Tap a subcategory to log in it right away.'],
+ ['My goals','Each goal is a card with its progress, how much you saved of the target, and whether you’re on track. Swipe through them and tap a goal for its details.'],
  ['Add button','Tap it for three options: Add transaction (an expense, a transfer to saving or investing that’s added to its goal automatically, or extra income), Add plan category, and New goal. Each one takes you straight to its screen.'],
  ['Hide button','Want to show the app without revealing your numbers? Tap the eye to hide all amounts and goals, and tap again to show them.'],
  ['Settings','Settings live up here now: language, appearance, backup, sync and demo mode.'],
