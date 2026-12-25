@@ -144,7 +144,19 @@ html.qa-open .qi[data-q=cat]{transform:translate(0,-62px);transition-delay:.05s}
 html.qa-open .qi[data-q=goal]{transform:translate(calc(-1 * var(--x)),-10px);transition-delay:.1s}
 .qi:active i{transform:scale(.92)}
 @media (prefers-reduced-motion:reduce){.qi,.fab,#qaBg{transition-duration:.01s!important}}
-.list .day{font-size:13px;color:var(--mute);margin:16px 0 4px;display:flex;justify-content:space-between}
+.list .day{font-size:13px;color:var(--mute);margin:16px 0 4px;display:flex;justify-content:space-between;align-items:center}
+.day .pdt{display:inline-block;margin-inline-start:6px;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--em) 16%,transparent);color:var(--em)}
+.lpc{background:var(--card);border-radius:16px;padding:12px 14px;margin:4px 0 6px}.lpc>div{display:flex;justify-content:space-between;align-items:center;gap:8px}.lpc b{font-size:16px}.lpc small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.lpt{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--em) 16%,transparent);color:var(--em)}
+.lpp{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:start;border:0;background:var(--card);border-radius:16px;padding:12px 14px;margin-top:16px;font:inherit;color:var(--ink)}.lpp b{display:block;font-size:15px}.lpp small{color:var(--mute);font-size:12.5px}.lpp svg{width:16px;height:16px;color:var(--mute);flex:none;transition:transform .2s}.lpp.open svg{transform:rotate(180deg)}
+.psr{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:0;border-top:1px solid var(--line);background:none;margin-top:14px;padding:14px 0 0;font:inherit;color:var(--ink);text-align:start}.psr b{font-size:15px}
+.psr .psv{display:flex;align-items:center;gap:6px;background:var(--bg);border-radius:12px;padding:8px 12px;font-weight:700;font-size:14px;white-space:nowrap}.psr svg{width:14px;height:14px;color:var(--mute)}
+.psn{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--em) 12%,var(--bg));font-size:13.5px}.psn b{color:var(--em)}
+.pstg{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn);white-space:nowrap}
+.pso{display:flex;gap:12px;align-items:center;width:100%;text-align:start;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);padding:12px;margin-bottom:8px;font:inherit;color:var(--ink)}.pso.on{border-color:var(--em);background:color-mix(in srgb,var(--em) 10%,var(--bg))}
+.pso i{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none}.pso.on i{border:6px solid var(--em)}.pso b{display:block;font-size:15px}.pso small{color:var(--mute);font-size:12.5px}
+.psh{color:var(--mute);font-size:13px;font-weight:700;margin:14px 2px 4px}.psl{display:flex;justify-content:space-between;align-items:center;padding:9px 2px;border-bottom:1px solid var(--line);font-size:14.5px}.psl:last-child{border:0}.psl small{color:var(--mute);font-size:12.5px}
+.pnote{display:flex;align-items:center;gap:8px;margin:8px 16px 0;padding:9px 8px 9px 12px;border-radius:14px;background:var(--card);font-size:13px;color:var(--mute)}.pnote b{color:var(--ink)}.pnote button{margin-inline-start:auto;border:0;background:none;color:var(--mute);font-size:18px;width:30px;height:30px;padding:0;flex:none}
 .item{touch-action:pan-y;display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);width:100%;background:none;border-inline:0;border-top:0;text-align:start}
 .item .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700;flex:none}
 .item .tx{flex:1}.item .tx small{display:block;color:var(--mute);font-size:13px}
@@ -531,6 +543,7 @@ svg .pt{transform-box:fill-box;transform-origin:center;animation:pop .3s .8s bot
         <div><small data-t="toPay">باقي على الراتب</small><span class="num" id="hDays">0</span></div>
         <div class="pd"><small data-t="nextPay">الراتب الجاي</small><b id="hPayD"></b></div>
       </div>
+      <div class="pnote" id="payNote" hidden></div>
       <div class="qadd" id="qAdd"><h2 data-t="qaQuick">سجّل بضغطة</h2><div class="row" id="qRow"></div></div>
     <div id="banners"></div>
     <div class="incbox" id="incBox" hidden></div>
@@ -576,7 +589,7 @@ svg .pt{transform-box:fill-box;transform-origin:center;animation:pop .3s .8s bot
       <div class="gsec open"><div class="gin" style="padding-top:14px"><div class="grid2">
         <label class="f" style="margin-bottom:0"><span data-t="salary">الراتب الشهري (ر.س)</span><input id="sSalary" type="number" inputmode="decimal" min="0" data-tp="salPh"></label>
         <label class="f" style="margin-bottom:0"><span data-t="payday">يوم نزول الراتب</span><input id="sPay" type="number" inputmode="numeric" min="1" max="28" value="27"></label>
-      </div></div></div>
+      </div><button type="button" class="psr" id="psRow"><b data-t="psT">إذا صادف الراتب عطلة</b><span class="psv"><span id="psV"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="psn" id="psN"></div></div></div>
       <div class="alloc">
         <div class="meta" style="margin:0"><span id="aTxt"></span><span id="aLeft"></span></div>
         <div class="stack" id="aStack"></div>
@@ -780,6 +793,11 @@ svg .pt{transform-box:fill-box;transform-origin:center;animation:pop .3s .8s bot
   <div id="delInfo"></div>
   <div class="bt"><button type="button" class="btn ghost" id="delNo" data-t="delNo">لا، رجّعها</button><button type="button" class="btn bad" id="delYes" data-t="delYes">احذف</button></div>
 </div></dialog>
+<dialog id="psDlg"><div class="sheet"><div class="grab" aria-hidden="true"></div>
+  <h3><span data-t="psT">إذا صادف الراتب عطلة</span><button type="button" class="x" id="psX" data-ta="close">×</button></h3>
+  <div id="psO"></div><div class="psh" data-t="psUp">رواتبك الجاية</div><div id="psL"></div>
+  <button type="button" class="btn em" id="psOk" data-t="psDone" style="margin-top:12px;width:100%">تم</button>
+</div></dialog>
 <dialog id="icDlg"><div class="sheet"><div class="grab" aria-hidden="true"></div>
   <h3><span id="icT"></span><button type="button" class="x" id="icX" data-ta="close">×</button></h3>
   <div class="icg" id="icG"></div>
@@ -888,7 +906,7 @@ overIn:['تجاوزت الخطة في: {0}','Over plan in: {0}'],
 thisWeek:['هذا الأسبوع','This week'],noEntries:['لا توجد عمليات بعد','No transactions yet'],lastToday:['آخر عملية اليوم','Last transaction today'],lastAgo:['آخر عملية قبل {0} يوم','Last transaction {0} days ago'],
 wkMonthLeft:['باقي لك هذا الشهر {0} ر.س','{0} SAR left this month'],wkMonthOver:['متجاوز حد الشهر بـ {0} ر.س','{0} SAR over this month\'s limit'],logExp:['+ تسجيل عملية','+ Add transaction'],other:['أخرى','Other'],
 done:['تم ✓','Done ✓'],left:['باقي {0}','{0} left'],over:['متجاوز {0}','Over by {0}'],tSave:['هدف تحويل','Transfer target'],tSpend:['حد صرف','Spending limit'],deletedCats:['عمليات في أقسام محذوفة: {0}','Transactions in deleted categories: {0}'],
-catsVsPlan:['المصاريف','Spending'],hAll:['الكل','All'],sbHead:['التصنيفات','Subcategories'],sbBudM:['الميزانية الشهرية','Monthly budget'],sbBudY:['الميزانية السنوية','Yearly budget'],sbAdd:['+ تصنيف جديد','+ New subcategory'],sbPh:['اسم التصنيف','Subcategory name'],sbDelN:['انحذف «{0}» · {1} عملية بتصير بدون تصنيف','Removed “{0}” · {1} transactions will have no subcategory'],sbDel0:['انحذف «{0}»','Removed “{0}”'],sbUndo:['تراجع','Undo'],sbRen:['كان «{0}» · بتتحدث {1} عملية في السجل','Was “{0}” · {1} transactions will update'],sbRen0:['كان «{0}»','Was “{0}”'],sbDup:['فيه تصنيف مكرر في «{0}»: {1}','Duplicate subcategory in “{0}”: {1}'],sbNeed:['فيه تصنيف بدون اسم في «{0}»','A subcategory in “{0}” has no name'],sbEmpty:['ما فيه تصنيفات. أضف تصنيف عشان تقسم القسم وتتابع كل بند لحاله.','No subcategories yet. Add one to split this category and track each item.'],sbMoved:['تحدثت {0} عملية في السجل','{0} transactions updated'],icBrands:['اشتراكات وشركات','Subscriptions & brands'],icEmoji:['أيقونات','Icons'],recT:['الاشتراكات الثابتة','Fixed subscriptions'],recS:['{0} اشتراك · {1} ر.س شهريًا','{0} subscriptions · {1} SAR/month'],recNone:['أضف اشتراكاتك وتطلع مواعيدها في زر الشهر','Add subscriptions to see renewals in the month button'],recD:['اكتب كل اشتراك مبلغه ثابت، ومبلغه ويوم تجديده من الشهر. مواعيدها تطلع في زر الشهر فوق، وتسجلها منه بضغطة. اضغط المربع تختار أيقونته.','Add each fixed-price subscription with its amount and renewal day. Renewals show in the month button at the top, where you can log one with a tap. Tap the box to pick its icon.'],recName:['الاسم','Name'],recAmt:['المبلغ','Amount'],recDay:['يوم التجديد','Renews on'],recAdd:['+ اشتراك جديد','+ New subscription'],recDel:['حذف','Delete'],recPh:['مثل Netflix','e.g. Netflix'],recNew:['اشتراك جديد','New subscription'],recUp:['التجديدات الجاية','Upcoming renewals'],recTot:['المجموع {0} ر.س شهريًا','{0} SAR/month total'],recToday:['اليوم','Today'],recTom:['بكرة','Tomorrow'],recIn:['بعد {0} يوم','In {0} days'],recOn:['يتجدد {0}','Renews {0}'],recDone:['سجّلته ✓','Logged ✓'],recPer:['اشتراكات هالفترة','Subscriptions this period'],recPaid:['دفعت {0} من {1} ر.س','Paid {0} of {1} SAR'],recPaidOn:['دفعت {0} · الجاي {1}','Paid {0} · next {1}'],recLate:['كان موعده {0} · فات {1} يوم','Was due {0} · {1} days ago'],fRecL:['لأي اشتراك؟ (اختياري)','Which subscription? (optional)'],fRecAuto:['طابقتها تلقائيًا مع {0} ✓','Matched to {0} automatically ✓'],delQ:['تحذف العملية؟','Delete this transaction?'],delNo:['لا، رجّعها','No, keep it'],delYes:['احذف','Delete'],pUnsaved:['عندك تعديلات ما انحفظت','You have unsaved changes'],pDiscard:['تجاهل','Discard'],pSave:['حفظ','Save'],pDiscarded:['رجعت الخطة مثل ما كانت','Changes discarded'],pLeaveT:['ما حفظت تعديلاتك','Unsaved changes'],pLeaveP:['عدلت في الخطة وما حفظت. تبي تحفظ قبل ما تطلع؟','You changed the plan without saving. Save before leaving?'],pLeaveNo:['لا، تجاهل','No, discard'],pLeaveYes:['احفظ','Save'],icPick:['اختر أيقونة','Pick an icon'],icFor:['أيقونة «{0}»','Icon for “{0}”'],icAuto:['تلقائي حسب الاسم','Automatic from name'],tourAutoEnd:['اضغط «ابدأ» ونرجعك لتطبيقك عشان تبدأ خطتك من الصفر. وتقدر ترجع لهالجولة ووضع التجربة من الإعدادات متى ما بغيت.','Tap “Start” and we’ll take you to your own empty app so you can build your plan. You can come back to this tour and demo mode from Settings anytime.'],noCats:['ما فيه أقسام بعد. ابدأ من الخطة.','No categories yet. Start in the Plan.'],ofN:['من {0}','of {0}'],hTot:['المصروف والمدخر من راتبك هالشهر','Spent & saved from your salary this month'],hBal:['الرصيد','Balance'],hYr:['صُرف هالسنة {0} من {1}','Spent this year {0} of {1}'],hSpent:['صرفت','Spent'],hMoved:['حوّلت','Moved'],hNoSubs:['ما فيه تصنيفات في هالقسم. تقدر تضيفها من الخطة.','No subcategories here yet. Add them in the Plan.'],hOn:['على المسار','On track'],hLate:['متأخر','Behind'],myGoals:['أهدافي','My goals'],
+catsVsPlan:['المصاريف','Spending'],hAll:['الكل','All'],psDone:["تم","Done"],psT:['إذا صادف الراتب عطلة','If payday falls on a weekend'],ps_work:['حسب أيام العمل','Nearest working day'],ps_before:['آخر يوم عمل قبله','Last working day before'],ps_none:['بدون تغيير','No change'],psD_work:['الجمعة ← الخميس قبله · السبت ← الأحد بعده','Friday → Thursday before · Saturday → Sunday after'],psD_before:['الجمعة والسبت ← الخميس قبله','Friday and Saturday → Thursday before'],psD_none:['الفترة تبدأ في نفس اليوم دايم','The period always starts on the same day'],psUp:['رواتبك الجاية','Your next paydays'],psNext:['الراتب الجاي','Next payday'],psEarly1:['بدري يوم',''],psEarly2:['بدري يومين',''],psEarlyN:['بدري {0} أيام','{0} day{1} early'],psLate1:['متأخر يوم',''],psLate2:['متأخر يومين',''],psLateN:['متأخر {0} أيام','{0} day{1} late'],psWd:['{0} يصادف {1}','the {0}th is a {1}'],psOnT:['في موعده','On time'],psWhy:['راتب هالشهر نزل {0} لأن يوم {1} يصادف {2}','This month’s salary came {0} because the {1}th is a {2}'],payTag:['نزل الراتب','Payday'],perN:['فترة {0}','{0} period'],perCur:['الحالية','Current'],perFrom:['من {0}','From {0}'],perNone:['ما فيه عمليات','No transactions'],sbHead:['التصنيفات','Subcategories'],sbBudM:['الميزانية الشهرية','Monthly budget'],sbBudY:['الميزانية السنوية','Yearly budget'],sbAdd:['+ تصنيف جديد','+ New subcategory'],sbPh:['اسم التصنيف','Subcategory name'],sbDelN:['انحذف «{0}» · {1} عملية بتصير بدون تصنيف','Removed “{0}” · {1} transactions will have no subcategory'],sbDel0:['انحذف «{0}»','Removed “{0}”'],sbUndo:['تراجع','Undo'],sbRen:['كان «{0}» · بتتحدث {1} عملية في السجل','Was “{0}” · {1} transactions will update'],sbRen0:['كان «{0}»','Was “{0}”'],sbDup:['فيه تصنيف مكرر في «{0}»: {1}','Duplicate subcategory in “{0}”: {1}'],sbNeed:['فيه تصنيف بدون اسم في «{0}»','A subcategory in “{0}” has no name'],sbEmpty:['ما فيه تصنيفات. أضف تصنيف عشان تقسم القسم وتتابع كل بند لحاله.','No subcategories yet. Add one to split this category and track each item.'],sbMoved:['تحدثت {0} عملية في السجل','{0} transactions updated'],icBrands:['اشتراكات وشركات','Subscriptions & brands'],icEmoji:['أيقونات','Icons'],recT:['الاشتراكات الثابتة','Fixed subscriptions'],recS:['{0} اشتراك · {1} ر.س شهريًا','{0} subscriptions · {1} SAR/month'],recNone:['أضف اشتراكاتك وتطلع مواعيدها في زر الشهر','Add subscriptions to see renewals in the month button'],recD:['اكتب كل اشتراك مبلغه ثابت، ومبلغه ويوم تجديده من الشهر. مواعيدها تطلع في زر الشهر فوق، وتسجلها منه بضغطة. اضغط المربع تختار أيقونته.','Add each fixed-price subscription with its amount and renewal day. Renewals show in the month button at the top, where you can log one with a tap. Tap the box to pick its icon.'],recName:['الاسم','Name'],recAmt:['المبلغ','Amount'],recDay:['يوم التجديد','Renews on'],recAdd:['+ اشتراك جديد','+ New subscription'],recDel:['حذف','Delete'],recPh:['مثل Netflix','e.g. Netflix'],recNew:['اشتراك جديد','New subscription'],recUp:['التجديدات الجاية','Upcoming renewals'],recTot:['المجموع {0} ر.س شهريًا','{0} SAR/month total'],recToday:['اليوم','Today'],recTom:['بكرة','Tomorrow'],recIn:['بعد {0} يوم','In {0} days'],recOn:['يتجدد {0}','Renews {0}'],recDone:['سجّلته ✓','Logged ✓'],recPer:['اشتراكات هالفترة','Subscriptions this period'],recPaid:['دفعت {0} من {1} ر.س','Paid {0} of {1} SAR'],recPaidOn:['دفعت {0} · الجاي {1}','Paid {0} · next {1}'],recLate:['كان موعده {0} · فات {1} يوم','Was due {0} · {1} days ago'],fRecL:['لأي اشتراك؟ (اختياري)','Which subscription? (optional)'],fRecAuto:['طابقتها تلقائيًا مع {0} ✓','Matched to {0} automatically ✓'],delQ:['تحذف العملية؟','Delete this transaction?'],delNo:['لا، رجّعها','No, keep it'],delYes:['احذف','Delete'],pUnsaved:['عندك تعديلات ما انحفظت','You have unsaved changes'],pDiscard:['تجاهل','Discard'],pSave:['حفظ','Save'],pDiscarded:['رجعت الخطة مثل ما كانت','Changes discarded'],pLeaveT:['ما حفظت تعديلاتك','Unsaved changes'],pLeaveP:['عدلت في الخطة وما حفظت. تبي تحفظ قبل ما تطلع؟','You changed the plan without saving. Save before leaving?'],pLeaveNo:['لا، تجاهل','No, discard'],pLeaveYes:['احفظ','Save'],icPick:['اختر أيقونة','Pick an icon'],icFor:['أيقونة «{0}»','Icon for “{0}”'],icAuto:['تلقائي حسب الاسم','Automatic from name'],tourAutoEnd:['اضغط «ابدأ» ونرجعك لتطبيقك عشان تبدأ خطتك من الصفر. وتقدر ترجع لهالجولة ووضع التجربة من الإعدادات متى ما بغيت.','Tap “Start” and we’ll take you to your own empty app so you can build your plan. You can come back to this tour and demo mode from Settings anytime.'],noCats:['ما فيه أقسام بعد. ابدأ من الخطة.','No categories yet. Start in the Plan.'],ofN:['من {0}','of {0}'],hTot:['المصروف والمدخر من راتبك هالشهر','Spent & saved from your salary this month'],hBal:['الرصيد','Balance'],hYr:['صُرف هالسنة {0} من {1}','Spent this year {0} of {1}'],hSpent:['صرفت','Spent'],hMoved:['حوّلت','Moved'],hNoSubs:['ما فيه تصنيفات في هالقسم. تقدر تضيفها من الخطة.','No subcategories here yet. Add them in the Plan.'],hOn:['على المسار','On track'],hLate:['متأخر','Behind'],myGoals:['أهدافي','My goals'],
 ofT:['{0} من {1}','{0} of {1}'],needMonthly:['تحتاج {0} شهريًا','Need {0}/month'],noGoals:['ما أضفت أهداف بعد.','No goals yet.'],addGoalS:['أضف هدف','Add goal'],
 edit:['تعديل','Edit'],linkedTo:['مربوط تلقائيًا: {0}','Auto-linked: {0}'],goalLeft:['{0}% · باقي {1}','{0}% · {1} left'],ghT:['مجموع المدخر للأهداف','Total saved for goals'],ghOf:['من أصل {0} ر.س','of {0} SAR'],ghCnt:['{0} · {1} شهريًا','{0} · {1}/month'],ghOk:['✓ خطتك تكفي أهدافك','✓ Your plan covers your goals'],ghShort:['! ينقصك {0} شهريًا','! {0}/month short'],
 gRem:['الباقي','Left'],gNeedM:['تحتاج شهريًا','Monthly'],gDueT:['الموعد','Due'],gLink2:['مربوط بـ {0}','Linked to {0}'],gNoLink:['غير مربوط بقسم','Not linked'],gDet:['التفاصيل والتعديل ‹','Details & edit ›'],
@@ -953,7 +971,7 @@ copied:['تم النسخ','Copied'],copyFail:['تعذر النسخ','Could not c
 bkSaved:['اختر "حفظ في الملفات" أو iCloud','Choose "Save to Files" or iCloud'],bkFail:['تعذر الحفظ','Could not save'],bkConfirm:['استرجاع النسخة ({0} عملية) سيستبدل البيانات الحالية. متأكد؟','Restoring this backup ({0} transactions) will replace your current data. Continue?'],restored:['تم الاسترجاع ✓','Restored ✓'],badFile:['الملف غير صالح','Invalid file'],
 remWeekly:['ميزانيتي: سجّل عمليات الأسبوع','My Budget: add this week\'s transactions'],remWeeklyD:['افتح ميزانيتي وسجّل كل مصروفاتك وتحويلاتك للأسبوع وشوف التزامك بالخطة.','Open My Budget, add this week\'s expenses and transfers and check your plan.'],
 remPay:['ميزانيتي: نزل الراتب - وزّعه حسب الخطة','My Budget: payday - split your salary'],remPayD:['حوّل مبالغ الادخار والاستثمار أول شي وسجّلها في ميزانيتي.','Move your savings and investments first and log them in My Budget.'],
-csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 41 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 41 · © 2026 ixYSH-apps · All rights reserved']
+csvH:['التاريخ,القسم,التصنيف,المبلغ,ملاحظة','Date,Category,Subcategory,Amount,Note'],langSet:['تم تغيير اللغة','Language changed'],ver:['الإصدار 42 · © 2026 ixYSH-apps · جميع الحقوق محفوظة','Version 42 · © 2026 ixYSH-apps · All rights reserved']
 };
 const NM={'الالتزامات الثابتة':'Fixed commitments','المصروف الشهري':'Monthly spending','الادخار':'Savings','الاستثمار':'Investing','العائلة والعطاء':'Family & giving','الاحتياجات':'Needs','الرغبات':'Wants','الادخار والاستثمار':'Saving & investing','قسم جديد':'New category',
 'إيجار':'Rent','أقساط':'Installments','فواتير':'Bills','اشتراكات':'Subscriptions','جوال وإنترنت':'Phone & internet','مطاعم':'Restaurants','بنزين':'Fuel','ترفيه':'Entertainment','بقالة':'Groceries','تسوق':'Shopping','قهوة':'Coffee','سفر':'Travel',
@@ -1029,13 +1047,16 @@ function drawMGrid(){const cy=pMid(0).getFullYear(),fe=local.all().reduce((a,e)=
     const pc=plan?Math.round(sp/plan*100):null,dot=!ents.length?'var(--line)':pc!==null&&pc>100?'var(--bad)':'var(--em)';
     h+=`<button type="button" data-mo="${o}" class="${o===S.off?'on':''}"><b>${nm}<span class="d" style="background:${dot}"></span></b><small>${!ents.length?t('mNone'):pc!==null?t('mSpentP',pc):fmt(sp)+' '+t('sarU')}</small></button>`}
   $('mGrid').innerHTML=h;$('mNow').hidden=S.off===0;drawRec()}
+/* actual payday in month m: Friday -> Thursday before; Saturday -> Sunday after ('work') or Thursday ('before') */
+function payOn(y,m,P,rule){const d=new Date(y,m,P),w=d.getDay();if(rule==='none')return d;if(w===5)return new Date(y,m,P-1);if(w===6)return new Date(y,m,rule==='before'?P-2:P+1);return d}
+const payP=()=>Math.min(28,Math.max(1,+S.set.payday||27)),payR=()=>S.set.payShift||'work';
 function period(off){
-  const P=Math.min(28,Math.max(1,+S.set.payday||27)),n=new Date();
-  let s=n.getDate()>=P?new Date(n.getFullYear(),n.getMonth(),P):new Date(n.getFullYear(),n.getMonth()-1,P);
-  s=new Date(s.getFullYear(),s.getMonth()+off,P);
-  const e=new Date(s.getFullYear(),s.getMonth()+1,P-1);
-  return {s:ymd(s),e:ymd(e),sd:s,ed:e,days:Math.round((e-s)/864e5)+1};
+  const P=payP(),RL=payR(),n=new Date(),td=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  let y=n.getFullYear(),m=n.getMonth();if(td<payOn(y,m,P,RL))m--;m+=off;
+  const s=payOn(y,m,P,RL),nx=payOn(y,m+1,P,RL),e=new Date(nx.getFullYear(),nx.getMonth(),nx.getDate()-1),nom=new Date(y,m,P);
+  return {s:ymd(s),e:ymd(e),sd:s,ed:e,days:Math.round((e-s)/864e5)+1,nom,shift:Math.round((s-nom)/864e5)};
 }
+const wdName=d=>d.toLocaleDateString(LOC(),{weekday:'long'});
 async function putExp(x){const a=local.all().filter(e=>e.id!==x.id);a.push(x);local.save(a);load()}
 async function delExp(id){local.save(local.all().filter(e=>e.id!==id));load()}
 async function saveSettings(){ls.set('mz.settings',S.set)}
@@ -1085,6 +1106,8 @@ function render(){
   $('hDays').textContent=t('days',Math.max(0,C.daysLeft));
   renderQAdd();
   $('hPayD').textContent=dLbl(period(S.off+1).s,{weekday:'short',day:'numeric',month:'long'});
+  {const cp=period(S.off),pn=$('payNote'),show=S.off===0&&cp.shift!==0&&ls.get('mz.psSeen','')!==cp.s;pn.hidden=!show;
+   if(show)pn.innerHTML=`<span aria-hidden="true">💰</span><span>${t('psWhy','<b>'+esc(dLbl(cp.s,{weekday:'long',day:'numeric',month:'long'}))+'</b>',cp.nom.getDate(),esc(wdName(cp.nom)))}</span><button type="button" data-psx aria-label="${esc(t('close'))}">×</button>`}
 
   const b=[],now=new Date(),since=S.lastTs?Math.floor((now-S.lastTs)/864e5):null;
   if(S.first)b.push(['alert',t('welcome'),'plan',t('openPlan')]);
@@ -1385,23 +1408,32 @@ $('gdX').onclick=()=>closeSheet($('gdDlg'));
 
 function eIco(e,c,nm){const rc=recOf(e),em=rc?recIc(rc):subIcon(c,e.sub),col=c?.color||'#888';
   return em?`<span class="ic" style="background:color-mix(in srgb,${col} 18%,var(--card));font-size:20px">${icH(em)}</span>`:`<span class="ic" style="background:${col}">${esc([...nm][0]||'?')}</span>`}
+function logRows(a,pe,ps){const g={};for(const e of a)(g[e.date]=g[e.date]||[]).push(e);
+  return Object.entries(g).map(([d,xs])=>`<div class="day"><span>${dLbl(d,{weekday:'long',day:'numeric',month:'long'})}${d>pe?` · <b class="fut">${t('futTag')}</b>`:''}${d===ps?`<b class="pdt">💰 ${t('payTag')}</b>`:''}</span><span class="num" style="font-weight:700">${fmt(sumBy(xs.filter(e=>e.kind!=='inc'),e=>e.amt))}</span></div>`+xs.map(e=>{
+    const gl=e.goal&&(S.set.goals||[]).find(x=>x.id===e.goal);
+    if(e.kind==='inc')return `<div class="swr"><span>${t('del')}</span><button class="item" data-ee="${esc(e.id)}"><span class="ic" style="background:var(--em)">+</span><span class="tx">${esc(tn(e.src||'أخرى'))}<small>${t('extraInc')}${e.note?' · '+esc(e.note):''}${gl?' · '+esc(gl.name):''}</small></span><span class="num plus">+${fmt(e.amt)}</span></button></div>`;
+    const c=catOf(e.cat),nm=e.sub?tn(e.sub):c?tn(c.name):t('uncat');
+    return `<div class="swr"><span>${t('del')}</span><button class="item" data-ee="${esc(e.id)}">${eIco(e,c,nm)}<span class="tx">${esc(nm)}<small>${esc(c?tn(c.name):'')}${e.note?' · '+esc(e.note):''}${gl?' · '+esc(gl.name):''}</small></span><span class="num">${fmt(e.amt)}</span></button></div>`}).join('')).join('')}
+const perName=o=>pMid(o).toLocaleDateString(LOC(),{month:'long'});
 function renderLog(){
   const q=$('q').value.trim().toLowerCase();
   const chips=[['',t('all')],...S.set.cats.map(c=>[c.id,tn(c.name)])];if(S.inc.length)chips.push(['__inc',t('extraInc')]);
   if(S.logCat==='__inc'&&!S.inc.length)S.logCat='';
   $('logF').innerHTML=chips.map(([id,n])=>`<button class="chip ${S.logCat===id?'on':''}" data-lf="${esc(id)}">${esc(n)}</button>`).join('');
   const txt=e=>e.kind==='inc'?[e.src,tn(e.src||''),e.note,t('extraInc')].join(' '):[e.sub,tn(e.sub||''),e.note,catOf(e.cat)?.name,cName(catOf(e.cat))].join(' ');
-  const pe=period(0).e,fut=S.off===0?local.all().filter(e=>e.date>pe):[],a=[...S.exp,...S.inc,...fut].filter(e=>(!S.logCat||(S.logCat==='__inc'?e.kind==='inc':e.cat===S.logCat))&&(!q||txt(e).toLowerCase().includes(q)));
+  const ok=e=>(!S.logCat||(S.logCat==='__inc'?e.kind==='inc':e.cat===S.logCat))&&(!q||txt(e).toLowerCase().includes(q));
+  const p=period(S.off),pe=period(0).e,fut=S.off===0?local.all().filter(e=>e.date>pe):[],a=[...S.exp,...S.inc,...fut].filter(ok);
   a.sort((x,y)=>y.date.localeCompare(x.date)||y.ts-x.ts);
   const out=sumBy(a.filter(e=>e.kind!=='inc'),e=>e.amt),inn=sumBy(a.filter(e=>e.kind==='inc'),e=>e.amt);
-  $('logTot').textContent=a.length?(inn?t('ops2',a.length,fmt(out),fmt(inn)):t('ops',a.length,fmt(out))):'';
-  if(!a.length){$('logList').innerHTML=`<p class="empty">${t('noExp')}</p>`;return}
-  const g={};for(const e of a)(g[e.date]=g[e.date]||[]).push(e);
-  $('logList').innerHTML=Object.entries(g).map(([d,xs])=>`<div class="day"><span>${dLbl(d,{weekday:'long',day:'numeric',month:'long'})}${d>pe?` · <b class="fut">${t('futTag')}</b>`:''}</span><span class="num" style="font-weight:700">${fmt(sumBy(xs.filter(e=>e.kind!=='inc'),e=>e.amt))}</span></div>`+xs.map(e=>{
-    const gl=e.goal&&(S.set.goals||[]).find(x=>x.id===e.goal);
-    if(e.kind==='inc')return `<div class="swr"><span>${t('del')}</span><button class="item" data-ee="${esc(e.id)}"><span class="ic" style="background:var(--em)">+</span><span class="tx">${esc(tn(e.src||'أخرى'))}<small>${t('extraInc')}${e.note?' · '+esc(e.note):''}${gl?' · '+esc(gl.name):''}</small></span><span class="num plus">+${fmt(e.amt)}</span></button></div>`;
-    const c=catOf(e.cat),nm=e.sub?tn(e.sub):c?tn(c.name):t('uncat');
-    return `<div class="swr"><span>${t('del')}</span><button class="item" data-ee="${esc(e.id)}">${eIco(e,c,nm)}<span class="tx">${esc(nm)}<small>${esc(c?tn(c.name):'')}${e.note?' · '+esc(e.note):''}${gl?' · '+esc(gl.name):''}</small></span><span class="num">${fmt(e.amt)}</span></button></div>`}).join('')).join('');
+  $('logTot').textContent='';$('logTot').hidden=true;
+  const sumTx=a.length?(inn?t('ops2',a.length,fmt(out),fmt(inn)):t('ops',a.length,fmt(out))):t('perNone');
+  let h=`<div class="lpc"><div><b>${esc(t('perN',perName(S.off)))}</b>${S.off===0?`<span class="lpt">${t('perCur')}</span>`:''}</div><small>${esc(t('perFrom',dLbl(p.s,{weekday:'long',day:'numeric',month:'long'})))} · ${esc(sumTx)}</small></div>`;
+  h+=a.length?logRows(a,pe,p.s):`<p class="empty">${t('noExp')}</p>`;
+  const pq=period(S.off-1),pa=local.all().filter(e=>e.date>=pq.s&&e.date<=pq.e);
+  if(pa.length){const pf2=pa.filter(ok).sort((x,y)=>y.date.localeCompare(x.date)||y.ts-x.ts),po=sumBy(pa.filter(e=>e.kind!=='inc'),e=>e.amt);
+    h+=`<button type="button" class="lpp ${S.logPrev?'open':''}" data-lpv aria-expanded="${!!S.logPrev}"><span><b>${esc(t('perN',perName(S.off-1)))}</b><small>${esc(dLbl(pq.s)+' – '+dLbl(pq.e))} · ${fmt(po)} ${t('sarU')}</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>`;
+    if(S.logPrev)h+=pf2.length?logRows(pf2,'9999',pq.s):`<p class="empty">${t('noExp')}</p>`}
+  $('logList').innerHTML=h;
 }
 
 /* ================= dashboard ================= */
@@ -1422,7 +1454,7 @@ function paydaysIn(R){
   if(S.rmode==='week')return 7/30.44;
   const A=local.all(),first=A.length?A.reduce((m,e)=>e.date<m?e.date:m,'9999'):today,fp=period(0);
   let st=first;for(let o=-1;o>-240;o--){const q=period(o);if(q.e<first)break;st=q.s}
-  for(let m=0;m<12;m++){const d=ymd(new Date(R.y,m,P));if(d<=today&&d>=st)n++}
+  for(let m=0;m<12;m++){const d=ymd(payOn(R.y,m,P,payR()));if(d<=today&&d>=st)n++}
   if(R.y===new Date().getFullYear()&&fp.s>=R.s&&fp.s<=today&&n===0)n=1;return n;
 }
 function renderDash(){
@@ -1557,11 +1589,21 @@ function snapPager(){pager.scrollTo({left:(S.hv==='dash'?1:0)*pager.clientWidth*
 let draftCats=null;
 let draftGoals=[];
 function fillPlan(){
-  $('sSalary').value=S.set.salary||'';$('sPay').value=S.set.payday||27;
+  $('sSalary').value=S.set.salary||'';$('sPay').value=S.set.payday||27;draftShift=S.set.payShift||'work';drawPS();
   draftCats=structuredClone(S.set.cats);draftGoals=structuredClone(S.set.goals||[]);draftRecur=structuredClone(S.set.recur||[]);renderPlan();renderRec();$('planMsg').textContent='';
   S.pBase=planSnap();updPD();
 }
-function planSnap(){return JSON.stringify([$('sSalary').value,$('sPay').value,draftCats,draftGoals,draftRecur])}
+function planSnap(){return JSON.stringify([$('sSalary').value,$('sPay').value,draftCats,draftGoals,draftRecur,draftShift])}
+let draftShift='work';
+const PSO=['work','before','none'];
+function nextPays(n){const P=Math.min(28,Math.max(1,+$('sPay').value||27)),now=new Date(),td=new Date(now.getFullYear(),now.getMonth(),now.getDate());let y=now.getFullYear(),m=now.getMonth();if(payOn(y,m,P,draftShift)<=td)m++;
+  const r=[];for(let i=0;i<n;i++){const d=payOn(y,m+i,P,draftShift),nom=new Date(y,m+i,P);r.push({d,nom,sh:Math.round((d-nom)/864e5)})}return r}
+const shTag=x=>{const n=Math.abs(x.sh),k=x.sh<0?'psEarly':'psLate';return LANG==='en'?t(k+'N',n,n>1?'s':''):t(k+(n===1?'1':n===2?'2':'N'),n)};
+function drawPS(){$('psV').textContent=t('ps_'+draftShift);const x=nextPays(1)[0];
+  $('psN').innerHTML=`<span aria-hidden="true">💰</span><span>${t('psNext')} <b>${esc(dLbl(ymd(x.d),{weekday:'long',day:'numeric',month:'long'}))}</b></span>${x.sh?`<span class="pstg">${esc(shTag(x))}</span>`:''}`;
+  if($('psDlg').open)drawPSD()}
+function drawPSD(){$('psO').innerHTML=PSO.map(k=>`<button type="button" class="pso ${draftShift===k?'on':''}" data-ps="${k}" aria-pressed="${draftShift===k}"><i></i><span><b>${t('ps_'+k)}</b><small>${t('psD_'+k)}</small></span></button>`).join('');
+  $('psL').innerHTML=nextPays(6).map(x=>`<div class="psl"><span>${esc(dLbl(ymd(x.d),{weekday:'long',day:'numeric',month:'long'}))}</span>${x.sh?`<span class="pstg">${esc(shTag(x))} · ${esc(t('psWd',x.nom.getDate(),wdName(x.nom)))}</span>`:`<small>${t('psOnT')}</small>`}</div>`).join('')}
 function planDirty(){return S.pBase!==undefined&&planSnap()!==S.pBase}
 function updPD(){document.documentElement.classList.toggle('pdirty',S.view==='plan'&&planDirty())}
 function fillSettings(){fillPrv();$('rDay').value=S.set.remDay??4;$('rTime').value=S.set.remTime||'21:00';const lb=ls.get('mz.lastBk',0),d=lb?Math.floor((Date.now()-lb)/864e5):null;$('bkLast').textContent=d===null?t('bkNever'):d===0?t('bkToday'):t('bkAgo',d)}
@@ -1887,6 +1929,9 @@ document.addEventListener('click',ev=>{
   else if(d.go)go(d.go);
   else if(d.hv)setHV(d.hv);
   else if(d.lf!==undefined){S.logCat=d.lf;renderLog()}
+  else if(d.lpv!==undefined){S.logPrev=!S.logPrev;renderLog()}
+  else if(d.psx!==undefined){ls.set('mz.psSeen',period(0).s);$('payNote').hidden=true}
+  else if(d.ps){draftShift=d.ps;drawPS();updPD()}
   else if(d.ee){const e=local.all().find(x=>x.id===d.ee);e&&openAdd(e)}
   else if(d.fc){F.cat=d.fc;F.sub='';F.goal=autoGoal();drawF();autoRec()}
   else if(d.fs){F.sub=F.sub===d.fs?'':d.fs;F.goal=autoGoal();drawF();autoRec()}
@@ -1946,7 +1991,9 @@ $('pSaveB').onclick=async()=>{await $('savePlan').onclick();updPD()};
 $('pLX').onclick=()=>{S.pendGo=null;closeSheet($('pLeave'))};
 $('pLNo').onclick=()=>{const v=S.pendGo;S.pendGo=null;fillPlan();closeSheet($('pLeave'));if(v)go(v)};
 $('pLYes').onclick=async()=>{const v=S.pendGo;S.pendGo=null;await $('savePlan').onclick();closeSheet($('pLeave'));if(planDirty())return;if(v)go(v)};
-$('icX').onclick=()=>closeSheet($('icDlg'));$('icAuto').onclick=()=>setIc('');
+$('icX').onclick=()=>closeSheet($('icDlg'));
+$('psRow').onclick=()=>{drawPSD();$('psDlg').showModal()};$('psX').onclick=$('psOk').onclick=()=>closeSheet($('psDlg'));
+$('psDlg').addEventListener('close',()=>setTimeout(updPD,0));$('sPay').addEventListener('input',drawPS);$('icAuto').onclick=()=>setIc('');
 $('icG').onclick=e=>{const b=e.target.closest('[data-ic]');if(b)setIc(b.dataset.ic)};
 $('mYP').onclick=()=>{MY--;drawMGrid()};$('mYN').onclick=()=>{MY++;drawMGrid()};
 $('mGrid').onclick=e=>{const b=e.target.closest('[data-mo]');if(!b)return;const o=+b.dataset.mo;closeSheet($('mDlg'));if(o!==S.off){S.off=o;load();flash()}};
@@ -1983,7 +2030,7 @@ $('savePlan').onclick=async()=>{
   if(mig.err){draftCats=keepDraft;draftGoals=keepGoals;$('planMsg').textContent=mig.err;toast(mig.err);return}
   const moved=migrateSubs(mig);
   const oldCats=structuredClone(S.set.cats),oldSal=+S.set.salary||0;
-  S.set={...S.set,salary:+$('sSalary').value||0,payday:Math.min(28,Math.max(1,+$('sPay').value||27)),cats:draftCats.map(c=>{const o={...c,name:String(c.name).trim(),pct:+c.pct||0};if(o.budgets){const b={};for(const k of o.subs)if(+o.budgets[k]>0)b[k]=+o.budgets[k];o.budgets=b}if(o.type==='fund'&&!o.fundStart)o.fundStart=period(0).s;return o}),goals:(S.set.goals||[]).map(g=>{const d=draftGoals.find(x=>x.id===g.id);return d?{...g,monthly:d.monthly??null}:g})};
+  S.set={...S.set,salary:+$('sSalary').value||0,payday:Math.min(28,Math.max(1,+$('sPay').value||27)),payShift:draftShift,cats:draftCats.map(c=>{const o={...c,name:String(c.name).trim(),pct:+c.pct||0};if(o.budgets){const b={};for(const k of o.subs)if(+o.budgets[k]>0)b[k]=+o.budgets[k];o.budgets=b}if(o.type==='fund'&&!o.fundStart)o.fundStart=period(0).s;return o}),goals:(S.set.goals||[]).map(g=>{const d=draftGoals.find(x=>x.id===g.id);return d?{...g,monthly:d.monthly??null}:g})};
   S.set.cats=rebaseFunds(oldCats,oldSal,S.set.cats,+S.set.salary||0);S.set.recur=cleanRec();
   await saveSettings();toast(moved?t('saved')+' · '+t('sbMoved',moved):t('saved'));$('planMsg').textContent=Math.abs(tot-100)<0.05?t('saved'):t('savedWarn',pf(tot));load();draftCats=structuredClone(S.set.cats);draftGoals=structuredClone(S.set.goals||[]);draftRecur=structuredClone(S.set.recur||[]);renderPlan();renderRec();S.pBase=planSnap();updPD();
 };
@@ -2247,7 +2294,7 @@ const TT={ar:[['هلا فيك 👋','هذي جولة سريعة تشرح لك ا
  ['الشهر','هنا الشهر اللي تشوفه، وجنبه فترته: من يوم نزول الراتب لين اليوم اللي قبل الراتب الجاي. اضغط عليه وتطلع لك شهور السنة كلها، كل شهر بكم صرفت من حدك ونقطة خضرا أو حمرا، واختار أي شهر تبي تشوف أرقامه. وتحت الشهور تطلع اشتراكات هالفترة: كم دفعت منها، والمدفوع عليه ✓ وموعد تجديده الجاي، واللي باقي كم يوم له.'],
  ['الملخص والتقرير','«الملخص» يعطيك وضعك الحين بنظرة وحدة، و«التقرير» يعطيك التفاصيل والرسوم أسبوعي وشهري وسنوي. وتقدر تسحب يمين ويسار للتنقل بينهم.'],
  ['المتبقي والمصروف','«المتبقي» هو اللي باقي لك تصرفه من حد الصرف هالشهر، و«المصروف» اللي صرفته. الشريط يبين كم استهلكت، والعلامة الصفراء وين وصلنا من الشهر: إذا الشريط ما وصل للعلامة فأنت أبطأ من خطتك، وهذا ممتاز.'],
- ['باقي على الراتب','كم يوم باقي لين ينزل راتبك، وتاريخ الراتب الجاي. ولو تبي تفاصيل صرفك روح للتقرير.'],
+ ['باقي على الراتب','كم يوم باقي لين ينزل راتبك، وتاريخ الراتب الجاي. ولو نزل الراتب بدري أو متأخر لأنه صادف عطلة، يطلع تحتها سطر يوضح لك ليش. ولو تبي تفاصيل صرفك روح للتقرير.'],
  ['سجّل بضغطة','هنا أكثر التصنيفات اللي تسجل فيها. اضغط أي واحد وتفتح لك شاشة التسجيل وهو مختار، وتكتب المبلغ بس. أو اضغط «عملية جديدة» وتختار بنفسك. القائمة تتحدث لحالها حسب تسجيلاتك.'],
  ['المصاريف','فوق أزرار: «الكل» يعرض كم طلع من راتبك هالشهر بين صرف وادخار (وحصة الصندوق السنوي تنحسب لحالها)، وتحته أقسامك كلها، كل قسم بدايرة تبين كم وصلت من حده. اضغط أي قسم وتطلع لك تصنيفاته (بقالة، مطاعم…) وكم صرفت من حد كل تصنيف. الأخضر تمام، والبرتقالي قربت توصل للحد، والأحمر تعديته. واضغط أي تصنيف وتسجل فيه على طول.'],
  ['أهدافي','كل هدف بطاقة فيها نسبة الإنجاز، وكم جمعت من المبلغ المستهدف، وهل أنت على المسار أو متأخر. اسحب يمين ويسار، واضغط أي هدف وتشوف تفاصيله.'],
@@ -2256,8 +2303,8 @@ const TT={ar:[['هلا فيك 👋','هذي جولة سريعة تشرح لك ا
  ['الإعدادات','الإعدادات صارت هنا فوق: اللغة، والمظهر، والنسخ الاحتياطي، والمزامنة، ووضع التجربة.'],
  ['التقرير','اختار أسبوعي أو شهري أو سنوي، وتنقل بين الفترات بالأسهم.'],
  ['أرقام التقرير','الدخل، والمصروف ونسبته من الحد، والمدخر، ومعدل الادخار. وتحتها رسوم: وين راحت فلوسك، والصرف اليومي، والمصروف مقابل المدخر، وأكثر التصنيفات صرفًا.'],
- ['السجل','كل عملياتك مرتبة بالأيام، وكل عملية بأيقونة تصنيفها. اضغط على أي عملية لتعديلها، واسحبها يمين أو يسار لحذفها ونسألك قبل الحذف، وتقدر تبحث وتفلتر بالقسم من فوق. ولو سجلت عملية بتاريخ بعد الراتب الجاي، تطلع فوق بعلامة «فترة الراتب الجاية» وتقدر تعدلها أو تحذفها.'],
- ['الراتب ويوم نزوله','أول خطوة في الخطة: تكتب راتبك ويوم نزوله، وعلى أساسها تنحسب الفترات والمبالغ كلها.'],
+ ['السجل','كل عملياتك مرتبة بالأيام، وكل عملية بأيقونة تصنيفها. اضغط على أي عملية لتعديلها، واسحبها يمين أو يسار لحذفها ونسألك قبل الحذف، وتقدر تبحث وتفلتر بالقسم من فوق. فوق السجل بطاقة الفترة وتاريخ بدايتها، ويوم نزول الراتب عليه علامة 💰، وتحت تلقى الفترة اللي قبلها مطوية، تفتحها بضغطة. ولو سجلت عملية بتاريخ بعد الراتب الجاي، تطلع فوق بعلامة «فترة الراتب الجاية» وتقدر تعدلها أو تحذفها.'],
+ ['الراتب ويوم نزوله','أول خطوة في الخطة: تكتب راتبك ويوم نزوله، وعلى أساسها تنحسب الفترات والمبالغ كلها. وتحتها «إذا صادف الراتب عطلة»: تختار وش يصير لو جا يوم الراتب جمعة أو سبت، وتشوف مواعيد رواتبك الجاية.'],
  ['توزيع الراتب','هذا الشريط يبين كيف راتبك موزع على الأقسام، وكم باقي ما وزعته. الهدف إن كل ريال يكون له مكان.'],
  ['أقسام الخطة','كل قسم تحدده بمبلغ أو نسبة وتختار نوعه: «حد صرف» للمصاريف، و«ادخار» للأهداف والاستثمار، و«صندوق سنوي» للمصاريف اللي تجي مرة بالسنة مثل السفر والتأمين، ويتجمع لها شهريًا. اضغط على أي قسم لتعديله. كل تصنيف في سطر لحاله: اسمه وميزانيته والمربع اللي تختار منه أيقونته، وتضيف تصنيف بـ«+ تصنيف جديد». ولو غيرت اسم تصنيف، عملياته القديمة في السجل تتحدث معه. وأول ما تعدل يطلع لك شريط تحت «عندك تعديلات ما انحفظت» تحفظ منه، ولو طلعت من الصفحة بدون حفظ نسألك قبل.'],
  ['الاشتراكات الثابتة','هنا تكتب اشتراكاتك اللي مبلغها ثابت كل شهر، مثل فاتورة الجوال أو Netflix، مع مبلغها ويوم تجديدها. اضغط المربع جنب كل اشتراك وتختار أيقونته، وفيه شعارات مشهورة مثل stc وiCloud وNetflix. مواعيد تجديدها تطلع لك في زر الشهر فوق، وتسجلها منه بضغطة. ولما تسجل دفعة، اختار الاشتراك من «لأي اشتراك؟» (أو نطابقه لك تلقائيًا من الملاحظة)، وينحسب مدفوع وينتقل موعده للتجديد اللي بعده.'],
@@ -2274,7 +2321,7 @@ const TT={ar:[['هلا فيك 👋','هذي جولة سريعة تشرح لك ا
  ['Month','The month you’re viewing, with its period next to it: payday to the day before the next one. Tap it to see the whole year, each month with how much of your limit you spent and a green or red dot, then pick any month. Below the months you’ll see this period’s subscriptions: how much you’ve paid, a ✓ with the next renewal for paid ones, and days left for the rest.'],
  ['Summary & report','Summary shows where you stand at a glance; Report gives details and charts by week, month or year. Swipe left or right to switch.'],
  ['Left & spent','"Left" is what you can still spend this period, "Spent" is what you have spent. The bar shows how much you used, and the yellow mark shows how far into the period you are: if the bar hasn’t reached it, you’re under plan. Great.'],
- ['Until payday','How many days until your salary comes in, and the date of your next payday. For spending details, open the Report.'],
+ ['Until payday','How many days until your salary comes in, and the date of your next payday. If your salary came early or late because of a weekend, a line below explains why. For spending details, open the Report.'],
  ['Quick add','Your most-used subcategories. Tap one and the add screen opens with it picked, so you just type the amount. Or tap New to choose yourself. The list updates itself as you log.'],
  ['Spending','Tabs on top: All shows how much of your salary went to spending and saving this month (the annual fund share counts automatically), then every category as a ring of how much of its limit you used. Tap a category to see its subcategories (groceries, dining…) and how much of each limit you spent. Green is fine, orange is close to the limit, red is over. Tap a subcategory to log in it right away.'],
  ['My goals','Each goal is a card with its progress, how much you saved of the target, and whether you’re on track. Swipe through them and tap a goal for its details.'],
@@ -2283,8 +2330,8 @@ const TT={ar:[['هلا فيك 👋','هذي جولة سريعة تشرح لك ا
  ['Settings','Settings live up here now: language, appearance, backup, sync and demo mode.'],
  ['Report','Pick weekly, monthly or yearly and move between periods with the arrows.'],
  ['Report numbers','Income, spending vs limit, saved and saving rate, followed by charts: where your money went, daily spending, spending vs saving and top categories.'],
- ['History','All transactions by day, each with its category icon. Tap one to edit, swipe it to delete (we’ll ask to confirm), and search or filter by category at the top. Anything dated after your next payday shows at the top, marked “next pay period”, so you can edit or delete it.'],
- ['Salary & payday','First step of the plan: enter your salary and payday; periods and amounts are based on them.'],
+ ['History','All transactions by day, each with its category icon. Tap one to edit, swipe it to delete (we’ll ask to confirm), and search or filter by category at the top. The card on top shows the period and its start date, payday is marked 💰, and the previous period sits folded at the bottom; tap to open it. Anything dated after your next payday shows at the top, marked “next pay period”, so you can edit or delete it.'],
+ ['Salary & payday','First step of the plan: enter your salary and payday; periods and amounts are based on them. Below, “If payday falls on a weekend” sets what happens when payday is a Friday or Saturday, and shows your next paydays.'],
  ['Salary split','This bar shows how your salary is split and what’s still unassigned. Give every riyal a job.'],
  ['Plan categories','Set each category by amount or percent and pick its type: Spending limit, Saving for goals and investing, or Annual fund for yearly costs like travel and insurance, which builds up monthly. Tap a category to edit it. Each subcategory has its own row with its name, budget and icon box, and “+ New subcategory” adds one. Rename a subcategory and its past transactions update with it. As soon as you change something, a bar appears at the bottom to save, and if you leave without saving we’ll ask first.'],
  ['Fixed subscriptions','List subscriptions with a fixed monthly amount, like your phone bill or Netflix, with the amount and renewal day. Tap the box next to each to pick its icon, including popular brands like stc, iCloud and Netflix. Renewal dates show in the month button at the top, where you can log one with a tap. When you log a payment, pick the subscription under “Which subscription?” (or we match it from the note), and it’s marked paid with its next renewal date.'],
